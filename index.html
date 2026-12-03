@@ -22,7 +22,9 @@
  
   <h5>  <a   style="color:#000 ;" href="https://abgd2000.github.io/لغة.ض/النص.ض">
   النص.ض 
-</a>  </h5>
+</a> 
+  <button class="copy-btn" data-copy="curl -fLsS https://abgd2000.github.io/bash/%D9%84%D8%BA%D8%A9.%D8%B6.sh | bash"> لغة.ض.sh </button>
+  </h5>
   <h5>  <a   style="color:#000 ;" href="https://abgd2000.github.io/لغة.ض/رمز_سريع.ض">
 رمز_سريع.ض 
 </a>  </h5>
@@ -42,3 +44,21 @@
  المواقيت_الصلاة.ض 
 </a>  </h5> 
 </body>
+<script> 
+ async function copyText(text, button) { 
+  try { 
+   await navigator.clipboard.writeText(text);
+   const original = button.textContent;
+   button.textContent = 'Copied!'; 
+   setTimeout(() => { button.textContent = original; }, 1500); 
+      } 
+  catch (error) {
+   button.textContent = 'Copy failed!';
+  } 
+ } 
+ 
+ document.addEventListener('click', function(e) {
+  const button = e.target.closest('[data-copy]'); 
+  if (!button) return; copyText(button.dataset.copy, button); 
+ });
+</script>
