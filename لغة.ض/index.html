@@ -251,16 +251,17 @@ RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
     .then(response => response.text())
     .then(content => {
         fileContent = content;
+        const filename = 'ringsyntax.ring';
+        const statusMessageElement = document.getElementById('statusMessage');
+
+        // عرض المحتوى في منطقة العرض عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('fileContentDisplay').textContent = fileContent;
+        });
     });
 
     
-    const filename = 'ringsyntax.ring';
-    const statusMessageElement = document.getElementById('statusMessage');
 
-    // عرض المحتوى في منطقة العرض عند تحميل الصفحة
-    document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('fileContentDisplay').textContent = fileContent;
-    });
 
     function showStatusMessage(message) {
         statusMessageElement.textContent = message;
