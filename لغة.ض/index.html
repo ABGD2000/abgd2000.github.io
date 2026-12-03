@@ -102,7 +102,7 @@
 
 <script>
     // المحتوى الكامل لقواعد اللغة كما طلبته
-    const fileContent = `
+    var fileContent = `
 
 changeringkeyword changeringkeyword تغير
 RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
@@ -246,7 +246,9 @@ RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
 الأن["الثانية"] =   رقمي(صف_الزمن[13])
 
 اختبار_الاستخدام=0 `;
-
+    const response = await fetch('../الأدوات/لغة.ض');
+    const content = await response.text();
+    fileContent = content
     const filename = 'ringsyntax.ring';
     const statusMessageElement = document.getElementById('statusMessage');
 
