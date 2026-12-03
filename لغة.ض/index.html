@@ -99,9 +99,9 @@
     </div>
     <div id="statusMessage" class="status-message"></div>
 </div>
-<script type="module" src="../js/لغة.ض.js"></script>
+<script  src="../js/لغة.ض.js"></script>
 
-<script  type="module" >
+<script>
     
     // المحتوى الكامل لقواعد اللغة كما طلبته
     var fileContent = `
@@ -249,8 +249,8 @@ RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
 
 اختبار_الاستخدام=0 `;
   
-  window.addEventListener('fileLoaded', () => {
-              fileContent = window.fileContent;
+
+              fileContent = content
         const filename = 'ringsyntax.ring';
         const statusMessageElement = document.getElementById('statusMessage');
 
@@ -259,7 +259,7 @@ RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
             document.getElementById('fileContentDisplay').textContent = fileContent;
         });
      
-    });
+ 
 
     
 
