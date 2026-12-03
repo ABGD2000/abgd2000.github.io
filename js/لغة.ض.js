@@ -1,5 +1,4 @@
  var content = `
-
 changeringkeyword changeringkeyword تغير
 RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
 تغير load تحميل
@@ -141,4 +140,5 @@ RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
 الأن["الدقيقية"] =  رقمي(صف_الزمن[11])
 الأن["الثانية"] =   رقمي(صف_الزمن[13])
 
-اختبار_الاستخدام=0 `;
+اختبار_الاستخدام=0 
+`;
