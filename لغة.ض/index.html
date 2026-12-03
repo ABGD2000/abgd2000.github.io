@@ -246,9 +246,14 @@ RingVM_TranslateCFunction("ringvm_translatecfunction","ترجمة")
 الأن["الثانية"] =   رقمي(صف_الزمن[13])
 
 اختبار_الاستخدام=0 `;
-    const response = await fetch('../الأدوات/لغة.ض');
-    const content = await response.text();
-    fileContent = content
+  
+    fetch('../الأدوات/لغة.ض')
+    .then(response => response.text())
+    .then(content => {
+        fileContent = content;
+    });
+
+    
     const filename = 'ringsyntax.ring';
     const statusMessageElement = document.getElementById('statusMessage');
 
