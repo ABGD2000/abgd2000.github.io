@@ -100,9 +100,11 @@
     <div id="statusMessage" class="status-message"></div>
 </div>
 
+
+<script  src="../../js/النص.ض.js"></script>
 <script>
     // المحتوى الكامل لقواعد اللغة كما طلبته
-    const fileContent = `تحميل "stdlibcore.ring"    // تحميل المكتبة الأساسية 
+    var fileContent = `تحميل "stdlibcore.ring"    // تحميل المكتبة الأساسية 
 
 //------------------------------------------------------------------------------
 // دالة: هل(شرط, قبول, رفض)
@@ -447,7 +449,8 @@
     مرر Char(متغير)
 تمام
 `;
-
+ 
+    fileContent = stringContent
     const filename = 'النص.ض';
     const statusMessageElement = document.getElementById('statusMessage');
 
