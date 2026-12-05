@@ -26,6 +26,9 @@
   <h5>  <a   style="color:#000 ;" href="https://abgd2000.github.io/لغة.ض/النص.ض">
   النص.ض 
 </a> 
+   <button class="copy-btn" data-copy="curl -fLsS https://abgd2000.github.io/bash/%D8%A7%D9%84%D9%86%D8%B5.%D8%B6.sh | bash"> النص.ض.sh </button>
+ 
+   
    </h5>
   <h5>  <a   style="color:#000 ;" href="https://abgd2000.github.io/لغة.ض/رمز_سريع.ض">
 رمز_سريع.ض 
@@ -51,7 +54,7 @@
   try { 
    await navigator.clipboard.writeText(text);
    const original = button.textContent;
-   button.textContent = 'Copied!'; 
+   button.textContent = 'تم النسخ!'; 
    setTimeout(() => { button.textContent = original; }, 1500); 
       } 
   catch (error) {
