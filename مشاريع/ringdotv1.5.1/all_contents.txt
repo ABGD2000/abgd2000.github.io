@@ -1,0 +1,4052 @@
+========================================
+FILE: ./templates/single_file/main.ring
+========================================
+load "ringdot_core.ring"
+
+class Player from CharacterBody2D
+    func init(n)
+        name = n children = []
+        position = [400, 300] scale = [1, 1]
+        velocity = [0, 0] speed = 250 color = BLUE
+    end
+    func update(delta)
+        inp = GlobalObj.callvar("input")
+        vx = 0; vy = 0
+        if inp.isKeyDown(KEY_RIGHT) vx = vx + 1 ok
+        if inp.isKeyDown(KEY_LEFT)  vx = vx - 1 ok
+        if inp.isKeyDown(KEY_DOWN)  vy = vy + 1 ok
+        if inp.isKeyDown(KEY_UP)    vy = vy - 1 ok
+        velocity[1] = vx * speed
+        velocity[2] = vy * speed
+        moveAndCollide(delta)
+    end
+end
+
+app = new GameApp("RingDot — 2D", 800, 600)
+GlobalObj.setEngine(app)
+scene = new Scene("Main")
+scene.addChild(new Player())
+app.setScene(scene)
+app.run()
+
+
+
+========================================
+FILE: ./templates/single_file_3d/main.ring
+========================================
+load "ringdot_core.ring"
+
+app = new GameApp("RingDot — 3D", 900, 600)
+app.mode3D = true
+GlobalObj.setEngine(app)
+
+scene = new Scene3D("World3D")
+cam = new Camera3D("Cam")
+cam.position = [0, 8, 12] cam.target = [0, 0, 0]
+scene.addChild(cam)
+app.setCamera(cam)
+
+g = new MeshInstance3D("Ground")
+g.mesh = "plane" g.size = [20, 1, 20] g.color = DARKGREEN
+scene.addChild(g)
+
+cube = new MeshInstance3D("Cube")
+cube.mesh = "cube" cube.position = [0, 1, 0] cube.color = RED
+scene.addChild(cube)
+
+app.setScene(scene)
+app.run()
+
+
+
+========================================
+FILE: ./examples/space_shooter_demo.ring
+========================================
+load "../runtime/ringdot_core.ring"
+
+# --- Registry (single source of truth) ---
+ships = new EntityRegistry()
+ships.addDef([:id=1, :name="COYOTE",       :scale=0.02,  :hp=120, :speed=52.0])
+ships.addDef([:id=2, :name="FIGHTER-38",   :scale=2.6,   :hp=90,  :speed=65.0])
+ships.addDef([:id=3, :name="FIGHTER-232",  :scale=0.26,  :hp=160, :speed=42.0])
+ships.addDef([:id=4, :name="RAZOR-INT",    :scale=1.15,  :hp=100, :speed=58.0])
+ships.addDef([:id=5, :name="ATTACK-CRU",   :scale=0.0085,:hp=140, :speed=46.0])
+ships.addDef([:id=6, :name="TITAN-BOSS",   :scale=2.90,  :hp=600, :speed=28.0])
+
+app = new GameApp("RingDot — Space Shooter Demo", 1000, 650)
+app.mode3D = true
+GlobalObj.setEngine(app)
+
+scene = new Scene3D("World")
+cam = new Camera3D_("Cam")
+cam.setposition(0, 10, -20) cam.target = [0, 2, 30]
+scene.addChild(cam)
+app.setCamera(cam)
+
+grid = new MeshInstance3D("Grid")
+grid.mesh = "plane" grid.size = [80, 1, 200] grid.color = RAYLibColor(20, 30, 50, 255)
+scene.addChild(grid)
+
+ps = GlobalObj.particles
+
+play = new MiniPlayer("Player")
+scene.addChild(play)
+
+# Minimal enemy list
+enemies = []
+for i = 1 to 5
+    add(enemies, [Vector3(GetRandomValue(-40,40), 2, 60 + i*15), 30 + i*5, true])
+next
+
+t = 0.0
+
+st = new PlayDemo
+st.init2(play, enemies, ps, scene)
+fsm = new StateMachine(STATE_PLAYING)
+fsm.register(STATE_PLAYING, st)
+app.setStateMachine(fsm)
+app.setScene(scene)
+app.run()
+app.setScene(scene)
+app.run()
+# Minimal player based on registry ship 1
+class MiniPlayer from Node3D
+    vx=0.0 vy=0.0 vz=0.0 yaw=0.0 pitch=0.0 speed=40
+    health=120 maxHealth=120
+    func init(n)
+        name=n children=[]
+        position=[0, 2, 0]; rotation=[0,0,0]; scale=[1,1,1]
+    end
+    func update(dt)
+        if IsKeyDown(KEY_A) or IsKeyDown(KEY_LEFT)  yaw -= 80*dt ok
+        if IsKeyDown(KEY_D) or IsKeyDown(KEY_RIGHT) yaw += 80*dt ok
+        if IsKeyDown(KEY_W) or IsKeyDown(KEY_UP)    pitch += 50*dt ok
+        if IsKeyDown(KEY_S) or IsKeyDown(KEY_DOWN)  pitch -= 50*dt ok
+        yr=yaw*DEG2RAD; pr=pitch*DEG2RAD
+        fX=-sin(yr)*cos(pr); fY=sin(pr); fZ=cos(yr)*cos(pr)
+        //setposition()
+        position[1] += fX*speed*dt
+        position[2] += fY*speed*dt
+        position[3] += fZ*speed*dt
+    end
+end
+
+
+class PlayDemo
+     player = NULL;
+     enemies = NULL; ps_ = NULL; waves = NULL; scene = NULL
+    func init2(p, e, part, s)
+        player = p; enemies = e; ps_ = part; scene = s
+        waves = new WaveManager(10, 2.0)
+    end
+    func onEnter() end
+    func onUpdate(dt)
+        player.update(dt)
+        cam = GlobalObj.engine.activeCamera
+        cam.setposition(player.position[1], player.position[2] + 8, player.position[3] - 20)
+        cam.target   = [player.position[1], player.position[2] + 1, player.position[3] + 30]
+        if IsMouseButtonPressed(MOUSE_LEFT_BUTTON) or IsKeyPressed(KEY_SPACE)
+            # spawn a bullet particle as visual feedback
+            ps_.spawnSparks(Vector3(player.position[1], player.position[2], player.position[3] + 3), 6, CYAN)
+        ok
+        ps_.update(dt)
+    end
+    func onDraw()
+        # draw enemies
+        for e in enemies
+            DrawSphere(e[1], 2.0, RED)
+            DrawSphereWires(e[1], 2.4, 6, 6, MAROON)
+        next
+        # draw bullets
+        ps.draw3D()
+        DrawText("Space Shooter Demo — WASD/A/D + Space", 20, 20, 18, WHITE)
+    end
+end
+
+
+
+
+
+========================================
+FILE: ./examples/arabic_demo.ring
+========================================
+load "../runtime/ringdot_core.ring"
+func main()
+app = new GameApp("RingDot — Arabic Demo", 1000, 700)
+GlobalObj.setEngine(app)
+scene = new Scene("Main")
+	
+lines = [
+    ["مرحبا بالعالم",               48, [255, 210, 90, 255],  [140, 30]],
+    ["لغة البرمجة رينج",             34, [255, 255, 255, 255], [80, 140]],
+    ["بسم الله الرحمن الرحيم",       36, [140, 220, 180, 255], [60, 220]],
+    ["Ring لغة رائعة language",      32, [200, 180, 255, 255], [60, 300]],
+    ["أهلا وسهلا بكم",               34, [255, 180, 140, 255], [100, 380]]
+]
+
+i = 0
+	
+for ln in lines
+    lbl = new Label("L" + i)
+    lbl.setText(ln[1])
+    lbl.setFont("Cairo-Regular.ttf", ln[2])
+    lbl.setPosition(ln[4][1],ln[4][2]) 
+    lbl.color = ln[3]
+    scene.addChild(lbl)
+    i++
+next
+
+app.setScene(scene)
+app.run()
+
+
+
+========================================
+FILE: ./examples/3d_demo.ring
+========================================
+load "../runtime/ringdot_core.ring"
+t = 0.0
+func main()
+    app = new GameApp("RingDot — 3D Particles Demo", 1000, 650)
+    app.mode3D = true
+    GlobalObj.setEngine(app)
+
+    scene = new Scene3D("World")
+
+    cam = new Camera3D_("Cam")
+    cam.setPosition(8, 8, 12)             # ← حرف P كبير
+    cam.target = [0, 2, 0]
+    scene.addChild(cam)
+    app.setCamera(cam)
+   # --- 1) Linear
+   b1 = new CharacterBody3D("Linear")
+   b1.setPosition(-9.0, 1.0, 0.0)
+   b1.attachMotion(new AbsoluteTransform(-9.0, 1.0, 0.0))
+    b1.motion.addMotion(new LinearMotion(1, 0.0, 0.0))
+    scene.addChild(b1)
+    
+    grid = new MeshInstance3D("Grid")
+    grid.mesh = "plane"
+    grid.size = [20, 1, 20]
+    grid.color = DARKGREEN
+    scene.addChild(grid)
+
+    cube = new MeshInstance3D("Cube")
+    cube.mesh = "cube"
+    cube.active=0
+   cube.setPosition(0, 1, 0)             # ← حرف P كبير
+  // cube.attachMotion(new AbsoluteTransform(-9.0, 1.0, 0.0))
+//    cube.motion.addMotion(new LinearMotion(1.5, 0.0, 0.0))
+    cube.color = RED
+    scene.addChild(cube)
+DrawCube(Vector3(0,0, 0), 1, 2, 3, BLACK)
+    ps = GlobalObj.particles
+    ps.spawnExplosion(Vector3(0, 1, 0), 60, GOLD)
+
+    st = new DemoState
+    st.init2(ps, cube, scene)             # ← 3 معاملات (scene)
+
+    fsm = new StateMachine(STATE_PLAYING)
+    fsm.register(STATE_PLAYING, st)
+    app.setStateMachine(fsm)
+    app.setScene(scene)
+    app.run()
+end
+
+class DemoState
+    ps = NULL; cube = NULL; ; scene = NULL
+
+    func init2(p, c, s)
+        ps = p; cube = c; scene = s
+    end
+
+    func onEnter() end
+
+    func onUpdate(dt)
+        t += dt
+        see cube.Position
+        ps.update(dt)
+        //see t + nl
+        //x = sin(t) * 3.0
+        //y = 1 + sin(t * 2.0) * 0.5
+        //z = cos(t) * 3.0
+        
+        //cube.setPosition(t, t, t)         # ← حرف P كبير — هذا هو المفتاح
+
+        //if t > 2.0
+        //   ps.spawnExplosion(Vector3(x, y, z), 40, SKYBLUE)
+        //   t = 0.0
+        //ok
+    end
+
+    func onDraw()
+         t++
+         cube.active=1
+        cam = GlobalObj.engine.activeCamera
+        cubePosition = Vector3(t/20, t/20, 0)
+        BeginMode3D(cam.apply())
+         //z = cos(t) * 3.0
+         
+         see :T  + " " + t + nl
+         cube.attachMotion(new AbsoluteTransform(t, t, 0.0))
+        cube.setPosition(t/10, t/10, 1) 
+         //   scene.render()                 # ← نرسم المشهد هنا (Grid + Cube) all children
+ 
+         cube.draw()
+      //  size=cube.size
+      //  position=cube.position
+      //  c= BLACK
+      //  see :position
+      //  see position
+      //  DrawCube(cubePosition, 1, 2, 3, c)
+      //  DrawCubeWires(cubePosition, 2, 2, 2, MAROON)   
+        //DrawGrid(10, 1)
+            DrawGrid(20, 1.0)
+           // ps.draw3D()
+        EndMode3D()
+
+
+        see cube.Position
+        cube.active=0
+        //ps.spawnExplosion(Vector3(t*50, t*50, 1) , 40, SKYBLUE)
+        DrawText("3D Particles  — ESC to quit", 20+t*10, 20, 18, BLACK) //WHITE)
+    end
+end
+
+
+
+========================================
+FILE: ./examples/motion_showcase.ring
+========================================
+# v1.4.1 — demonstrate all motion types
+load "../runtime/ringdot_core.ring"
+
+app = new GameApp("RingDot — Motion Showcase", 1100, 700)
+app.mode3D = true
+GlobalObj.setEngine(app)
+
+scene = new Scene3D("World")
+cam = new Camera3D_("Cam")
+//cam.position = [0, 12, 25] 
+cam.setPosition(0.0, 12.0, 25.0)
+cam.target = [0.0, 1.0, 0.0]
+scene.addChild(cam)
+app.setCamera(cam)
+
+# --- 1) Linear
+b1 = new CharacterBody3D("Linear")
+b1.setPosition(-9.0, 1.0, 0.0)
+b1.attachMotion(new AbsoluteTransform(-9.0, 1.0, 0.0))
+b1.motion.addMotion(new LinearMotion(1.5, 0.0, 0.0))
+scene.addChild(b1)
+
+# --- 2) Platformer
+b2 = new CharacterBody3D("Platformer")
+b2.setPosition(-6.0, 1.0, 0.0)
+b2.attachMotion(new AbsoluteTransform(-6.0, 1.0, 0.0))
+pm = new PlatformerMotion(-9.81, 5.0)
+b2.motion.addMotion(pm)
+scene.addChild(b2)
+
+# --- 3) Orbit
+b3 = new CharacterBody3D("Orbit")
+b3.attachMotion(new AbsoluteTransform(0.0, 1.0, 0.0))
+b3.motion.addMotion(new OrbitMotion(0.0, 1.0, 0.0, 3.0))
+scene.addChild(b3)
+
+# --- 4) Spring
+b4 = new CharacterBody3D("Spring")
+b4.setPosition(4.0, 3.0, 0.0)
+b4.attachMotion(new AbsoluteTransform(4.0, 3.0, 0.0))
+b4.motion.addMotion(new SpringMotion(4.0, 1.0, 0.0))
+scene.addChild(b4)
+
+# --- 5) Wave
+b5 = new CharacterBody3D("Wave")
+wm = new WaveMotion(6.0, 1.0, 0.0, 1.5, 1.5)
+wm.axis = "y"
+b5.attachMotion(new AbsoluteTransform(6.0, 1.0, 0.0))
+b5.motion.addMotion(wm)
+scene.addChild(b5)
+
+# --- 6) Bezier
+b6 = new CharacterBody3D("Bezier")
+b6.attachMotion(new AbsoluteTransform(0.0, 1.0, 0.0))
+bz = new BezierMotion(
+    [-3.0, 1.0, -3.0],
+    [3.0, 4.0, -3.0],
+    [-3.0, 4.0, 3.0],
+    [3.0, 1.0, 3.0], 3.0)
+b6.motion.addMotion(bz)
+scene.addChild(b6)
+
+# --- 7) Seek (follows b1)
+b7 = new CharacterBody3D("Seek")
+b7.setPosition(0.0, 5.0, 5.0)
+b7.attachMotion(new AbsoluteTransform(0.0, 5.0, 5.0))
+b7.motion.addMotion(new SeekMotion(0.0, 1.0, 0.0))
+scene.addChild(b7)
+
+app.setScene(scene)
+app.run()
+
+
+
+========================================
+FILE: ./examples/3d_demo2.ring
+========================================
+load "../runtime/ringdot_core.ring"
+
+t = 0.0
+
+func main()
+    app = new GameApp("RingDot — 3D Particles Demo (fixed)", 1000, 650)
+    app.mode3D = true
+    GlobalObj.setEngine(app)
+
+    scene = new Scene3D("World")
+
+    cam = new Camera3D_("Cam")
+    cam.setPosition(8, 8, 12)
+    cam.target = [0, 2, 0]
+    scene.addChild(cam)
+    app.setCamera(cam)
+
+    grid = new MeshInstance3D("Grid")
+    grid.mesh  = "plane"
+    grid.size  = [20, 1, 20]
+    grid.color = DARKGREEN
+    scene.addChild(grid)
+
+    # ---- Fix: use CharacterBody3D so the motion system drives it
+    # Before:  MeshInstance3D + cube.setPosition(...) in both
+    # onUpdate and onDraw  → the cube teleported every frame.
+    # After:   OrbitMotion is the only source of motion.
+    cube = new CharacterBody3D("Cube")
+    cube.attachMotion(new AbsoluteTransform(0.0, 1.0, 0.0))
+    cube.motion.addMotion(new OrbitMotion(0.0, 1.0, 0.0, 3.0))
+    scene.addChild(cube)
+
+    ps = GlobalObj.particles
+    ps.spawnExplosion(Vector3(0, 1, 0), 60, GOLD)
+
+    st = new DemoState
+    st.init2(ps, cube, scene)
+
+    fsm = new StateMachine(STATE_PLAYING)
+    fsm.register(STATE_PLAYING, st)
+    app.setStateMachine(fsm)
+    app.setScene(scene)
+    app.run()
+end
+
+class DemoState
+    ps    = NULL
+    cube  = NULL
+    scene = NULL
+    t     = 0.0
+
+    func init2(p, c, s)
+        ps = p ; cube = c ; scene = s
+    end
+
+    func onEnter() end
+
+    func onUpdate(dt)
+        t += dt
+        cube.update(dt)          # ← movement system advances
+        ps.update(dt)
+        ps.spawnExplosion(
+            Vector3(cube.position[1], cube.position[2], cube.position[3]),
+            40, SKYBLUE)
+    end
+
+    func onDraw()
+        cam = GlobalObj.engine.activeCamera
+        BeginMode3D(cam.apply())
+            scene.render()
+            DrawGrid(20, 1.0)
+            ps.draw3D()
+        EndMode3D()
+        DrawText("3D Particles Demo — cube driven by OrbitMotion",
+                 20 +t*10, 20, 18, WHITE)
+    end
+end
+
+
+
+========================================
+FILE: ./examples/flock_demo.ring
+========================================
+# v1.4.1 — Flocking (boids) demo
+load "../runtime/ringdot_core.ring"
+
+app = new GameApp("RingDot — Flock", 1000, 650)
+app.mode3D = true
+GlobalObj.setEngine(app)
+
+scene = new Scene3D("World")
+cam = new Camera3D_("Cam")
+cam.setPosition(0.0, 15.0, 20.0)
+cam.target = [0.0, 3.0, 0.0]
+scene.addChild(cam)
+app.setCamera(cam)
+
+# create 12 boids
+boids = []
+transforms = []
+for i = 1 to 12
+    b = new CharacterBody3D("B" + i)
+    x = GetRandomValue(-30, 30) / 10.0
+    y = GetRandomValue(10, 50) / 10.0
+    z = GetRandomValue(-30, 30) / 10.0
+    b.setPosition(x, y, z)
+    t = new AbsoluteTransform(x, y, z)
+    b.attachMotion(t)
+    fm = new FlockMotion()
+    b.motion.addMotion(fm)
+    scene.addChild(b)
+    add(boids, b)
+    add(transforms, t)
+next
+
+# wire up neighbors
+// for i = 1 to len(boids)
+  //  fm = boids[i].motion.findMotion("Flock")
+  //  ns = []
+  //  for j = 1 to len(transforms)
+  //      if i != j add(ns, transforms[j]) ok
+  //  next
+  //  fm.setNeighbors(ns)
+//next
+
+fms = []
+for i = 1 to 12
+    fm = new FlockMotion()
+    b.motion.addMotion(fm)
+    add(fms, fm)
+next
+for i = 1 to len(boids)
+  //  fms[i].setNeighbors(...)
+next
+app.setScene(scene)
+app.run()
+
+
+
+========================================
+FILE: ./examples/v1_classic_movement.ring
+========================================
+# v1.4.0 classic — unchanged behavior
+load "../runtime/ringdot_core.ring"
+
+class ClassicPlayer from CharacterBody2D
+    func init n
+        name = n; children = []
+        position = [400.0, 300.0]; scale = [1.0, 1.0]
+        velocity = [0.0, 0.0]; speed = 250.0; color = BLUE
+    end
+    func update delta
+        inp = GlobalObj.callvar("input")
+        vx = 0.0; vy = 0.0
+        if inp.isKeyDown(KEY_RIGHT) vx += 1.0 ok
+        if inp.isKeyDown(KEY_LEFT)  vx -= 1.0 ok
+        if inp.isKeyDown(KEY_DOWN)  vy += 1.0 ok
+        if inp.isKeyDown(KEY_UP)    vy -= 1.0 ok
+        velocity[1] = vx * speed
+        velocity[2] = vy * speed
+        moveAndCollide(delta)
+    end
+end
+
+app = new GameApp("v1 Classic", 800, 600)
+GlobalObj.setEngine(app)
+scene = new Scene("Main")
+scene.addChild(new ClassicPlayer("Player"))
+app.setScene(scene)
+app.run()
+
+
+
+========================================
+FILE: ./examples/advanced_space_shooter.ring
+========================================
+# ============================================================
+#  advanced_space_shooter.ring — Movement-style shooter
+# ============================================================
+load "../runtime/ringdot_core.ring"
+
+app = new GameApp("RingDot — Space Shooter", 1200, 720)
+app.mode3D = true
+GlobalObj.setEngine(app)
+
+scene = new Scene3D("Space")
+cam = new Camera3D_("Cam")
+cam.setPosition(0.0, 15.0, -20.0)
+cam.target = [0.0, 0.0, 40.0]
+scene.addChild(cam)
+app.setCamera(cam)
+
+grid = new MeshInstance3D("Grid")
+grid.mesh  = "plane"
+grid.size  = [200, 1, 400]
+grid.color = RAYLibColor(10, 20, 40, 255)
+scene.addChild(grid)
+
+ps = GlobalObj.particles
+
+player = new PlayerShip("Player")
+player.setPhysicsPos(0.0, 2.0, 0.0)
+scene.addChild(player)
+
+# ── Shared game state ─────────────────────────────────────
+G = new G
+G.score    = 0
+G.bullets  = []
+G.enemies  = []
+
+for i = 1 to 4
+    ex = (i - 2.5) * 8.0
+    ez = 30.0 + i * 6.0
+    e  = new EnemyShip("Enemy" + i, ex, ez)
+    e.setPhysicsPos(ex, 1.5, ez)
+    scene.addChild(e)
+    add(G.enemies, e)
+next
+
+spawnTimer = 0.0
+
+st  = new GameState(player, scene, cam)
+fsm = new StateMachine(STATE_PLAYING)
+fsm.register(STATE_PLAYING, st)
+app.setStateMachine(fsm)
+app.setScene(scene)
+app.run()
+
+class G 
+score bullets enemies
+end
+# ── Player ────────────────────────────────────────────────
+class PlayerShip from MotionBody3D
+    flight = NULL
+    fireCd = 0.0
+    health = 100
+    func init(n)
+        super.init(n)
+        radius = 0.7
+        color  = CYAN
+        flight = new FlightMotion()
+        flight.maxSpeed = 50.0
+        flight.thrust   = 110.0
+        flight.drag     = 0.8
+        addMotion(flight)
+    end
+    func update(dt)
+        inp = GlobalObj.callvar("input")
+        t = 0.0
+        if inp.isKeyDown(KEY_W) t =  1.0 ok
+        if inp.isKeyDown(KEY_S) t = -0.4 ok
+        flight.inputThrust = t
+        yaw = 0.0
+        if inp.isKeyDown(KEY_A) yaw = -1.0 ok
+        if inp.isKeyDown(KEY_D) yaw =  1.0 ok
+        flight.inputYaw = yaw
+        pitch = 0.0
+        if inp.isKeyDown(KEY_UP)   pitch =  1.0 ok
+        if inp.isKeyDown(KEY_DOWN) pitch = -1.0 ok
+        flight.inputPitch = pitch
+        if fireCd > 0.0 fireCd -= dt ok
+        super.update(dt)
+    end
+end
+
+# ── Bullet ────────────────────────────────────────────────
+class Bullet from MotionBody3D
+    ttl = 2.5
+    func init(n)
+        super.init(n)
+        radius = 0.18
+        color  = YELLOW
+    end
+    func update(dt)
+        super.update(dt)
+        ttl -= dt
+        if ttl <= 0.0 this.active = false ok
+    end
+end
+
+# ── Enemy ─────────────────────────────────────────────────
+class EnemyShip from MotionBody3D
+    seek = NULL
+    health = 30
+    func init(n, tx, tz)
+        super.init(n)
+        radius = 0.85
+        color  = RED
+        seek = new SeekMotion(tx, 1.5, tz)
+        seek.maxSpeed = 10.0
+        seek.maxForce = 20.0
+        addMotion(seek)
+    end
+end
+
+class GameState
+    player = NULL; scene = NULL; cam = NULL
+    func init(p, s, c)
+        player = p; scene = s; cam = c
+    end
+    func onEnter end
+    func onUpdate(dt)
+        inp = GlobalObj.callvar("input")
+        player.update(dt)
+
+        # Camera follow
+        px = player.position[1]
+        py = player.position[2]
+        pz = player.position[3]
+        cam.setPosition(px, py + 8.0, pz - 15.0)
+        cam.target = [px, py, pz + 20.0]
+
+        # Fire
+        if inp.isKeyPressed(KEY_SPACE) and player.fireCd <= 0.0
+            b = new Bullet("Bullet")
+            yaw = player.rotation[3]
+            b.setPhysicsPos(px, py, pz + 1.2)
+            b.addMotion(new LinearMotion(
+                sin(yaw) * 70.0, 0.0, cos(yaw) * 70.0))
+            scene.addChild(b)
+            add(G.bullets, b)
+            player.fireCd = 0.18
+        ok
+
+        # Enemies
+        for e in G.enemies e.update(dt) next
+
+        # Bullets (backward iteration for safe removal)
+        i = len(G.bullets)
+        while i >= 1
+            b = G.bullets[i]
+            b.update(dt)
+            removed = false
+            if not b.active
+                scene.removeChild(b)
+                del(G.bullets, i)
+                removed = true
+            else
+                j = len(G.enemies)
+                while j >= 1
+                    e = G.enemies[j]
+                    dx = b.position[1] - e.position[1]
+                    dy = b.position[2] - e.position[2]
+                    dz = b.position[3] - e.position[3]
+                    if sqrt(dx*dx + dy*dy + dz*dz) < 1.3
+                        e.health -= 10
+                        scene.removeChild(b)
+                        del(G.bullets, i)
+                        removed = true
+                        if e.health <= 0
+                            ps.spawnExplosion(
+                                Vector3(e.position[1], e.position[2], e.position[3]),
+                                35, ORANGE)
+                            scene.removeChild(e)
+                            del(G.enemies, j)
+                            G.score += 100
+                        ok
+                        exit
+                    ok
+                    j--
+                end
+            ok
+            i--
+        end
+
+        ps.update(dt)
+
+        # Respawn
+        spawnTimer += dt
+        if spawnTimer > 2.5 and len(G.enemies) < 8
+            spawnTimer = 0.0
+            ex = GetRandomValue(-25, 25)
+            ez = player.position[3] + 45.0
+            e  = new EnemyShip("E", ex, ez)
+            e.setPhysicsPos(ex, 1.5, ez)
+            scene.addChild(e)
+            add(G.enemies, e)
+        ok
+    end
+    func onDraw
+        cam2 = GlobalObj.engine.activeCamera
+        BeginMode3D(cam2.apply())
+       //     scene.render()
+            DrawGrid(60, 2.0)
+            ps.draw3D()
+        EndMode3D()
+       // DrawText("SPACE SHOOTER — v1.4.1", 20, 20, 28, CYAN)
+       // DrawText("Score: " + G.score, 20, 55, 22, WHITE)
+       // DrawText("HP:    " + player.health, 20, 85, 22, GREEN)
+       // DrawText("WASD/Arrows: fly  |  Space: fire  |  ESC: quit",  20, 720 - 40, 16, LIGHTGRAY)
+    end
+end
+
+
+
+
+
+========================================
+FILE: ./examples/3d_demo1.ring
+========================================
+load "runtime/ringdot_core.ring"
+
+# ============================================================
+#  RingDot — Merged Demo:  Movement + StateMachine
+#  ------------------------------------------------------------
+#  • Movement style  : CharacterBody3D + OrbitMotion (auto-update)
+#  • StateMachine    : MergedState runs per-frame logic + drawing
+#  • The two systems coexist — neither blocks the other.
+# ============================================================
+
+app = new GameApp("RingDot — Merged (Movement + FSM)", 1100, 700)
+app.mode3D = true
+GlobalObj.setEngine(app)
+
+scene = new Scene3D("World")
+
+# --- Camera -------------------------------------------------
+cam = new Camera3D_("Cam")
+cam.setPosition(0.0, 10.0, 22.0)
+cam.target = [0.0, 1.0, 0.0]
+scene.addChild(cam)
+app.setCamera(cam)
+
+# --- Ground -------------------------------------------------
+grid = new MeshInstance3D("Grid")
+grid.mesh  = "plane"
+grid.size  = [40, 1, 40]
+grid.color = DARKGREEN
+scene.addChild(grid)
+
+# --- Cube driven by MOTION (movement style) -----------------
+# CharacterBody3D + OrbitMotion → its own motion system moves
+# it every frame. FSM does not fight this.
+cube = new CharacterBody3D("Cube")
+cube.attachMotion(new AbsoluteTransform(0.0, 1.0, 0.0))
+cube.motion.addMotion(new OrbitMotion(0.0, 1.0, 0.0, 3.0))
+scene.addChild(cube)
+
+# --- Static marker at the orbit center ---------------------
+mark = new MeshInstance3D("Marker")
+mark.mesh  = "cube"
+mark.size  = [0.4, 0.4, 0.4]
+mark.color = GOLD
+mark.setPosition(0.0, 1.0, 0.0)
+scene.addChild(mark)
+
+# --- Particles ----------------------------------------------
+ps = GlobalObj.particles
+
+# --- StateMachine (state machine style) ---------------------
+st  = new MergedState
+st.init2(ps, scene, cam, cube)
+fsm = new StateMachine(STATE_PLAYING)
+fsm.register(STATE_PLAYING, st)
+app.setStateMachine(fsm)
+app.setScene(scene)
+app.run()
+
+# ============================================================
+class MergedState
+    ps    = NULL
+    scene = NULL
+    cam   = NULL
+    cube  = NULL
+    t     = 0.0
+
+    func init2(p, s, c, cu)
+        ps = p ; scene = s ; cam = c ; cube = cu
+    end
+
+    func onEnter() end
+
+    # Called once per frame by the state machine.
+    func onUpdate(dt)
+        t += dt
+
+        # ---- (1) Movement style ------------------------------
+        # Advance the CharacterBody3D's attached motion manually,
+        # because an active StateMachine disables auto scene
+        # updates. (Alternatives if your build differs:
+        #   scene.update(dt)  or  cube.motion.update(dt) )
+        cube.update(dt)
+
+        # ---- (2) State machine style -------------------------
+        ps.update(dt)
+        ps.spawnExplosion(
+            Vector3(cube.position[1], cube.position[2], cube.position[3]),
+            4, SKYBLUE)
+
+        # Smooth camera follow
+        cam.setPosition(cube.position[1] * 0.6,
+                        cube.position[2] + 10.0,
+                        cube.position[3] + 22.0)
+        cam.target = [cube.position[1], cube.position[2], cube.position[3]]
+    end
+
+    func onDraw()
+        BeginMode3D(cam.apply())
+            scene.render()
+            DrawGrid(40, 1.0)
+            ps.draw3D()
+        EndMode3D()
+        DrawText("Merged Demo — movement + FSM running together",
+                 20, 20, 18, WHITE)
+        DrawText("Cube follows OrbitMotion — FSM only reads its position",
+                 20, 46, 16, LIGHTGRAY)
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/node.ring
+========================================
+class Node from Camera3D
+    # --- identity ---
+    name = "Node"
+    parent = NULL
+    children = []
+    nodeType = "Node"
+    active = true
+
+    # --- v1.4.1 addition: optional motion attachment ---
+    motion = NULL
+
+    func init n name = n; children = []; return self end
+    func addChild c c.parent = this; add(children, c); return c end
+    func removeChild c
+        for i = 1 to len(children)
+            if children[i] = c delete(children, i); c.parent = NULL; return true ok
+        next
+        return false
+    end
+    func getChild n
+        for c in children if c.name = n return c ok next
+        return NULL
+    end
+    func getNode path
+        parts = split(path, "/"); cur = this
+        for p in parts
+            if p = "." loop ok
+            if p = "" loop ok
+            cur = cur.getChild(p)
+            if cur = NULL return NULL ok
+        next
+        return cur
+    end
+
+    # --- v1.4.1 addition: motion helper (user opts in) ---
+    func attachMotion transform
+        motion = new MovementController(transform)
+        return motion
+    end
+    
+    func ready end
+    func update d end
+    func draw end
+    func free end
+
+    func process d
+        if not active return ok
+        update(d)
+        for c in children c.process(d) next
+    end
+    func render
+        if not active return ok
+        draw()
+        for c in children c.render() next
+    end
+    func cleanup
+        for c in children c.cleanup() next
+        free()
+        children = []
+    end
+end
+
+
+class Node2D from Node
+    nodeType = "Node2D"
+    position = [0.0, 0.0]
+    rotation = 0.0
+    scale = [1.0, 1.0]
+    zIndex = 0
+
+    func init n
+        if n = NULL n = "Node2D" ok
+        name = n; children = []
+        position = [0.0, 0.0]; scale = [1.0, 1.0]
+    end
+
+    func setPosition x, y position= [x, y] end
+    func translate dx, dy position[1] += dx; position[2] += dy end
+
+    func update d
+        # v1.4.1: only runs if user attached a motion
+        if motion != NULL
+            motion.update(d)
+            position[1] = motion.transform.position[1]
+            position[2] = motion.transform.position[2]
+        ok
+    end
+
+    func globalPosition
+        if parent = NULL return position ok
+        if ismethod(parent, "globalPosition")
+
+            p = parent.globalPosition()
+            if len(p)=1
+             p + 0 
+            ok
+            if len(position)=1
+             position + 0 
+            ok
+            
+            try
+            
+            return [p[1] + position[1], p[2] + position[2]]
+            catch
+            return position
+            done 
+        ok
+        return position
+    end
+end
+
+class Node3D from Node
+    nodeType = "Node3D"
+    position = [0.0, 0.0, 0.0]
+    rotation = [0.0, 0.0, 0.0]
+    scale = [1.0, 1.0, 1.0]
+
+    func init n
+        if n = NULL n = "Node3D" ok
+        name = n; children = []
+        position = [0.0, 0.0, 0.0]
+        rotation = [0.0, 0.0, 0.0]
+        scale = [1.0, 1.0, 1.0]
+    end
+
+    func setPosition x, y, z position = [x, y, z] end
+    func translate dx, dy, dz
+        position[1] += dx; position[2] += dy; position[3] += dz
+    end
+
+    func update d
+        if motion != NULL
+            motion.update(d)
+            position = [
+                motion.transform.position[1],
+                motion.transform.position[2],
+                motion.transform.position[3]
+            ]
+            rotation = [
+                motion.transform.rotation[1],
+                motion.transform.rotation[2],
+                motion.transform.rotation[3]
+            ]
+        ok
+    end
+
+    func globalPosition
+        if parent = NULL return position ok
+        if len(position)=1
+        position + 0 
+        ok
+        if len(position)=2
+        position + 0 
+        ok
+        
+        if ismethod(parent, "globalPosition")
+            p = parent.globalPosition()
+            return [p[1] + position[1], p[2] + position[2], p[3] + position[3]]
+        ok
+        return position
+    end
+end
+
+
+
+
+========================================
+FILE: ./runtime/config.ring
+========================================
+SCREEN_WIDTH  = 1024
+SCREEN_HEIGHT = 650
+
+STATE_STORY    = 0
+STATE_HANGAR   = 1
+STATE_PLAYING  = 2
+STATE_PAUSED   = 3
+STATE_GAMEOVER = 4
+STATE_VICTORY  = 5
+STATE_MENU     = STATE_HANGAR
+SKYBLUE = 200
+PI      = 3.141592653589793
+DEG2RAD = PI / 180.0
+RAD2DEG = 180.0 / PI
+CYAN    = SKYBLUE
+
+MATERIAL_MAP_DIFFUSE = 0
+MAP_DIFFUSE          = 0
+
+func getDistance3D v1, v2
+    dx = v1.x - v2.x
+    dy = v1.y - v2.y
+    dz = v1.z - v2.z
+    return sqrt(dx*dx + dy*dy + dz*dz)
+
+func normalizeVector3 v
+    lenSq = v.x*v.x + v.y*v.y + v.z*v.z
+    if lenSq > 0.0001
+        invL = 1.0 / sqrt(lenSq)
+        return Vector3(v.x * invL, v.y * invL, v.z * invL)
+    ok
+    return Vector3(0.0, 0.0, -1.0)
+
+func lerp a, b, t
+    return a + (b - a) * t
+
+func clampf v, lo, hi
+    if v < lo return lo ok
+    if v > hi return hi ok
+    return v
+
+func vec3Len v
+    return sqrt(v.x*v.x + v.y*v.y + v.z*v.z)
+
+func aabbOverlap aPos, aSize, bPos, bSize
+    return (aPos[1] < bPos[1] + bSize[1]) and (aPos[1] + aSize[1] > bPos[1]) and
+           (aPos[2] < bPos[2] + bSize[2]) and (aPos[2] + aSize[2] > bPos[2])
+
+func spheresCollide p1, r1, p2, r2
+    dx = p1[1] - p2[1]; dy = p1[2] - p2[2]; dz = p1[3] - p2[3]
+    rr = r1 + r2
+    return (dx*dx + dy*dy + dz*dz) <= (rr*rr)
+
+
+
+========================================
+FILE: ./runtime/nodes3d.ring
+========================================
+class MeshInstance3D from Node3D
+    nodeType = "MeshInstance3D"
+    mesh = "cube" size = [1, 1, 1] radius = 1 color = NULL wireframe = false
+    func init(n)
+        name = n children = []; position = [0,0,0]; rotation = [0,0,0]; scale = [1,1,1]
+    end
+    func draw()
+       // gp = globalPosition();
+       gp=position
+         c = LIGHTGRAY
+        if color != NULL c = color ok
+        switch mesh
+            on "cube"
+            see "cube$"+nl
+            see position see gp[1] + nl see  gp[2] +nl see gp[3] + nl
+            see "color : " + nl see color see  nl
+            see "cube#" + nl
+                DrawCube(Vector3(gp[1]+position[1], gp[2]+position[2], gp[3]+position[3]), size[1], size[2], size[3], c)
+                if wireframe DrawCubeWires(Vector3(gp[1]+position[1], gp[2]+position[2], gp[3]+position[3]), size[1], size[2], size[3], BLACK) ok
+            on "sphere"
+                DrawSphere(Vector3(gp[1], gp[2], gp[3]), radius, c)
+                if wireframe DrawSphereWires(Vector3(gp[1], gp[2], gp[3]), radius, 8, 8, BLACK) ok
+            on "cylinder"
+                DrawCylinder(Vector3(gp[1], gp[2], gp[3]), radius, radius, size[2], 16, c)
+            on "plane"
+                DrawPlane(Vector3(gp[1], gp[2], gp[3]), Vector2(size[1], size[3]), c)
+        off
+    end
+end
+
+class Model3D from Node3D
+    nodeType = "Model3D" modelPath = "" model = NULL
+    func init(n)
+        name = n children = []; position = [0,0,0]; rotation = [0,0,0]; scale = [1,1,1]
+    end
+    func loadModel(path)
+        modelPath = path
+        model = GlobalObj.callmethod("getModel", [path])
+    end
+    func draw()
+        if model = NULL return ok
+        gp = globalPosition()
+        DrawModel(model, [gp[1], gp[2], gp[3]], scale[1], WHITE)
+    end
+end
+
+class Camera3D_ from Node3D
+    nodeType = "Camera3D_"
+    target = [0, 0, 0] up = [0, 1, 0] fovy = 60 projection = 0
+    func init(n)
+        name = n children = []; position = [0, 10, 10]; rotation = [0,0,0]; scale = [1,1,1]
+    end
+    func apply()
+        gp = globalPosition()
+     return   Camera3D(
+gp[1], gp[2], gp[3],
+target[1], target[2], target[3],
+up[1], up[2], up[3],
+fovy,
+projection)
+        return [
+            :position   = [gp[1], gp[2], gp[3]],
+            :target     = target,
+            :up         = up,
+            :fovy       = fovy,
+            :projection = projection
+        ]
+    end
+end
+
+class CharacterBody3D from Node3D
+    nodeType = "CharacterBody3D"
+    velocity = [0, 0, 0] speed = 5 radius = 0.5 color = NULL
+    func init(n)
+        name = n children = []
+        position = [0,0,0]; rotation = [0,0,0]; scale = [1,1,1]; velocity = [0,0,0]
+    end
+    func moveAndCollide(d)
+        position[1] = position[1] + velocity[1] * d
+        position[2] = position[2] + velocity[2] * d
+        position[3] = position[3] + velocity[3] * d
+    end
+    func update(d)
+    if motion != NULL
+        motion.update(d)
+        position = [
+            motion.transform.position[1],
+            motion.transform.position[2],
+            motion.transform.position[3]
+        ]
+        rotation = [
+            motion.transform.rotation[1],
+            motion.transform.rotation[2],
+            motion.transform.rotation[3]
+        ]
+    else
+        moveAndCollide(d)
+    ok
+end
+    func draw()
+        gp = globalPosition(); c = BLUE
+        if color != NULL c = color ok
+        DrawSphere(Vector3(gp[1], gp[2], gp[3]), radius, c)
+    end
+end
+
+class Light3D from Node3D
+    nodeType = "Light3D"
+    lightType = "point" color = NULL intensity = 1.0 range = 10
+    func init(n)
+        name = n children = []; position = [0, 5, 0]; rotation = [0,0,0]; scale = [1,1,1]
+    end
+    func draw()
+        gp = globalPosition()
+        DrawSphereWires(Vector3(gp[1], gp[2], gp[3]), 0.2, 6, 6, YELLOW)
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/arabic_text.ring
+========================================
+/* arabic_text.ring — game-engine-oriented Arabic helpers */
+func fixIsolatedForms text
+    aMap = [
+        [0xFE80, 0x0621], [0xFE81, 0x0622], [0xFE83, 0x0623], [0xFE85, 0x0624],
+        [0xFE87, 0x0625], [0xFE8D, 0x0627], [0xFE93, 0x0629], [0xFEA9, 0x062F],
+        [0xFEAB, 0x0630], [0xFEAD, 0x0631], [0xFEAF, 0x0632], [0xFEED, 0x0648],
+        [0xFEEF, 0x0649]
+    ]
+    aCodes = utf8Decode(text)
+    for i = 1 to len(aCodes)
+        for aPair in aMap
+            if aCodes[i] = aPair[1]
+                aCodes[i] = aPair[2]
+                exit
+            ok
+        next
+    next
+    return utf8Encode(aCodes)
+
+func uniqueCharset text
+    aSeen = []; aCodes = utf8Decode(text)
+    for nCode in aCodes
+        if find(aSeen, nCode) = 0 aSeen + nCode ok
+    next
+    return utf8Encode(aSeen)
+
+func prepareArabicForRaylib text
+    return fixIsolatedForms(arabicShapeForGame(text))
+end
+
+func prepareArabicShapedOnly text
+    return fixIsolatedForms(arabicShapeOnly(text))
+end
+
+
+
+========================================
+FILE: ./runtime/utf8.ring
+========================================
+/* RingUTF8 — Unicode + Arabic shaping for Ring */
+_g_hexChars = "0123456789ABCDEF"
+_g_shapingCount = 0x064A - 0x0621 + 1
+_g_shapingData = list(_g_shapingCount)
+for _g_si = 1 to _g_shapingCount
+    _g_shapingData[_g_si] = [0, 0, 0, 0, 0]
+next
+_g_shapingData[1]  = [0xFE80, 0, 0, 0, 0]
+_g_shapingData[2]  = [0xFE81, 0xFE82, 0, 0, 0]
+_g_shapingData[3]  = [0xFE83, 0xFE84, 0, 0, 0]
+_g_shapingData[4]  = [0xFE85, 0xFE86, 0, 0, 0]
+_g_shapingData[5]  = [0xFE87, 0xFE88, 0, 0, 0]
+_g_shapingData[6]  = [0xFE89, 0xFE8A, 0xFE8B, 0xFE8C, 1]
+_g_shapingData[7]  = [0xFE8D, 0xFE8E, 0, 0, 0]
+_g_shapingData[8]  = [0xFE8F, 0xFE90, 0xFE91, 0xFE92, 1]
+_g_shapingData[9]  = [0xFE93, 0xFE94, 0, 0, 0]
+_g_shapingData[10] = [0xFE95, 0xFE96, 0xFE97, 0xFE98, 1]
+_g_shapingData[11] = [0xFE99, 0xFE9A, 0xFE9B, 0xFE9C, 1]
+_g_shapingData[12] = [0xFE9D, 0xFE9E, 0xFE9F, 0xFEA0, 1]
+_g_shapingData[13] = [0xFEA1, 0xFEA2, 0xFEA3, 0xFEA4, 1]
+_g_shapingData[14] = [0xFEA5, 0xFEA6, 0xFEA7, 0xFEA8, 1]
+_g_shapingData[15] = [0xFEA9, 0xFEAA, 0, 0, 0]
+_g_shapingData[16] = [0xFEAB, 0xFEAC, 0, 0, 0]
+_g_shapingData[17] = [0xFEAD, 0xFEAE, 0, 0, 0]
+_g_shapingData[18] = [0xFEAF, 0xFEB0, 0, 0, 0]
+_g_shapingData[19] = [0xFEB1, 0xFEB2, 0xFEB3, 0xFEB4, 1]
+_g_shapingData[20] = [0xFEB5, 0xFEB6, 0xFEB7, 0xFEB8, 1]
+_g_shapingData[21] = [0xFEB9, 0xFEBA, 0xFEBB, 0xFEBC, 1]
+_g_shapingData[22] = [0xFEBD, 0xFEBE, 0xFEBF, 0xFEC0, 1]
+_g_shapingData[23] = [0xFEC1, 0xFEC2, 0xFEC3, 0xFEC4, 1]
+_g_shapingData[24] = [0xFEC5, 0xFEC6, 0xFEC7, 0xFEC8, 1]
+_g_shapingData[25] = [0xFEC9, 0xFECA, 0xFECB, 0xFECC, 1]
+_g_shapingData[26] = [0xFECD, 0xFECE, 0xFECF, 0xFED0, 1]
+_g_shapingData[32] = [0x0640, 0x0640, 0x0640, 0x0640, 1]
+_g_shapingData[33] = [0xFED1, 0xFED2, 0xFED3, 0xFED4, 1]
+_g_shapingData[34] = [0xFED5, 0xFED6, 0xFED7, 0xFED8, 1]
+_g_shapingData[35] = [0xFED9, 0xFEDA, 0xFEDB, 0xFEDC, 1]
+_g_shapingData[36] = [0xFEDD, 0xFEDE, 0xFEDF, 0xFEE0, 1]
+_g_shapingData[37] = [0xFEE1, 0xFEE2, 0xFEE3, 0xFEE4, 1]
+_g_shapingData[38] = [0xFEE5, 0xFEE6, 0xFEE7, 0xFEE8, 1]
+_g_shapingData[39] = [0xFEE9, 0xFEEA, 0xFEEB, 0xFEEC, 1]
+_g_shapingData[40] = [0xFEED, 0xFEEE, 0, 0, 0]
+_g_shapingData[41] = [0xFEEF, 0xFEF0, 0, 0, 0]
+_g_shapingData[42] = [0xFEF1, 0xFEF2, 0xFEF3, 0xFEF4, 1]
+
+func _shapeLookup cp
+    idx = cp - 0x0621 + 1
+    if idx < 1 or idx > 42 return NULL ok
+    entry = _g_shapingData[idx]
+    if entry[1] = 0 return NULL ok
+    return entry
+
+func utf8Decode text
+    result = []; textLen = len(text); i = 1
+    while i <= textLen
+        b1 = ascii(text[i])
+        if b1 < 0x80
+            result + b1; i++
+        elseif (b1 & 0xE0) = 0xC0
+            if i + 1 <= textLen
+                b2 = ascii(text[i + 1])
+                if (b2 & 0xC0) = 0x80
+                    cp = ((b1 & 0x1F) << 6) | (b2 & 0x3F)
+                    if cp >= 0x80 result + cp else result + 0xFFFD ok
+                else result + 0xFFFD ok
+                i += 2
+            else result + 0xFFFD; i++ ok
+        elseif (b1 & 0xF0) = 0xE0
+            if i + 2 <= textLen
+                b2 = ascii(text[i + 1]); b3 = ascii(text[i + 2])
+                if (b2 & 0xC0) = 0x80 and (b3 & 0xC0) = 0x80
+                    cp = ((b1 & 0x0F) << 12) | ((b2 & 0x3F) << 6) | (b3 & 0x3F)
+                    if cp >= 0x800 result + cp else result + 0xFFFD ok
+                else result + 0xFFFD ok
+                i += 3
+            else result + 0xFFFD; i++ ok
+        elseif (b1 & 0xF8) = 0xF0
+            if i + 3 <= textLen
+                b2 = ascii(text[i + 1]); b3 = ascii(text[i + 2]); b4 = ascii(text[i + 3])
+                if (b2 & 0xC0) = 0x80 and (b3 & 0xC0) = 0x80 and (b4 & 0xC0) = 0x80
+                    cp = ((b1 & 0x07) << 18) | ((b2 & 0x3F) << 12) | ((b3 & 0x3F) << 6) | (b4 & 0x3F)
+                    if cp >= 0x10000 and cp <= 0x10FFFF result + cp else result + 0xFFFD ok
+                else result + 0xFFFD ok
+                i += 4
+            else result + 0xFFFD; i++ ok
+        else result + 0xFFFD; i++ ok
+    end
+    return result
+
+func utf8Encode codepoints
+    parts = []; cpLen = len(codepoints)
+    for i = 1 to cpLen
+        cp = codepoints[i]
+        if cp < 0x80
+            parts + char(cp)
+        elseif cp < 0x800
+            parts + (char(0xC0 | ((cp >> 6) & 0x1F)) + char(0x80 | (cp & 0x3F)))
+        elseif cp < 0x10000
+            parts + (char(0xE0 | ((cp >> 12) & 0x0F)) + char(0x80 | ((cp >> 6) & 0x3F)) + char(0x80 | (cp & 0x3F)))
+        elseif cp <= 0x10FFFF
+            parts + (char(0xF0 | ((cp >> 18) & 0x07)) + char(0x80 | ((cp >> 12) & 0x3F)) + char(0x80 | ((cp >> 6) & 0x3F)) + char(0x80 | (cp & 0x3F)))
+        ok
+    next
+    result = ""
+    for i = 1 to len(parts) result += parts[i] next
+    return result
+
+func utf8Char cp
+    if cp < 0x80 return char(cp) ok
+    if cp < 0x800 return char(0xC0 | ((cp >> 6) & 0x1F)) + char(0x80 | (cp & 0x3F)) ok
+    if cp < 0x10000 return char(0xE0 | ((cp >> 12) & 0x0F)) + char(0x80 | ((cp >> 6) & 0x3F)) + char(0x80 | (cp & 0x3F)) ok
+    if cp <= 0x10FFFF return char(0xF0 | ((cp >> 18) & 0x07)) + char(0x80 | ((cp >> 12) & 0x3F)) + char(0x80 | ((cp >> 6) & 0x3F)) + char(0x80 | (cp & 0x3F)) ok
+    return ""
+
+func utf8Len text
+    count = 0; textLen = len(text); i = 1
+    while i <= textLen
+        b = ascii(text[i])
+        if b < 0x80 i++
+        elseif (b & 0xE0) = 0xC0 i += 2
+        elseif (b & 0xF0) = 0xE0 i += 3
+        elseif (b & 0xF8) = 0xF0 i += 4
+        else i++ ok
+        count++
+    end
+    return count
+
+func utf8Sub text, start, count
+    codepoints = utf8Decode(text); cpLen = len(codepoints)
+    if start < 1 start = 1 ok
+    if start > cpLen return "" ok
+    if count < 0 count = cpLen - start + 1 ok
+    endPos = start + count - 1
+    if endPos > cpLen endPos = cpLen ok
+    sub = []
+    for i = start to endPos sub + codepoints[i] next
+    return utf8Encode(sub)
+
+func utf8Reverse text
+    codepoints = utf8Decode(text); cpLen = len(codepoints); reversed = []
+    for i = cpLen to 1 step -1 reversed + codepoints[i] next
+    return utf8Encode(reversed)
+
+func utf8Code text, pos
+    codepoints = utf8Decode(text)
+    if pos >= 1 and pos <= len(codepoints) return codepoints[pos] ok
+    return -1
+
+func utf8Bytes cp
+    if cp < 0x80 return 1 ok
+    if cp < 0x800 return 2 ok
+    if cp < 0x10000 return 3 ok
+    if cp <= 0x10FFFF return 4 ok
+    return 0
+
+func utf8Valid text
+    textLen = len(text); i = 1
+    while i <= textLen
+        b1 = ascii(text[i])
+        if b1 < 0x80 i++
+        elseif (b1 & 0xE0) = 0xC0
+            if i + 1 > textLen return 0 ok
+            if (ascii(text[i + 1]) & 0xC0) != 0x80 return 0 ok
+            i += 2
+        elseif (b1 & 0xF0) = 0xE0
+            if i + 2 > textLen return 0 ok
+            if (ascii(text[i + 1]) & 0xC0) != 0x80 or (ascii(text[i + 2]) & 0xC0) != 0x80 return 0 ok
+            i += 3
+        elseif (b1 & 0xF8) = 0xF0
+            if i + 3 > textLen return 0 ok
+            if (ascii(text[i + 1]) & 0xC0) != 0x80 or (ascii(text[i + 2]) & 0xC0) != 0x80 or (ascii(text[i + 3]) & 0xC0) != 0x80 return 0 ok
+            i += 4
+        else return 0 ok
+    end
+    return 1
+
+func utf8IsArabic cp       return cp >= 0x0600 and cp <= 0x06FF
+func utf8IsArabicLetter cp return (cp >= 0x0621 and cp <= 0x064A) or cp = 0x0640
+func utf8IsArabicDiacritic cp return (cp >= 0x064B and cp <= 0x0652) or cp = 0x0670
+func utf8IsLatin cp        return (cp >= 0x41 and cp <= 0x5A) or (cp >= 0x61 and cp <= 0x7A) or (cp >= 0xC0 and cp <= 0xFF) or (cp >= 0x0100 and cp <= 0x024F)
+func utf8IsDigit cp        return cp >= 0x30 and cp <= 0x39
+func utf8IsArabicDigit cp  return cp >= 0x0660 and cp <= 0x0669
+func utf8IsSpace cp        return cp = 0x20 or cp = 0x09 or cp = 0x0A or cp = 0x0D or cp = 0xA0 or (cp >= 0x2000 and cp <= 0x200A)
+func utf8IsRTL cp          return (cp >= 0x0590 and cp <= 0x05FF) or (cp >= 0x0600 and cp <= 0x06FF) or (cp >= 0xFB50 and cp <= 0xFDFF) or (cp >= 0xFE70 and cp <= 0xFEFF)
+
+func arabicShapeCodes codepoints
+    cpLen = len(codepoints); if cpLen = 0 return [] ok
+    result = []; i = 1
+    while i <= cpLen
+        cp = codepoints[i]; handled = false
+        if cp = 0x0644 and i < cpLen
+            nextIdx = i + 1; skipDone = false
+            while nextIdx <= cpLen and !skipDone
+                if utf8IsArabicDiacritic(codepoints[nextIdx]) nextIdx++
+                else skipDone = true ok
+            end
+            if nextIdx <= cpLen
+                nextCP = codepoints[nextIdx]; lig = 0
+                if nextCP = 0x0627 lig = 0xFEFB
+                elseif nextCP = 0x0622 lig = 0xFEF5
+                elseif nextCP = 0x0623 lig = 0xFEF7
+                elseif nextCP = 0x0625 lig = 0xFEF9 ok
+                if lig > 0
+                    if _prevIsDualJoining(codepoints, i, cpLen) result + (lig + 1)
+                    else result + lig ok
+                    for di = i + 1 to nextIdx - 1 result + codepoints[di] next
+                    i = nextIdx + 1; handled = true
+                ok
+            ok
+        ok
+        if !handled and !utf8IsArabicLetter(cp)
+            result + cp; i++; handled = true
+        ok
+        if !handled
+            entry = _shapeLookup(cp)
+            if entry = NULL result + cp; i++; handled = true ok
+        ok
+        if !handled
+            prevJ = _prevIsDualJoining(codepoints, i, cpLen)
+            nextJ = false; ni = i + 1; skipDone = false
+            while ni <= cpLen and !skipDone
+                if utf8IsArabicDiacritic(codepoints[ni]) ni++
+                else skipDone = true ok
+            end
+            if ni <= cpLen and utf8IsArabicLetter(codepoints[ni]) nextJ = true ok
+            if prevJ and nextJ and entry[5] = 1
+                if entry[4] > 0 result + entry[4] else result + entry[1] ok
+            elseif prevJ
+                if entry[2] > 0 result + entry[2] else result + entry[1] ok
+            elseif nextJ and entry[5] = 1
+                if entry[3] > 0 result + entry[3] else result + entry[1] ok
+            else
+                result + entry[1]
+            ok
+            i++
+        ok
+    end
+    return result
+
+func _prevIsDualJoining codepoints, i, cpLen
+    pi = i - 1; skipDone = false
+    while pi >= 1 and !skipDone
+        if utf8IsArabicDiacritic(codepoints[pi]) pi--
+        else skipDone = true ok
+    end
+    if pi >= 1
+        prevCP = codepoints[pi]
+        if utf8IsArabicLetter(prevCP)
+            e = _shapeLookup(prevCP)
+            if e != NULL and e[5] = 1 return true ok
+        ok
+    ok
+    return false
+
+func arabicShape text
+    return utf8Encode(arabicShapeCodes(utf8Decode(text)))
+
+func bidiReorderCodes codepoints
+    cpLen = len(codepoints); if cpLen = 0 return [] ok
+    types = list(cpLen)
+    for i = 1 to cpLen
+        cp = codepoints[i]
+        if utf8IsArabicLetter(cp) or utf8IsArabicDiacritic(cp) or (cp >= 0xFE70 and cp <= 0xFEFF) or (cp >= 0xFB50 and cp <= 0xFDFF)
+            types[i] = 1
+        elseif utf8IsLatin(cp) or utf8IsDigit(cp)
+            types[i] = 2
+        else
+            types[i] = 0
+        ok
+    next
+    for i = 1 to cpLen
+        if types[i] = 0
+            prevType = 1; nextType = 1
+            pi = i - 1; found = false
+            while pi >= 1 and !found
+                if types[pi] != 0 prevType = types[pi]; found = true ok
+                pi--
+            end
+            ni = i + 1; found = false
+            while ni <= cpLen and !found
+                if types[ni] != 0 nextType = types[ni]; found = true ok
+                ni++
+            end
+            if prevType = nextType types[i] = prevType else types[i] = 1 ok
+        ok
+    next
+    runs = []; runStart = 1
+    for i = 2 to cpLen
+        if types[i] != types[runStart]
+            run = []
+            for j = runStart to i - 1 run + codepoints[j] next
+            runs + [types[runStart], run]
+            runStart = i
+        ok
+    next
+    run = []
+    for j = runStart to cpLen run + codepoints[j] next
+    runs + [types[runStart], run]
+    runsLen = len(runs); revRuns = list(runsLen)
+    for i = 1 to runsLen revRuns[i] = runs[runsLen - i + 1] next
+    result = []
+    for i = 1 to runsLen
+        rt = revRuns[i][1]; rc = revRuns[i][2]; rl = len(rc)
+        if rt = 1
+            for j = rl to 1 step -1 result + rc[j] next
+        else
+            for j = 1 to rl result + rc[j] next
+        ok
+    next
+    return result
+
+func bidiReorder text
+    return utf8Encode(bidiReorderCodes(utf8Decode(text)))
+
+func arabicProcessCodes codepoints
+    return bidiReorderCodes(arabicShapeCodes(codepoints))
+
+func arabicProcess text
+    return utf8Encode(arabicProcessCodes(utf8Decode(text)))
+
+func arabicShapeOnly text
+    return utf8Encode(arabicShapeCodes(utf8Decode(text)))
+
+func arabicShapeForGame text
+    return arabicProcess(text)
+
+func utf8ToHex text
+    parts = []; textLen = len(text)
+    for i = 1 to textLen
+        b = ascii(text[i])
+        parts + (_g_hexChars[((b >> 4) & 0x0F) + 1] + _g_hexChars[(b & 0x0F) + 1])
+    next
+    return _joinList(parts, " ")
+
+func _joinList parts, sep
+    result = ""; n = len(parts)
+    for i = 1 to n
+        if i > 1 result += sep ok
+        result += parts[i]
+    next
+    return result
+
+
+
+========================================
+FILE: ./runtime/font_manager.ring
+========================================
+class FontManager
+    cache = []
+    func init
+    func loadForText(id, path, size, sampleText)
+   see "id : " see id see nl
+        key = id + "|" + path + "|" + size
+        for c in cache
+            if c["key"] = key return c["handle"] ok
+        next
+        charset = uniqueCharset(sampleText)
+        font = NULL
+        try
+
+            font = LoadFontExForText(path, size, charset)
+             
+        catch
+
+            see "[FontManager] LoadFontExForText unavailable — falling back" + nl
+            font = LoadFontEx(path, size, 0, 0)
+        end
+        if font = NULL font = LoadFont(path) ok
+        add(cache, ["key"=key, "handle"=font])
+        return font
+    end
+    func loadArabic(id, path, size)
+    
+        return loadForText(id, path, size, defaultArabicSample())
+    end
+    func loadAscii(id, path, size)
+    
+        key = id + "|" + path + "|" + size + "|ascii"
+        for c in cache
+            if c["key"] = key return c["handle"] ok
+        next
+        font = LoadFontEx(path, size, 0, 0)
+        add(cache, ["key"=key, "handle"=font])
+        return font
+    end
+    func getbyid(id)
+        for c in cache
+            if left(c["key"], len(id) + 1) = id + "|" return c["handle"] ok
+        next
+        return NULL
+    end
+    func unloadAll()
+        for c in cache UnloadFont(c["handle"]) next
+        cache = []
+    end
+    func defaultArabicSample()
+        return "ابتثجحخدذرزسشصضطظعغفقكلمنهوي" +
+               "أإآؤئءىة" + "ًٌٍَُِّْ" +
+               "٠١٢٣٤٥٦٧٨٩" + "0123456789" +
+               "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+               "abcdefghijklmnopqrstuvwxyz" +
+               " .,:;!?()[]{}<>/\\|-_=+*&^%$#@~`'"
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/math3d.ring
+========================================
+class Basis3D
+    fwd = [0.0, 0.0, 1.0]
+    up  = [0.0, 1.0, 0.0]
+    rgt = [1.0, 0.0, 0.0]
+
+    func fromForward fx, fy, fz, ux, uy, uz
+        fwd = [fx, fy, fz]
+        rx = fy * uz - fz * uy
+        ry = fz * ux - fx * uz
+        rz = fx * uy - fy * ux
+        l = sqrt(rx*rx + ry*ry + rz*rz)
+        if l > 0.0001
+            rgt = [rx/l, ry/l, rz/l]
+        ok
+        ux2 = rgt[2]*fz - rgt[3]*fy
+        uy2 = rgt[3]*fx - rgt[1]*fz
+        uz2 = rgt[1]*fy - rgt[2]*fx
+        up = [ux2, uy2, uz2]
+        return self
+    end
+
+    func toMatrix()
+        return [
+            rgt[1], up[1], fwd[1], 0.0,
+            rgt[2], up[2], fwd[2], 0.0,
+            rgt[3], up[3], fwd[3], 0.0,
+            0.0,    0.0,   0.0,    1.0
+        ]
+    end
+end
+
+func smoothFollow current, target, dt, speed
+    return current + (target - current) * speed * dt
+end
+
+func wrapAngle360 a
+    while a >= 360.0 a -= 360.0 end
+    while a < 0.0    a += 360.0 end
+    return a
+end
+
+func angleDiff a, b
+    d = b - a
+    while d > 180.0  d -= 360.0 end
+    while d < -180.0 d += 360.0 end
+    return d
+end
+
+
+
+========================================
+FILE: ./runtime/camera.ring
+========================================
+class ChaseCamera
+    cam        = NULL
+    target     = NULL
+    distance   = 25.0
+    height     = 8.5
+    lookAhead  = 42.0
+    smooth     = 10.0
+    fov        = 56.0
+    targetFov  = 56.0
+    shake      = 0.0
+
+    func init(fov0)
+        fov = fov0
+        targetFov = fov0
+        cam = Camera3D(0, 8.5, -25, 0, 1.8, 35, 0, 1, 0, fov0, CAMERA_PERSPECTIVE)
+        return self
+    end
+    func attach(t) target = t end
+    func setDistance(d) distance = d end
+    func setFov(f) targetFov = f end
+    func addShake(s) shake += s end
+end
+
+class OrbitCamera
+    cam         = NULL
+    target      = [0.0, 0.0, 0.0]
+    desiredT    = [0.0, 0.0, 0.0]
+    dist        = 30.0
+    desiredDist = 30.0
+    pitch       = 20.0
+    desiredPitch = 20.0
+    yaw         = 0.0
+    desiredYaw  = 0.0
+    lastX = 0; lastY = 0
+
+    func init()
+        cam = Camera3D(0, 20, 30, 0, 3.5, 0, 0, 1, 0, 48.0, CAMERA_PERSPECTIVE)
+        lastX = GetMouseX(); lastY = GetMouseY()
+        return self
+    end
+    func focusAt x, y, z
+        desiredT = [x, y, z]
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/motion_nodes.ring
+========================================
+# ============================================================
+#  motion_nodes.ring — Motion-aware nodes (v1.4.1-motion)
+#  OPT-IN. Load AFTER ringdot_core.ring + movement.ring.
+#
+#  Does NOT modify v1's CharacterBody2D/3D — adds NEW classes:
+#    MotionBody2D  — uses AbsoluteTransform + MovementController
+#    MotionBody3D  — uses AbsoluteTransform + MovementController
+#
+#  v1 code (moveAndCollide etc.) is untouched.
+# ============================================================
+
+class MotionBody2D from Node2D
+    nodeType = "MotionBody2D"
+    radius   = 16
+    color    = NULL
+    body     = NULL    # AbsoluteTransform
+    ctrl     = NULL    # MovementController
+
+    func init n
+        if n = NULL n = "MotionBody2D" ok
+        name = n children = []
+        position = [0.0, 0.0]; scale = [1.0, 1.0]
+        body = new AbsoluteTransform(0.0, 0.0, 0.0)
+        ctrl = new MovementController(body)
+    end
+
+    func setPhysicsPos x, y
+        position[1] = x; position[2] = y
+        body.position[1] = x; body.position[2] = y
+    end
+
+    func addMotion m ctrl.addMotion(m) end
+    func removeMotion name ctrl.removeMotion(name) end
+    func findMotion name return ctrl.findMotion(name) end
+
+    func update d
+        if ctrl != NULL
+            ctrl.update(d)
+            position[1] = body.position[1]
+            position[2] = body.position[2]
+        ok
+    end
+
+    func draw
+        gp = globalPosition(); c = BLUE
+        if color != NULL c = color ok
+        DrawCircle(gp[1], gp[2], radius, c)
+    end
+end
+
+class MotionBody3D from Node3D
+    nodeType = "MotionBody3D"
+    radius   = 0.5
+    color    = NULL
+    body     = NULL
+    ctrl     = NULL
+
+    func init n
+        if n = NULL n = "MotionBody3D" ok
+        name = n children = []
+        position = [0.0, 0.0, 0.0]; scale = [1.0, 1.0, 1.0]
+        body = new AbsoluteTransform(0.0, 0.0, 0.0)
+        ctrl = new MovementController(body)
+    end
+
+    func setPhysicsPos x, y, z
+        position = [x, y, z]
+        body.position = [x, y, z]
+    end
+
+    func addMotion m ctrl.addMotion(m) end
+    func removeMotion name ctrl.removeMotion(name) end
+    func findMotion name return ctrl.findMotion(name) end
+
+    func update d
+        if ctrl != NULL
+            ctrl.update(d)
+            position = [
+                body.position[1],
+                body.position[2],
+                body.position[3]
+            ]
+            rotation = [
+                body.rotation[1],
+                body.rotation[2],
+                body.rotation[3]
+            ]
+        ok
+    end
+
+    func draw
+        gp = globalPosition(); c = BLUE
+        if color != NULL c = color ok
+        DrawSphere(Vector3(gp[1], gp[2], gp[3]), radius, c)
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/hud.ring
+========================================
+class HUD
+    font = NULL
+    fontLoaded = false
+    screenW = SCREEN_WIDTH
+    screenH = SCREEN_HEIGHT
+
+    func init(w, h)
+        screenW = w; screenH = h
+        return self
+    end
+    func loadFont(path)
+        if fexists(path)
+            font = LoadFont(path)
+            fontLoaded = true
+        ok
+    end
+    func drawTextStyled txt, x, y, size, col
+        if fontLoaded
+            DrawTextEx(font, txt, Vector2(x, y), size, 1.0, col)
+        else
+            DrawText(txt, x, y, size, col)
+        ok
+    end
+    func drawTextWithin text, x, y, maxW, fontSize, color
+        words = _splitWords(text)
+        lineStr = ""; curY = y
+        for w in words
+            test = lineStr
+            if len(test) > 0 test += " " ok
+            test += w
+            if MeasureText(test, fontSize) > maxW and len(lineStr) > 0
+                DrawText(lineStr, x, curY, fontSize, color)
+                curY += fontSize + 3
+                lineStr = w
+            else
+                lineStr = test
+            ok
+        next
+        if len(lineStr) > 0
+            DrawText(lineStr, x, curY, fontSize, color)
+            curY += fontSize + 4
+        ok
+        return curY
+    end
+    func _splitWords str
+        words = []; w = ""
+        for i = 1 to len(str)
+            c = str[i]
+            if c = " " or c = char(9) or c = char(10) or c = char(13)
+                if len(w) > 0 add(words, w); w = "" ok
+            else
+                w += c
+            ok
+        next
+        if len(w) > 0 add(words, w) ok
+        return words
+    end
+    func panel(x, y, w, h, color)
+        rec = Rectangle(x, y, w, h)
+        DrawRectangleRounded(rec, 0.12, 6, color)
+        DrawRectangleRoundedLines(rec, 0.12, 6, 1.5, RAYLibColor(90, 130, 180, 180))
+    end
+    func healthBar(x, y, w, h, cur, maxV)
+        ratio = 0.0
+        if maxV > 0 ratio = cur / maxV ok
+        if ratio > 1.0 ratio = 1.0 ok
+        if ratio < 0.0 ratio = 0.0 ok
+        DrawRectangle(x, y, w, h, DARKGRAY)
+        col = GREEN
+        if ratio < 0.5 col = ORANGE ok
+        if ratio < 0.25 col = RED ok
+        DrawRectangle(x, y, w * ratio, h, col)
+        DrawRectangleLines(x, y, w, h, WHITE)
+    end
+    func cleanup()
+        if fontLoaded UnloadFont(font) ok
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/scene.ring
+========================================
+class Scene from Node2D
+    nodeType = "Scene" is3D = false
+    func init(n) name = n children = []; position = [0, 0]; scale = [1, 1] end
+end
+
+class Scene3D from Node3D
+    nodeType = "Scene3D" is3D = true
+    func init(n)
+        name = n children = []
+        position = [0, 0, 0]; rotation = [0, 0, 0]; scale = [1, 1, 1]
+    end
+end
+
+class SceneTree
+    scenes = [] current = NULL nxt = NULL
+    func init
+    func register(name, scene) scenes[name] = scene end
+    func changeScene(name) if scenes[name] nxt = scenes[name] ok end
+    func setScene(s) current = s end
+    func applyPending()
+        if nxt != NULL
+            if current != NULL current.cleanup() ok
+            current = nxt nxt = NULL
+            current.ready()
+        ok
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/input.ring
+========================================
+class Input
+    func init
+    func isKeyDown(k)   return IsKeyDown(k)   end
+    func isKeyPressed(k) return IsKeyPressed(k) end
+    func isKeyUp(k)     return IsKeyUp(k)     end
+    func mouseX()       return GetMouseX()    end
+    func mouseY()       return GetMouseY()    end
+    func mouseDown(b)   return IsMouseButtonDown(b)    end
+    func mousePressed(b) return IsMouseButtonPressed(b) end
+    func gamepadAxis(g, a) return GetGamepadAxisMovement(g, a) end
+end
+
+
+
+========================================
+FILE: ./runtime/save.ring
+========================================
+class SaveGame
+    data = []
+    path = "save.ringdot"
+    func init(p)
+        if p path = p ok
+        return self
+    end
+    func set(key, value) data[key] = value end
+    func getkey(key, defV)
+        if isattribute(data, key) return data[key] ok
+        return defV
+    end
+    func save()
+        f = fopen(path, "w")
+        fwrite(f, "# RingDot save" + nl)
+        for k in keys(data)
+            fwrite(f, k + "=" + string(data[k]) + nl)
+        next
+        fclose(f)
+    end
+    func loadfile()
+        if not fexists(path) return false ok
+        data = []
+        f = fopen(path, "r")
+        while not feof(f)
+            line = trim(fgets(f))
+            if len(line) = 0 loop ok
+            if left(line, 1) = "#" loop ok
+            eq = substr(line, "=")
+            if eq = 0 loop ok
+            k = trim(left(line, eq - 1))
+            v = trim(substr(line, eq + 1, len(line)))
+            data[k] = v
+        end
+        fclose(f)
+        return true
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/launcher.ring
+========================================
+projectPath = "."
+if len(sysargv()) > 1 projectPath = sysargv()[2] ok
+load "ringdot_core.ring"
+projFile = projectPath + "/project.ringdot"
+if fexists(projFile) load projFile ok
+resFile = projectPath + "/assets/resources.game.resources"
+if fexists(resFile) GlobalObj.callvar("resdb").loadFile(resFile) ok
+load projectPath + "/main.ring"
+
+
+
+========================================
+FILE: ./runtime/state_machine.ring
+========================================
+class StateMachine
+    current = 0
+    prev    = -1
+    states  = []
+
+    func init(initial)
+        see "StateMachine init" + nl
+        current = initial
+        return self
+    end
+
+    func register(stateId, handler)
+     
+
+        states[""+stateId] = handler
+        see "StateMachine register" + nl
+        see  states[""+stateId] 
+
+    end
+
+    func change(stateId)
+        if ""+stateId = current return ok
+        h = NULL
+        h = states[""+current]
+        if current >= 1 and current <= len(states) ok
+        if h != NULL and ismethod(h, "onExit") h.onExit() ok
+        prev = current
+        current = stateId
+        h2 = NULL
+        h2 = states[""+current]
+        if current >= 1 and current <= len(states)  ok
+        if h2 != NULL and ismethod(h2, "onEnter") h2.onEnter() ok
+    end
+
+    func is(stateId) return current = ""+stateId end
+
+    func update dt
+        h = NULL
+        h = states[""+current]
+        if current >= 1 and current <= len(states)  ok
+      
+       // if h != NULL and ismethod(h, "onUpdate") h.onUpdate(dt) ok
+    end
+
+    func draw()
+       see "draw()" + " " + "state_machine.ring" + nl
+       see :current + " " + current + " state_machine.ring" + nl
+        h = NULL
+        h = states[""+current]
+        see :h + " " 
+        see h 
+        see " state_machine.ring" + nl
+        if current >= 1 and current <= len(states)  ok
+        if h != NULL and ismethod(h, "onDraw") see "onDraw()" + " " + "state_machine.ring" + nl see h
+         
+         h.onDraw() 
+         
+         ok
+         
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/signal.ring
+========================================
+class SignalBus
+    slots = []
+    func init
+    func connect(sigName, node, method)
+        add(slots, ["name"=sigName, "node"=node, "method"=method])
+    end
+    func disconnect(sigName, node)
+        i = 1
+        while i <= len(slots)
+            s = slots[i]
+            if s["name"] = sigName and s["node"] = node
+                delete(slots, i)
+            else i = i + 1 ok
+        end
+    end
+    func emit(sigName, data)
+        for s in slots
+            if s["name"] = sigName
+                s["node"].callmethod(s["method"], data)
+            ok
+        next
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/io.ring
+========================================
+class TscnParser
+    extResources = [] nodes = []
+    func loadFile(path)
+        if not fexists(path) return NULL ok
+        f = fopen(path, "r"); current = NULL
+        while not feof(f)
+            line = trim(fgets(f))
+            if len(line) = 0 loop ok
+            if left(line, 1) = "#" loop ok
+            if left(line, 1) = "["
+                current = parseHeader(line)
+                if current["kind"] = "node" add(nodes, current) ok
+            else
+                if current != NULL and current["kind"] = "node" parseProp(current, line) ok
+            ok
+        end
+        fclose(f); return self
+    end
+    func parseHeader(line)
+        inner = substr(line, 2, len(line)-2)
+        parts = split(inner, " ")
+        head = parts[1]
+        if head = "ringdot_scene" return ["kind"="scene"] ok
+        if head = "ext_resource"
+            add(extResources, ["type"=extractAttr(inner, "type"), "path"=extractAttr(inner, "path"), "id"=extractAttr(inner, "id")])
+            return ["kind"="ext_resource"]
+        ok
+        if head = "node"
+            p = extractAttr(inner, "parent"); if p = "" p = "." ok
+            return ["kind"="node", "name"=extractAttr(inner, "name"), "type"=extractAttr(inner, "type"), "parent"=p, "props"=[]]
+        ok
+        return ["kind"="unknown"]
+    end
+    func parseProp(node, line)
+        eq = substr(line, "="); if eq = 0 return ok
+        add(node["props"], [trim(left(line, eq - 1)), trim(substr(line, eq + 1, len(line)))])
+    end
+    func extractAttr(s, key)
+        key2 = key + '="'
+        i = substr(s, key2); if i = 0 return "" ok
+        rest = substr(s, i + len(key2), len(s))
+        j = substr(rest, '"'); if j = 0 return "" ok
+        return left(rest, j - 1)
+    end
+end
+
+class SceneFactory
+    parser = NULL
+    func init(p) parser = p end
+    func build()
+        roots = []; index = []
+        for n in parser.nodes
+            if n["parent"] = "."
+                root = createNode(n["type"], n["name"])
+                applyProps(root, n["props"])
+                add(roots, root); index[n["name"]] = root
+            ok
+        next
+        for n in parser.nodes
+            if n["parent"] != "."
+                parent = index[n["parent"]]
+                if parent != NULL
+                    child = createNode(n["type"], n["name"])
+                    applyProps(child, n["props"])
+                    parent.addChild(child); index[n["name"]] = child
+                ok
+            ok
+        next
+        if len(roots) = 1 return roots[1] ok
+        s = new Scene("__root__")
+        for r in roots s.addChild(r) next
+        return s
+    end
+    func createNode(type, name)
+        switch type
+            on "Node2D"          return new Node2D(name)
+            on "Node3D"          return new Node3D(name)
+            on "Sprite2D"        return new Sprite2D(name)
+            on "CharacterBody2D" return new CharacterBody2D(name)
+            on "Camera2D"        return new Camera2D(name)
+            on "Label"           return new Label(name)
+            on "Area2D"          return new Area2D(name)
+            on "MeshInstance3D"  return new MeshInstance3D(name)
+            on "Camera3D"        return new Camera3D(name)
+            on "CharacterBody3D" return new CharacterBody3D(name)
+            on "Light3D"         return new Light3D(name)
+            on "Model3D"         return new Model3D(name)
+        off
+        return new Node(name)
+    end
+    func applyProps(node, props)
+        for p in props
+            k = p[1]; v = p[2]
+            if k = "position" node.position = parseVec(v) ok
+            if k = "rotation" and isattribute(node, "rotation") node.rotation = parseVec(v) ok
+            if k = "scale"    node.scale    = parseVec(v) ok
+            if k = "speed"    node.speed    = number(v) ok
+            if k = "text"     node.text     = stripQ(v) ok
+        next
+    end
+    func parseVec(s)
+        s = strip(s, "["); s = strip(s, "]")
+        parts = split(s, ","); out = []
+        for p in parts add(out, number(trim(p))) next
+        return out
+    end
+    func stripQ(s)
+        if left(s, 1) = '"' and right(s, 1) = '"' return substr(s, 2, len(s) - 2) ok
+        return s
+    end
+end
+
+func loadScene(path)
+    p = new TscnParser(); p.loadFile(path)
+    return new SceneFactory(p).build()
+
+
+
+========================================
+FILE: ./runtime/particles.ring
+========================================
+class ParticleSystem
+    parts = []
+    maxParts = 2000
+
+    func init poolSize
+        if poolSize maxParts = poolSize ok
+    end
+
+    func spawnExplosion pos, count, baseColor
+        for k = 1 to count
+            vel = Vector3(
+                GetRandomValue(-160, 160) / 10.0,
+                GetRandomValue(-160, 160) / 10.0,
+                GetRandomValue(-160, 160) / 10.0
+            )
+            life = GetRandomValue(25, 45) / 100.0
+            size = GetRandomValue(30, 65) / 100.0
+            add(parts, [Vector3(pos.x, pos.y, pos.z), vel, baseColor, size, life, life])
+        next
+        trim()
+    end
+
+    func spawnSparks pos, count, baseColor
+        for k = 1 to count
+            vel = Vector3(
+                GetRandomValue(-110, 110) / 10.0,
+                GetRandomValue(-110, 110) / 10.0,
+                GetRandomValue(-110, 110) / 10.0
+            )
+            life = GetRandomValue(10, 18) / 100.0
+            size = GetRandomValue(18, 32) / 100.0
+            add(parts, [Vector3(pos.x, pos.y, pos.z), vel, baseColor, size, life, life])
+        next
+        trim()
+    end
+
+    func update dt
+        for i = len(parts) to 1 step -1
+            p = parts[i]
+            p[1].x += p[2].x * dt
+            p[1].y += p[2].y * dt
+            p[1].z += p[2].z * dt
+            p[5]   -= dt
+            if p[5] <= 0 del(parts, i) ok
+        next
+    end
+
+    func draw3D()
+        for i = 1 to len(parts)
+            p = parts[i]
+            ratio = p[5] / p[6]
+            if ratio > 1.0 ratio = 1.0 ok
+            if ratio < 0.0 ratio = 0.0 ok
+            DrawSphere(p[1], p[4] * ratio * 0.45, p[3])
+        next
+    end
+
+    func draw2D()
+        for i = 1 to len(parts)
+            p = parts[i]
+            ratio = p[5] / p[6]
+            if ratio > 1.0 ratio = 1.0 ok
+            if ratio < 0.0 ratio = 0.0 ok
+            DrawCircle(p[1].x, p[1].y, p[4] * ratio * 0.5, p[3])
+        next
+    end
+
+    func count() return len(parts) end
+    func clear() parts = [] end
+    func trim()
+        while len(parts) > maxParts
+            del(parts, 1)
+        end
+    end
+end
+
+class PowerupPool
+    items = []
+    func spawn x, y, z, pType
+        add(items, [Vector3(x, y, z), pType, 0.0])
+    end
+    func update dt
+        for i = len(items) to 1 step -1
+            items[i][3] += dt
+        next
+    end
+    func pickup(i)
+        if i >= 1 and i <= len(items)
+            t = items[i][2]
+            del(items, i)
+            return t
+        ok
+        return 0
+    end
+    func count() return len(items) end
+end
+
+func spawnRandomPowerup pool, x, y, z
+    pool.spawn(x, y, z, GetRandomValue(1, 3))
+end
+
+
+
+========================================
+FILE: ./runtime/shader.ring
+========================================
+class PostFX
+    shaderPath  = ""
+    shader      = 0
+    target      = NULL
+    enabled     = false
+    w = SCREEN_WIDTH
+    h = SCREEN_HEIGHT
+    func init(w0, h0, path)
+        w = w0; h = h0; shaderPath = path
+        target = LoadRenderTexture(w, h)
+        if fexists(path)
+            shader = LoadShader("", path)
+            enabled = true
+        ok
+        return self
+    end
+    func toggle() enabled = !enabled end
+    func has() return enabled end
+    func beginCapture() BeginTextureMode(target) end
+    func endCapture() EndTextureMode() end
+    func draw()
+        if enabled BeginShaderMode(shader) ok
+        src = Rectangle(0, 0, target.texture.width, -target.texture.height)
+        DrawTextureRec(target.texture, src, Vector2(0, 0), WHITE)
+        if enabled EndShaderMode() ok
+    end
+    func cleanup()
+        if shader != 0 UnloadShader(shader) ok
+        if target != NULL UnloadRenderTexture(target) ok
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/nodes2d.ring
+========================================
+func _containsArabic text
+    for cp in utf8Decode(text)
+        if utf8IsArabicLetter(cp) or utf8IsArabic(cp) return true ok
+    next
+    return false
+
+class Sprite2D from Node2D
+    nodeType = "Sprite2D"
+    texturePath = "" texture = NULL tint = NULL
+    func init(n) name = n children = []; position = [0, 0]; scale = [1, 1] end
+    func setTexture(path)
+        texturePath = path
+        texture = GlobalObj.callmethod("getTexture", [path])
+    end
+    func draw()
+        if texture = NULL return ok
+        gp = globalPosition()
+        c = WHITE
+        if tint != NULL c = tint ok
+        DrawTexture(texture, gp[1], gp[2], c)
+    end
+end
+
+class CharacterBody2D from Node2D
+    nodeType = "CharacterBody2D"
+    velocity = [0, 0] speed = 200 radius = 16 color = NULL
+    func init(n)
+        name = n children = []; position = [0, 0]; scale = [1, 1]; velocity = [0, 0]
+    end
+    func moveAndCollide(delta)
+        position[1] = position[1] + velocity[1] * delta
+        position[2] = position[2] + velocity[2] * delta
+    end
+    func update(delta)
+    if motion != NULL
+        motion.update(delta)
+        position[1] = motion.transform.position[1]
+        position[2] = motion.transform.position[2]
+    else
+        moveAndCollide(delta)
+    ok
+    end
+    func draw()
+        gp = globalPosition(); c = BLUE
+        if color != NULL c = color ok
+        DrawCircle(gp[1], gp[2], radius, c)
+    end
+end
+
+class Camera2D_ from Node2D
+    nodeType = "Camera2D_"
+    target = NULL offset = [0, 0] zoom = 1
+    func init(n) name = n children = []; position = [0, 0]; scale = [1, 1] end
+    func update(d)
+        if target = NULL return ok
+        gp = target.globalPosition()
+        position[1] = -gp[1] + 400 + offset[1]
+        position[2] = -gp[2] + 300 + offset[2]
+    end
+end
+
+class Label from Node2D
+    nodeType    = "Label"
+    text        = ""
+    fontSize    = 20
+    color       = NULL
+    font        = NULL
+    fontPath    = NULL
+    isArabic    = false
+    shapedText  = NULL
+    spacing     = 2
+
+    func init(n) name = n children = []; position = [0, 0]; scale = [1, 1] end
+    func setText(t)
+        text = t
+        isArabic = _containsArabic(t)
+        if isArabic shapedText = prepareArabicForRaylib(t)
+        else shapedText = t ok
+    end
+  
+    func setFont(path, size)
+        fontPath = path
+        fontSize = size
+
+        font = GlobalObj.callmethod("getFont", [path, size, shapedText])
+    
+    end
+    func ready()
+        if font = NULL and GlobalObj.fonts != NULL
+            fp = fontPath
+            if fp = NULL fp = "default" ok
+            font = GlobalObj.fonts.loadForText(name, fp, fontSize, shapedText)
+        ok
+    end
+    func draw()
+        if shapedText = NULL return ok
+        gp = globalPosition()
+        c = DARKGRAY
+        if color != NULL c = color ok
+        if font != NULL
+            DrawTextEx(font, shapedText, Vector2(gp[1], gp[2]), fontSize, spacing, RAYLIBColor(c[1],c[2],c[3],c[4]))
+        else
+            DrawText(shapedText, gp[1], gp[2], fontSize,  RAYLIBColor(c[1],c[2],c[3],c[4]))
+        ok
+    end
+end
+
+class Area2D from Node2D
+    nodeType = "Area2D"; radius = 20
+    func init(n) name = n children = []; position = [0, 0]; scale = [1, 1] end
+    func overlaps(other)
+        a = globalPosition(); b = other.globalPosition()
+        dx = a[1] - b[1]; dy = a[2] - b[2]
+        return sqrt(dx*dx + dy*dy) < (radius + other.radius)
+    end
+    func draw()
+        gp = globalPosition()
+        DrawCircleLines(gp[1], gp[2], radius, GREEN)
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/engine.ring
+========================================
+class GameApp
+    title = "RingDot Game" width = SCREEN_WIDTH height = SCREEN_HEIGHT fps = 60
+    backgroundColor = NULL running = false tree = NULL
+    mode3D = false activeCamera = NULL
+    fsm = NULL
+    postFx = NULL
+
+    func init(n , w, h)
+        title = n width = w height = h
+        InitWindow(width, height, title)
+        SetTargetFPS(fps)
+        tree = GlobalObj.tree
+    end
+    func setTitle(t) title = t end
+    func setSize(w, h) width = w; height = h end
+    func setBackground(c) backgroundColor = c end
+    func setScene(s) if tree tree.setScene(s) ok end
+    func register(name, s) tree.register(name, s) end
+    func setCamera(cam) activeCamera = cam end
+    func setStateMachine(sm)
+      see :setStateMachine + " " + "engine.ring" + nl
+     fsm = sm
+    end
+    func setPostFX(fx) postFx = fx end
+
+    func run()
+        
+        running = true
+        GlobalObj.setEngine(this)
+        if tree && tree.current != NULL tree.current.ready() ok
+fisrtactiveCamera=1
+        while running and not WindowShouldClose()
+            delta = GetFrameTime()
+            if delta > 0.05 delta = 0.05 ok
+            if tree && tree.current != NULL
+               tree.current.process(delta)
+            ok
+            if fsm != NULL
+                see "fsm != NULL " + " " + "engine.ring" + nl
+               fsm.update(delta)
+               if tree && tree.current != NULL
+                  tree.current.process(delta)
+               ok
+            elseif tree && tree.current != NULL
+                see "tree.current" + " " + "engine.ring" + nl
+                tree.current.process(delta)
+            ok
+
+            //if postFx != NULL and postFx.has() postFx.beginCapture() ok
+
+            BeginDrawing()
+            see "after BeginDrawing" +  nl 
+                if backgroundColor = NULL ClearBackground(RAYWHITE)
+                else ClearBackground(backgroundColor) ok
+
+                if fsm != NULL
+                   fsm.draw()
+                ok
+               if mode3D and activeCamera != NULL 
+                  
+                    see "activeCamera.apply()" + nl
+                    BeginMode3D(activeCamera.apply())
+                        
+                        if tree.current != NULL tree.current.render() ok
+                        DrawGrid(20, 1.0)
+                    EndMode3D()
+                ok
+                see "tree.current.render() "  + "engine.ring" + nl
+                  //  if tree && tree.current != NULL tree.current.render() ok
+                see "DrawFPS "  + "engine.ring" + nl
+                DrawFPS(10, height - 25)
+             see " EndDrawing" +  nl 
+            EndDrawing()
+            see "postFx != NULL "  + "engine.ring" + nl
+            if postFx != NULL and postFx.has()
+               see "postFx != NULL" + "  " + "engine.ring" + nl
+                postFx.endCapture()
+                BeginDrawing()
+                postFx.draw()
+                EndDrawing()
+            ok
+            see "tree.applyPending() "  + "engine.ring" + nl
+            if tree
+            tree.applyPending()
+            ok
+        end
+        if tree && tree.current != NULL tree.current.cleanup() ok
+        if GlobalObj  GlobalObj.assets.unloadAll() ok
+        fm = GlobalObj.fonts if fm != NULL fm.unloadAll() ok
+        if postFx != NULL postFx.cleanup() ok
+        CloseWindow()
+    end
+    func quit() running = false end
+end
+
+
+
+========================================
+FILE: ./runtime/ringdot_core.ring
+========================================
+load "utf8.ring"
+load "arabic_text.ring"
+load "raylib.ring"
+load "font_manager.ring"
+load "config.ring"
+load "math3d.ring"
+load "input.ring"
+load "signal.ring"
+load "movement.ring"
+load "motion_nodes.ring"
+load "node.ring"
+load "resources.ring"
+load "audio.ring"
+load "particles.ring"
+load "camera.ring"
+load "state_machine.ring"
+load "wave_manager.ring"
+load "registry.ring"
+load "hud.ring"
+load "ui.ring"
+load "save.ring"
+load "shader.ring"
+load "io.ring"
+load "nodes2d.ring"
+load "nodes3d.ring"
+load "scene.ring"
+load "engine.ring"
+
+GlobalObj = new RingDotGlobal()
+
+class RingDotGlobal
+    systems = [] engine = NULL assets = NULL input = NULL
+    signals = NULL resdb = NULL tree = NULL fonts = NULL
+    audio = NULL particles = NULL camera = NULL
+    waves = NULL registry = NULL save = NULL
+
+    func init()
+        input     = new Input()
+        signals   = new SignalBus()
+        assets    = new AssetManager()
+        resdb     = new ResourceDatabase()
+        tree      = new SceneTree()
+        fonts     = new FontManager()
+        audio     = new AudioManager()
+        particles = new ParticleSystem(2000)
+        save      = new SaveGame(null)
+        systems = [
+            "engine"    = NULL,
+            "assets"    = assets,
+            "input"     = input,
+            "signals"   = signals,
+            "resdb"     = resdb,
+            "tree"      = tree,
+            "fonts"     = fonts,
+            "audio"     = audio,
+            "particles" = particles,
+            "save"      = save
+        ]
+    end
+
+    func callvar(name)
+        if systems[name] return systems[name] ok
+        return NULL
+    end
+
+    func callmethod(name, params)
+        switch name
+            on "getTexture"  return assets.getTexture(params[1])
+            on "getSound"    return assets.getSound(params[1])
+            on "getModel"    return assets.getModel(params[1])
+            on "getFont"    return  assets.getFont(params[1], params[2], params[3])
+            on "loadFontForText" return fonts.loadForText(params[1], params[2], params[3], params[4])
+            on "getResource" return resdb.getbyid(params[1])
+            on "connect"     return signals.connect(params[1], params[2], params[3])
+            on "emit"        return signals.emit(params[1], params[2])
+            on "changeScene" return tree.changeScene(params[1])
+            on "isKeyDown"   return input.isKeyDown(params[1])
+            on "isKeyPressed" return input.isKeyPressed(params[1])
+            on "mouseX"      return input.mouseX()
+            on "mouseY"      return input.mouseY()
+            on "shaped"      return prepareArabicForRaylib(params[1])
+        off
+        return NULL
+    end
+
+    func setEngine(app) engine = app; systems["engine"] = app end
+end
+
+
+
+========================================
+FILE: ./runtime/registry.ring
+========================================
+class EntityRegistry
+    defs = []
+    func init
+        return self
+    end
+    func addDef(d)
+        if type(d)="LIST"
+        for pair in d
+        if pair[1]= "id"
+            see "[Registry] def have id" + nl
+            add(defs, d)
+            return
+        ok
+        next
+        ok
+    end
+    func all() return defs end
+    func count() return len(defs) end
+    func byId(id)
+        for d in defs
+            if d["id"] = id return d ok
+        next
+        return NULL
+    end
+    func byIndex(i)
+        if i >= 1 and i <= len(defs) return defs[i] ok
+        return NULL
+    end
+    func filterBy(key, value)
+        out = []
+        for d in defs
+            if isattribute(d, key) and d[key] = value out + d ok
+        next
+        return out
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/audio.ring
+========================================
+class AudioManager
+    sounds  = []
+    musics  = []
+    muted   = false
+    masterVolume = 1.0
+
+    func init
+        return self
+    end
+    func loadSound(id, path)
+        for s in sounds if s["id"] = id return s["handle"] ok next
+        if not fexists(path)
+            see "[Audio] missing sound: " + path + nl
+            return NULL
+        ok
+        h = LoadSound(path)
+        add(sounds, ["id"=id, "path"=path, "handle"=h])
+        return h
+    end
+    func loadMusic(id, path)
+        for m in musics if m["id"] = id return m["handle"] ok next
+        if not fexists(path)
+            see "[Audio] missing music: " + path + nl
+            return NULL
+        ok
+        h = LoadMusicStream(path)
+        add(musics, ["id"=id, "path"=path, "handle"=h])
+        return h
+    end
+    func play(id)
+        if muted return ok
+        for s in sounds
+            if s["id"] = id
+                SetSoundVolume(s["handle"], masterVolume)
+                PlaySound(s["handle"])
+                return
+            ok
+        next
+    end
+    func playMusic(id)
+        for m in musics
+            if m["id"] = id
+                SetMusicVolume(m["handle"], masterVolume)
+                PlayMusicStream(m["handle"])
+                return
+            ok
+        next
+    end
+    func setMute(v) muted = v end
+    func toggleMute() muted = !muted end
+    func setVolume(v) masterVolume = v end
+    func unloadAll
+        for s in sounds UnloadSound(s["handle"]) next
+        for m in musics UnloadMusicStream(m["handle"]) next
+        sounds = []; musics = []
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/movement.ring
+========================================
+# ============================================================
+#  movement.ring — Advanced absolute-space motion system
+#  ADDITIVE: separate from v1's moveAndCollide — both coexist.
+#  All coordinates are ABSOLUTE (world-space).
+#  Uses fixed-step integration for determinism.
+# ============================================================
+MAX_SUBSTEPS = 10
+# ── pure vector helpers (2D) ─────────────────────────────────
+func vec2 x, y return [x, y] end
+func vec2_add a, b return [a[1]+b[1], a[2]+b[2]] end
+func vec2_sub a, b return [a[1]-b[1], a[2]-b[2]] end
+func vec2_mul a, s return [a[1]*s, a[2]*s] end
+func vec2_len a return sqrt(a[1]*a[1] + a[2]*a[2]) end
+func vec2_dist a, b return sqrt((a[1]-b[1])*(a[1]-b[1]) + (a[2]-b[2])*(a[2]-b[2])) end
+func vec2_norm a
+    l = vec2_len(a)
+    if l > 0.0001 return [a[1]/l, a[2]/l] ok
+    return [0.0, 0.0]
+end
+
+# ── pure vector helpers (3D) ─────────────────────────────────
+func vec3 x, y, z return [x, y, z] end
+func vec3_add a, b return [a[1]+b[1], a[2]+b[2], a[3]+b[3]] end
+func vec3_sub a, b return [a[1]-b[1], a[2]-b[2], a[3]-b[3]] end
+func vec3_mul a, s return [a[1]*s, a[2]*s, a[3]*s] end
+func vec3_len a return sqrt(a[1]*a[1] + a[2]*a[2] + a[3]*a[3]) end
+func vec3_dist a, b
+    return sqrt((a[1]-b[1])*(a[1]-b[1]) + (a[2]-b[2])*(a[2]-b[2]) + (a[3]-b[3])*(a[3]-b[3]))
+end
+func vec3_norm a
+    l = vec3_len(a)
+    if l > 0.0001 return [a[1]/l, a[2]/l, a[3]/l] ok
+    return [0.0, 0.0, 0.0]
+end
+func vec3_clampLen a, maxLen
+    l = vec3_len(a)
+    if l > maxLen return [a[1]*maxLen/l, a[2]*maxLen/l, a[3]*maxLen/l] ok
+    return a
+end
+
+# ============================================================
+#  AbsoluteTransform — fixed-step deterministic integrator
+#  Variable ordering: identity → config → state → internal
+# ============================================================
+class AbsoluteTransform
+    # --- identity / configuration ---
+    mass         = 1.0
+    drag         = 0.0
+    maxSpeed     = 100000.0
+    fixedStep    = 0.0166667
+    useFixedStep = true
+
+    # --- runtime state ---
+    position     = [0.0, 0.0, 0.0]
+    velocity     = [0.0, 0.0, 0.0]
+    acceleration = [0.0, 0.0, 0.0]
+    rotation     = [0.0, 0.0, 0.0]
+    angularVel   = [0.0, 0.0, 0.0]
+    scale        = [1.0, 1.0, 1.0]
+
+    # --- internal ---
+    prevPos      = [0.0, 0.0, 0.0]
+    accumulator  = 0.0
+
+    func init x, y, z
+        position = [x, y, z]
+        prevPos  = [x, y, z]
+        return self
+    end
+
+    func syncPrev
+        prevPos[1] = position[1]
+        prevPos[2] = position[2]
+        prevPos[3] = position[3]
+    end
+
+    func applyForce fx, fy, fz
+        if mass <= 0.0 return ok
+        acceleration[1] += fx / mass
+        acceleration[2] += fy / mass
+        acceleration[3] += fz / mass
+    end
+
+    func applyImpulse ix, iy, iz
+        if mass <= 0.0 return ok
+        velocity[1] += ix / mass
+        velocity[2] += iy / mass
+        velocity[3] += iz / mass
+    end
+
+    func integrate dt
+        velocity[1] += acceleration[1] * dt
+        velocity[2] += acceleration[2] * dt
+        velocity[3] += acceleration[3] * dt
+
+        if drag > 0.0
+            damp = exp(-drag * dt)
+            velocity[1] *= damp
+            velocity[2] *= damp
+            velocity[3] *= damp
+        ok
+
+        sp = vec3_len(velocity)
+        if sp > maxSpeed
+            f = maxSpeed / sp
+            velocity[1] *= f; velocity[2] *= f; velocity[3] *= f
+        ok
+
+        position[1] += velocity[1] * dt
+        position[2] += velocity[2] * dt
+        position[3] += velocity[3] * dt
+
+        rotation[1] += angularVel[1] * dt
+        rotation[2] += angularVel[2] * dt
+        rotation[3] += angularVel[3] * dt
+
+        acceleration[1] = 0.0
+        acceleration[2] = 0.0
+        acceleration[3] = 0.0
+    end
+
+    func update dt
+        syncPrev()
+        if useFixedStep
+            accumulator += dt
+            steps = 0
+            while accumulator >= fixedStep and steps < MAX_SUBSTEPS
+                integrate(fixedStep)
+                accumulator -= fixedStep
+                steps += 1
+            end
+        else
+            integrate(dt)
+        ok
+    end
+
+    func lerpedPos alpha
+        return [
+            prevPos[1] + (position[1] - prevPos[1]) * alpha,
+            prevPos[2] + (position[2] - prevPos[2]) * alpha,
+            prevPos[3] + (position[3] - prevPos[3]) * alpha
+        ]
+    end
+end
+
+# ============================================================
+#  Motion base — all motions derive from this
+# ============================================================
+class Motion
+    # --- identity ---
+    name = "Motion"
+
+    # --- configuration ---
+    weight = 1.0
+    active = true
+
+    func init return self end
+    func update transform, dt end
+    func reset end
+end
+
+# ── 1. Linear ────────────────────────────────────────────────
+class LinearMotion from Motion
+    velocity = [0.0, 0.0, 0.0]
+    func init vx, vy, vz
+        name = "Linear"
+        velocity = [vx, vy, vz]
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        transform.velocity[1] = velocity[1] * weight
+        transform.velocity[2] = velocity[2] * weight
+        transform.velocity[3] = velocity[3] * weight
+    end
+end
+
+# ── 2. Accelerated ───────────────────────────────────────────
+class AcceleratedMotion from Motion
+    accel = [0.0, 0.0, 0.0]
+    maxSpeed = 1000.0
+    func init ax, ay, az
+        name = "Accelerated"
+        accel = [ax, ay, az]
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        transform.applyForce(accel[1]*weight, accel[2]*weight, accel[3]*weight)
+        transform.maxSpeed = maxSpeed
+    end
+end
+
+# ── 3. Platformer ────────────────────────────────────────────
+class PlatformerMotion from Motion
+    gravity = -980.0
+    jumpForce = 450.0
+    groundY = 0.0
+    maxFall = 900.0
+    onGround = true
+    func init g, j
+        name = "Platformer"
+        gravity = g; jumpForce = j
+        return self
+    end
+    func jump transform
+        if onGround
+            transform.velocity[2] = jumpForce
+            onGround = false
+        ok
+    end
+    func update transform, dt
+        if not active return ok
+        transform.applyForce(0.0, gravity * transform.mass, 0.0)
+        if transform.velocity[2] < -maxFall transform.velocity[2] = -maxFall ok
+    end
+    func resolveGround transform
+        if transform.position[2] <= groundY
+            transform.position[2] = groundY
+            if transform.velocity[2] < 0.0 transform.velocity[2] = 0.0 ok
+            onGround = true
+        else
+            onGround = false
+        ok
+    end
+end
+
+# ── 4. TopDown ───────────────────────────────────────────────
+class TopDownMotion from Motion
+    speed = 200.0
+    accel = 2000.0
+    friction = 8.0
+    inputX = 0.0
+    inputY = 0.0
+    use8Dir = true
+    func init s, a
+        name = "TopDown"
+        speed = s; accel = a
+        return self
+    end
+    func setInput ix, iy
+        inputX = ix; inputY = iy
+        if use8Dir
+            l = sqrt(ix*ix + iy*iy)
+            if l > 0.0001
+                inputX = ix / l; inputY = iy / l
+            ok
+        ok
+    end
+    func update transform, dt
+        if not active return ok
+        dvx = inputX * speed * weight
+        dvy = inputY * speed * weight
+        vx = moveToward(transform.velocity[1], dvx, accel * dt)
+        vy = moveToward(transform.velocity[2], dvy, accel * dt)
+        if inputX = 0.0 and inputY = 0.0
+            vx = moveToward(vx, 0.0, friction * speed * dt)
+            vy = moveToward(vy, 0.0, friction * speed * dt)
+        ok
+        transform.velocity[1] = vx
+        transform.velocity[2] = vy
+    end
+end
+
+# ── 5. Flight (3D) ───────────────────────────────────────────
+class FlightMotion from Motion
+    thrust = 100.0
+    turnSpeed = 90.0
+    maxSpeed = 200.0
+    drag = 0.5
+    inputThrust = 0.0
+    inputPitch = 0.0
+    inputYaw = 0.0
+    inputRoll = 0.0
+    func init
+        name = "Flight"
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        transform.rotation[1] += inputPitch * turnSpeed * dt
+        transform.rotation[2] += inputRoll * turnSpeed * dt
+        transform.rotation[3] += inputYaw * turnSpeed * dt
+        py = transform.rotation[1]; yy = transform.rotation[3]
+        fx = -sin(yy) * cos(py)
+        fy = sin(py)
+        fz = cos(yy) * cos(py)
+        transform.applyForce(fx * inputThrust * thrust * weight,
+                             fy * inputThrust * thrust * weight,
+                             fz * inputThrust * thrust * weight)
+        transform.drag = drag
+        transform.maxSpeed = maxSpeed
+    end
+end
+
+# ── 6. Seek ──────────────────────────────────────────────────
+class SeekMotion from Motion
+    target = [0.0, 0.0, 0.0]
+    maxSpeed = 200.0
+    maxForce = 500.0
+    func init tx, ty, tz
+        name = "Seek"
+        target = [tx, ty, tz]
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        d = vec3_sub(target, transform.position)
+        if vec3_len(d) < 0.0001 return ok
+        desired = vec3_mul(vec3_norm(d), maxSpeed)
+        steer = vec3_sub(desired, transform.velocity)
+        if vec3_len(steer) < 0.0001 return ok
+        steer = vec3_mul(vec3_norm(steer), maxForce)
+        transform.applyForce(steer[1]*weight, steer[2]*weight, steer[3]*weight)
+    end
+end
+
+# ── 7. Arrive ────────────────────────────────────────────────
+class ArriveMotion from Motion
+    target = [0.0, 0.0, 0.0]
+    slowRadius = 50.0
+    arriveRadius = 5.0
+    maxSpeed = 200.0
+    maxForce = 500.0
+    func init tx, ty, tz
+        name = "Arrive"
+        target = [tx, ty, tz]
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        d = vec3_sub(target, transform.position)
+        dist = vec3_len(d)
+        if dist < arriveRadius
+            transform.velocity = [0.0, 0.0, 0.0]
+            return
+        ok
+        speed = maxSpeed
+        if dist < slowRadius speed = maxSpeed * (dist / slowRadius) ok
+        desired = vec3_mul(vec3_norm(d), speed)
+        steer = vec3_sub(desired, transform.velocity)
+        if vec3_len(steer) < 0.0001 return ok
+        steer = vec3_mul(vec3_norm(steer), maxForce)
+        transform.applyForce(steer[1]*weight, steer[2]*weight, steer[3]*weight)
+    end
+end
+
+# ── 8. Wander ────────────────────────────────────────────────
+class WanderMotion from Motion
+    wanderRadius = 50.0
+    wanderDistance = 100.0
+    wanderJitter = 30.0
+    maxSpeed = 100.0
+    maxForce = 300.0
+    angle = 0.0
+    func init
+        name = "Wander"
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        angle += (GetRandomValue(-1000, 1000) / 1000.0) * wanderJitter * dt
+        dx = cos(angle) * wanderRadius
+        dy = sin(angle) * wanderRadius
+        v = vec3_norm(transform.velocity)
+        if vec3_len(v) < 0.0001 v = [0.0, 0.0, 1.0] ok
+        target = [
+            transform.position[1] + v[1] * wanderDistance + dx,
+            transform.position[2] + v[2] * wanderDistance + dy,
+            transform.position[3] + v[3] * wanderDistance
+        ]
+        d = vec3_sub(target, transform.position)
+        if vec3_len(d) < 0.0001 return ok
+        desired = vec3_mul(vec3_norm(d), maxSpeed)
+        steer = vec3_sub(desired, transform.velocity)
+        if vec3_len(steer) < 0.0001 return ok
+        steer = vec3_mul(vec3_norm(steer), maxForce)
+        transform.applyForce(steer[1]*weight, steer[2]*weight, steer[3]*weight)
+    end
+end
+
+# ── 9. Flee ──────────────────────────────────────────────────
+class FleeMotion from Motion
+    threat = [0.0, 0.0, 0.0]
+    panicRadius = 200.0
+    maxSpeed = 300.0
+    maxForce = 800.0
+    func init tx, ty, tz
+        name = "Flee"
+        threat = [tx, ty, tz]
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        d = vec3_sub(transform.position, threat)
+        dist = vec3_len(d)
+        if dist > panicRadius
+            transform.velocity[1] *= 0.9
+            transform.velocity[2] *= 0.9
+            transform.velocity[3] *= 0.9
+            return
+        ok
+        if dist < 0.0001 return ok
+        desired = vec3_mul(vec3_norm(d), maxSpeed)
+        steer = vec3_sub(desired, transform.velocity)
+        if vec3_len(steer) < 0.0001 return ok
+        steer = vec3_mul(vec3_norm(steer), maxForce)
+        transform.applyForce(steer[1]*weight, steer[2]*weight, steer[3]*weight)
+    end
+end
+
+# ── 10. Orbit ────────────────────────────────────────────────
+class OrbitMotion from Motion
+    center = [0.0, 0.0, 0.0]
+    radius = 100.0
+    speed = 90.0
+    angle = 0.0
+    func init cx, cy, cz, r
+        name = "Orbit"
+        center = [cx, cy, cz]; radius = r
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        angle += speed * dt * weight
+        rad = angle * 0.0174532925
+        transform.position = [
+            center[1] + cos(rad) * radius,
+            center[2] + sin(rad) * radius,
+            center[3]
+        ]
+        transform.velocity = [0.0, 0.0, 0.0]
+    end
+end
+
+# ── 11. Wave ─────────────────────────────────────────────────
+class WaveMotion from Motion
+    baseX = 0.0; baseY = 0.0; baseZ = 0.0
+    amplitude = 50.0
+    frequency = 2.0
+    phase = 0.0
+    axis = "x"
+    func init ax, ay, az, amp, freq
+        name = "Wave"
+        baseX = ax; baseY = ay; baseZ = az
+        amplitude = amp; frequency = freq
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        phase += frequency * dt * 6.28318530 * weight
+        offset = sin(phase) * amplitude
+        if axis = "x"      transform.position = [baseX + offset, baseY, baseZ]
+        elseif axis = "y"  transform.position = [baseX, baseY + offset, baseZ]
+        else               transform.position = [baseX, baseY, baseZ + offset]
+        ok
+        transform.velocity = [0.0, 0.0, 0.0]
+    end
+end
+
+# ── 12. Spring ───────────────────────────────────────────────
+class SpringMotion from Motion
+    target = [0.0, 0.0, 0.0]
+    stiffness = 100.0
+    damping = 10.0
+    func init tx, ty, tz
+        name = "Spring"
+        target = [tx, ty, tz]
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        dx = transform.position[1] - target[1]
+        dy = transform.position[2] - target[2]
+        dz = transform.position[3] - target[3]
+        fx = -stiffness * dx * weight - damping * transform.velocity[1]
+        fy = -stiffness * dy * weight - damping * transform.velocity[2]
+        fz = -stiffness * dz * weight - damping * transform.velocity[3]
+        transform.applyForce(fx, fy, fz)
+    end
+end
+
+# ── 13. Path ─────────────────────────────────────────────────
+class PathMotion from Motion
+    waypoints = []
+    currentIdx = 1
+    speed = 100.0
+    loops = true
+    arriveRadius = 5.0
+    func init wps
+        name = "Path"
+        waypoints = wps
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        if len(waypoints) = 0 return ok
+        if currentIdx > len(waypoints)
+            if loops currentIdx = 1 else return ok
+        ok
+        target = waypoints[currentIdx]
+        d = vec3_sub(target, transform.position)
+        dist = vec3_len(d)
+        if dist < arriveRadius
+            currentIdx += 1
+            return
+        ok
+        desired = vec3_mul(vec3_norm(d), speed * weight)
+        steer = vec3_sub(desired, transform.velocity)
+        if vec3_len(steer) < 0.0001 return ok
+        steer = vec3_mul(vec3_norm(steer), 500.0)
+        transform.applyForce(steer[1], steer[2], steer[3])
+    end
+end
+
+# ── 14. Patrol ───────────────────────────────────────────────
+class PatrolMotion from Motion
+    pointA = [0.0, 0.0, 0.0]
+    pointB = [100.0, 0.0, 0.0]
+    speed = 100.0
+    towardB = true
+    arriveRadius = 5.0
+    func init ax, ay, az, bx, by, bz
+        name = "Patrol"
+        pointA = [ax, ay, az]; pointB = [bx, by, bz]
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        target = pointB
+        if not towardB target = pointA ok
+        d = vec3_sub(target, transform.position)
+        dist = vec3_len(d)
+        if dist < arriveRadius
+            towardB = not towardB
+            return
+        ok
+        if dist < 0.0001 return ok
+        transform.velocity = vec3_mul(vec3_norm(d), speed * weight)
+    end
+end
+
+# ── 15. Chase (predictive) ───────────────────────────────────
+class ChaseMotion from Motion
+    target = NULL
+    maxSpeed = 200.0
+    maxForce = 500.0
+    lookAhead = 0.5
+    func init t
+        name = "Chase"
+        target = t
+        return self
+    end
+    func update transform, dt
+        if not active return ok
+        if target = NULL return ok
+        predicted = [
+            target.position[1] + target.velocity[1] * lookAhead,
+            target.position[2] + target.velocity[2] * lookAhead,
+            target.position[3] + target.velocity[3] * lookAhead
+        ]
+        d = vec3_sub(predicted, transform.position)
+        if vec3_len(d) < 0.0001 return ok
+        desired = vec3_mul(vec3_norm(d), maxSpeed)
+        steer = vec3_sub(desired, transform.velocity)
+        if vec3_len(steer) < 0.0001 return ok
+        steer = vec3_mul(vec3_norm(steer), maxForce)
+        transform.applyForce(steer[1]*weight, steer[2]*weight, steer[3]*weight)
+    end
+end
+
+# ============================================================
+#  ADVANCED MOTIONS (new in v1.4.1)
+# ============================================================
+
+# ── 16. Bezier (cubic) ───────────────────────────────────────
+class BezierMotion from Motion
+    p0 = [0.0, 0.0, 0.0]
+    p1 = [0.0, 0.0, 0.0]
+    p2 = [0.0, 0.0, 0.0]
+    p3 = [0.0, 0.0, 0.0]
+    duration = 2.0
+    elapsed = 0.0
+    loops = true
+    func init a0, a1, a2, a3, dur
+        name = "Bezier"
+        p0 = a0; p1 = a1; p2 = a2; p3 = a3
+        duration = dur
+        return self
+    end
+    func _bezier t
+        u = 1.0 - t
+        bx = u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]
+        by = u*u*u*p0[2] + 3*u*u*t*p1[2] + 3*u*t*t*p2[2] + t*t*t*p3[2]
+        bz = u*u*u*p0[3] + 3*u*u*t*p1[3] + 3*u*t*t*p2[3] + t*t*t*p3[3]
+        return [bx, by, bz]
+    end
+    func update transform, dt
+        if not active return ok
+        elapsed += dt * weight
+        t = elapsed / duration
+        if t >= 1.0
+            if loops
+                elapsed = 0.0
+                t = 0.0
+            else
+                t = 1.0
+                active = false
+            ok
+        ok
+        old = transform.position
+        pos = _bezier(t)
+        transform.position = pos
+        if dt > 0.0
+            vx = (pos[1] - old[1]) / dt
+            vy = (pos[2] - old[2]) / dt
+            vz = (pos[3] - old[3]) / dt
+            transform.velocity = [vx, vy, vz]
+        ok
+    end
+end
+
+# ── 17. Spline (Catmull-Rom) ─────────────────────────────────
+class SplineMotion from Motion
+    points = []
+    currentSeg = 1
+    t = 0.0
+    speed = 1.0
+    loops = true
+    func init pts
+        name = "Spline"
+        points = pts
+        return self
+    end
+    func _catmullRom p0, p1, p2, p3, t
+        t2 = t*t
+        t3 = t2*t
+        return [
+            0.5*((2*p1[1]) + (-p0[1]+p2[1])*t + (2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2 + (-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3),
+            0.5*((2*p1[2]) + (-p0[2]+p2[2])*t + (2*p0[2]-5*p1[2]+4*p2[2]-p3[2])*t2 + (-p0[2]+3*p1[2]-3*p2[2]+p3[2])*t3),
+            0.5*((2*p1[3]) + (-p0[3]+p2[3])*t + (2*p0[3]-5*p1[3]+4*p2[3]-p3[3])*t2 + (-p0[3]+3*p1[3]-3*p2[3]+p3[3])*t3)
+        ]
+    end
+    func update transform, dt
+        if not active return ok
+        n = len(points)
+        if n < 4 return ok
+        t += speed * dt * weight
+        if t >= 1.0
+            t = 0.0
+            currentSeg += 1
+            if currentSeg > n - 3
+                if loops currentSeg = 1 else active = false; return ok
+            ok
+        ok
+        i0 = currentSeg - 1; if i0 < 1 i0 = n ok
+        i1 = currentSeg
+        i2 = currentSeg + 1; if i2 > n i2 = 1 ok
+        i3 = currentSeg + 2; if i3 > n i3 = 1 ok
+        transform.position = _catmullRom(points[i0], points[i1], points[i2], points[i3], t)
+    end
+end
+
+# ── 18. Flocking / Boids ─────────────────────────────────────
+class FlockMotion from Motion
+    neighbors = []
+    neighborRadius = 100.0
+    separationRadius = 30.0
+    sepWeight = 1.5
+    alignWeight = 1.0
+    cohWeight = 1.0
+    maxSpeed = 150.0
+    maxForce = 400.0
+    func init
+        name = "Flock"
+        return self
+    end
+    func setNeighbors ns neighbors = ns end
+    func update transform, dt
+        if not active return ok
+        sep = [0.0, 0.0, 0.0]
+        ali = [0.0, 0.0, 0.0]
+        coh = [0.0, 0.0, 0.0]
+        sepCount = 0; aliCount = 0; cohCount = 0
+
+        for others in neighbors
+            if others = NULL return ok
+            if others.position[1] = transform.position[1] and
+               others.position[2] = transform.position[2] and
+               others.position[3] = transform.position[3] loops ok
+            d = vec3_sub(transform.position, others.position)
+            dist = vec3_len(d)
+            if dist < neighborRadius and dist > 0.0001
+                # separation
+                if dist < separationRadius
+                    sep = vec3_add(sep, vec3_mul(vec3_norm(d), 1.0 / dist))
+                    sepCount += 1
+                ok
+                # alignment
+                ali = vec3_add(ali, others.velocity)
+                aliCount += 1
+                # cohesion
+                coh = vec3_add(coh, others.position)
+                cohCount += 1
+            ok
+        next
+
+        force = [0.0, 0.0, 0.0]
+        if sepCount > 0
+            sep = vec3_mul(vec3_norm(sep), maxSpeed)
+            steer = vec3_sub(sep, transform.velocity)
+            if vec3_len(steer) > 0.0001
+                force = vec3_add(force, vec3_mul(vec3_norm(steer), sepWeight))
+            ok
+        ok
+        if aliCount > 0
+            avgV = vec3_mul(ali, 1.0 / aliCount)
+            desired = vec3_mul(vec3_norm(avgV), maxSpeed)
+            steer = vec3_sub(desired, transform.velocity)
+            if vec3_len(steer) > 0.0001
+                force = vec3_add(force, vec3_mul(vec3_norm(steer), alignWeight))
+            ok
+        ok
+        if cohCount > 0
+            center = vec3_mul(coh, 1.0 / cohCount)
+            d = vec3_sub(center, transform.position)
+            if vec3_len(d) > 0.0001
+                desired = vec3_mul(vec3_norm(d), maxSpeed)
+                steer = vec3_sub(desired, transform.velocity)
+                if vec3_len(steer) > 0.0001
+                    force = vec3_add(force, vec3_mul(vec3_norm(steer), cohWeight))
+                ok
+            ok
+        ok
+
+        force = vec3_mul(vec3_norm(force), maxForce)
+        transform.applyForce(force[1]*weight, force[2]*weight, force[3]*weight)
+    end
+end
+
+# ── 19. Steering (combined behaviors) ────────────────────────
+class SteeringMotion from Motion
+    behaviors = []
+    maxForce = 500.0
+    func init
+        name = "Steering"
+        return self
+    end
+    
+    func addBehavior b add(behaviors, b) end
+  //  func clearBehaviors behaviors = [] end
+    func update transform, dt
+        if not active return ok
+        if len(behaviors) = 0 return ok
+        total = [0.0, 0.0, 0.0]
+        for b in behaviors
+            if ismethod(b, "computeForce")
+                f = b.computeForce(transform, dt)
+                if f != NULL total = vec3_add(total, f) ok
+            ok
+        next
+        total = vec3_clampLen(total, maxForce)
+        transform.applyForce(total[1]*weight, total[2]*weight, total[3]*weight)
+    end
+end
+
+# ============================================================
+#  MovementController — stacks multiple motions on one transform
+# ============================================================
+class MovementController
+    motions = []
+    transform = NULL
+    enabled = true
+    func init t
+        transform = t
+        return self
+    end
+    func addMotion m
+        add(motions, m)
+        return self
+    end
+    func removeMotion name
+        for i = 1 to len(motions)
+            if motions[i].name = name del(motions, i); return ok
+        next
+    end
+    func findMotion name
+        for m in motions
+            if m.name = name return m ok
+        next
+        return NULL
+    end
+    // func clearMotions motions = [] end
+    func update dt
+        if not enabled return ok
+        if transform = NULL return ok
+        for m in motions
+            if m.active m.update(transform, dt) ok
+        next
+        transform.update(dt)
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/resources.ring
+========================================
+class AssetManager
+    textures = [] sounds = [] models = [] fonts = []
+    func init
+    func getTexture(path)
+        for t in textures if t["path"] = path return t["handle"] ok next
+        h = LoadTexture(path); add(textures, ["path"=path, "handle"=h]); return h
+    end
+    func getSound(path)
+        for s in sounds if s["path"] = path return s["handle"] ok next
+        h = LoadSound(path); add(sounds, ["path"=path, "handle"=h]); return h
+    end
+    func getModel(path)
+        for m in models if m["path"] = path return m["handle"] ok next
+        h = LoadModel(path); add(models, ["path"=path, "handle"=h]); return h
+    end
+    func getFont(path, size, sample)
+        see "------"
+        fm = GlobalObj.fonts
+        see "------"
+        if fm = NULL
+            for f in fonts if f["path"] = path return f["handle"] ok next
+            h = LoadFont(path);
+            add(fonts, ["path"=path, "handle"=h]);
+             return h
+        ok
+        return fm.loadForText(path, path, size, sample)
+    end
+    func unloadAll()
+        for t in textures UnloadTexture(t["handle"]) next
+        for s in sounds UnloadSound(s["handle"]) next
+        for m in models UnloadModel(m["handle"]) next
+        for f in fonts UnloadFont(f["handle"]) next
+        textures = [] sounds = [] models = [] fonts = []
+    end
+end
+
+class ResourceDatabase
+    resources = []
+    func init
+    func loadFile(path)
+        if not fexists(path) return false ok
+        f = fopen(path, "r")
+        while not feof(f) parseLine(fgets(f)) end
+        fclose(f)
+        return true
+    end
+    func parseLine(line)
+        line = trim(line)
+        if len(line) = 0 return ok
+        if left(line, 1) = "#" return ok
+        if left(line, 1) = "[" and right(line, 1) = "]"
+            inner = substr(line, 2, len(line) - 2)
+            parts = split(inner, " ")
+            t = parts[1]
+            id = extractAttr(inner, "id")
+            p  = extractAttr(inner, "path")
+            if id != "" and p != "" add(resources, ["type"=t, "id"=id, "path"=p]) ok
+        ok
+    end
+    func extractAttr(s, key)
+        key2 = key + '="'
+        i = substr(s, key2); if i = 0 return "" ok
+        rest = substr(s, i + len(key2), len(s))
+        j = substr(rest, '"'); if j = 0 return "" ok
+        return left(rest, j - 1)
+    end
+    func getbyid(id)
+        for r in resources
+            if r["id"] = id
+                switch r["type"]
+                    on "texture" return GlobalObj.callmethod("getTexture", [r["path"]])
+                    on "sound"   return GlobalObj.callmethod("getSound",   [r["path"]])
+                    on "model"   return GlobalObj.callmethod("getModel",   [r["path"]])
+                off
+                return r["path"]
+            ok
+        next
+        return NULL
+    end
+end
+
+
+
+========================================
+FILE: ./runtime/wave_manager.ring
+========================================
+class WaveManager
+    currentWave = 1
+    maxWaves    = 10
+    waveDelay   = 2.5
+    timer       = 0.0
+    waveActive  = false
+    spawnFn     = NULL
+
+    func init(max, delay)
+        maxWaves = max; waveDelay = delay
+        return self
+    end
+    func onSpawn(fn) spawnFn = fn end
+    func startNextWave()
+        waveActive = true
+        timer = 0.0
+        if spawnFn != NULL spawnFn(currentWave) ok
+    end
+    func update dt, enemiesRemaining
+        if waveActive
+            if enemiesRemaining = 0
+                waveActive = false
+                timer = 0.0
+                currentWave++
+            ok
+        else
+            timer += dt
+            if timer >= waveDelay
+                if currentWave <= maxWaves
+                    startNextWave()
+                ok
+            ok
+        end
+    end
+    func finished() return currentWave > maxWaves and not waveActive end
+end
+
+
+
+========================================
+FILE: ./runtime/ui.ring
+========================================
+class Button
+    x = 0; y = 0; w = 160; h = 44
+    label = "Button"
+    bg = NULL; hover = NULL; fg = NULL
+    onClickFn = NULL
+
+    func init(lbl, x0, y0, w0, h0)
+        label = lbl; x = x0; y = y0
+        if w0 w = w0 ok
+        if h0 h = h0 ok
+        bg    = RAYLibColor(40, 80, 140, 220)
+        hover = RAYLibColor(70, 130, 200, 240)
+        fg    = WHITE
+        return self
+    end
+    func onClick(fn) onClickFn = fn end
+    func update()
+        mx = GetMouseX(); my = GetMouseY()
+        hovered = (mx >= x and mx <= x + w and my >= y and my <= y + h)
+        if hovered and IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
+            if onClickFn != NULL onClickFn() ok
+        ok
+        return hovered
+    end
+    func draw()
+        mx = GetMouseX(); my = GetMouseY()
+        hovered = (mx >= x and mx <= x + w and my >= y and my <= y + h)
+        rec = Rectangle(x, y, w, h)
+        col = bg
+        if hovered col = hover ok
+        DrawRectangleRounded(rec, 0.25, 4, col)
+        tw = MeasureText(label, 18)
+        DrawText(label, x + w/2 - tw/2, y + h/2 - 9, 18, fg)
+    end
+end
+
+class TextField
+    x = 0; y = 0; w = 300; h = 36
+    text = ""; focused = false; placeholder = ""
+    func init(x0, y0, w0)
+        x = x0; y = y0
+        if w0 w = w0 ok
+        return self
+    end
+    func update()
+        mx = GetMouseX(); my = GetMouseY()
+        if IsMouseButtonPressed(MOUSE_LEFT_BUTTON)
+            focused = (mx >= x and mx <= x + w and my >= y and my <= y + h)
+        ok
+        if focused
+            c = GetCharPressed()
+            while c > 0
+                if c >= 32 and c < 127 text += char(c) ok
+                c = GetCharPressed()
+            end
+            if IsKeyPressed(KEY_BACKSPACE) and len(text) > 0
+                text = left(text, len(text) - 1)
+            ok
+        ok
+    end
+    func draw()
+        rec = Rectangle(x, y, w, h)
+        DrawRectangleRounded(rec, 0.15, 4, RAYLibColor(25, 35, 55, 230))
+        col = RAYLibColor(60, 80, 110, 220)
+        if focused col = RAYLibColor(120, 170, 255, 255) ok
+        DrawRectangleRoundedLines(rec, 0.15, 4, 1.5, col)
+        shown = text
+        if len(shown) = 0 shown = placeholder ok
+        DrawText(shown, x + 10, y + h/2 - 8, 16, RAYLibColor(210, 220, 240, 255))
+    end
+end
+
+
+
+========================================
+FILE: ./tests/run_tests.sh
+========================================
+#!/usr/bin/env bash
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+cd "$ROOT"
+echo "Running RingDot v1.4.1-motion movement tests"
+ring tests/unit/test_movement.ring
+
+
+
+========================================
+FILE: ./tests/unit/test_movement.ring
+========================================
+# Tests for movement.ring (loaded explicitly, AFTER ringdot_core)
+load "../runtime/ringdot_core.ring"
+load "../runtime/movement.ring"
+
+passed = 0
+failed = 0
+
+func tEq actual, expected, msg
+    if actual = expected passed++ else failed++; see "FAIL " + msg + " | got=" + string(actual) + " exp=" + string(expected) + nl ok
+end
+
+func tNear actual, expected, eps, msg
+    if abs(actual - expected) <= eps passed++ else failed++; see "FAIL " + msg + " | got=" + string(actual) + " exp~=" + string(expected) + nl ok
+end
+
+# ── vec2 ──
+tEq(vec2_add([1,2],[3,4]), [4,6], "vec2_add")
+tNear(vec2_len([3,4]), 5.0, 0.001, "vec2_len 3-4-5")
+n = vec2_norm([3,4])
+tNear(n[1], 0.6, 0.001, "vec2_norm.x")
+tNear(n[2], 0.8, 0.001, "vec2_norm.y")
+
+# ── vec3 ──
+tNear(vec3_len([1,2,2]), 3.0, 0.001, "vec3_len 1-2-2")
+n3 = vec3_norm([3,0,4])
+tNear(n3[1], 0.6, 0.001, "vec3_norm.x")
+tNear(n3[3], 0.8, 0.001, "vec3_norm.z")
+
+# ── AbsoluteTransform ──
+tr = new AbsoluteTransform(10.0, 20.0, 30.0)
+tEq(tr.position[1], 10.0, "tr.position.x")
+tEq(tr.position[2], 20.0, "tr.position.y")
+tEq(tr.position[3], 30.0, "tr.position.z")
+
+tr2 = new AbsoluteTransform(0.0, 0.0, 0.0)
+tr2.mass = 2.0
+tr2.applyForce(10.0, 0.0, 0.0)
+tNear(tr2.acceleration[1], 5.0, 0.001, "applyForce a=F/m")
+
+tr3 = new AbsoluteTransform(0.0, 0.0, 0.0)
+tr3.velocity = [10.0, 0.0, 0.0]
+tr3.useFixedStep = false
+tr3.integrate(1.0)
+tNear(tr3.position[1], 10.0, 0.001, "integrate x+=10")
+
+tr4 = new AbsoluteTransform(0.0, 0.0, 0.0)
+tr4.acceleration = [10.0, 0.0, 0.0]
+tr4.useFixedStep = false
+tr4.integrate(1.0)
+tNear(tr4.velocity[1], 10.0, 0.001, "integrate v=10")
+tNear(tr4.position[1], 10.0, 0.001, "integrate x=10")
+tNear(tr4.acceleration[1], 0.0, 0.001, "accel cleared")
+
+tr5 = new AbsoluteTransform(0.0, 0.0, 0.0)
+tr5.velocity = [100.0, 0.0, 0.0]
+tr5.drag = 1.0
+tr5.useFixedStep = false
+tr5.integrate(1.0)
+tNear(tr5.velocity[1] < 100.0, true, 0.001, "drag decays")
+
+tr6 = new AbsoluteTransform(0.0, 0.0, 0.0)
+tr6.velocity = [10000.0, 0.0, 0.0]
+tr6.maxSpeed = 100.0
+tr6.useFixedStep = false
+tr6.integrate(0.001)
+tNear(tr6.velocity[1], 100.0, 0.001, "maxSpeed clamps")
+
+# ── LinearMotion ──
+lm = new LinearMotion(10.0, 20.0, 0.0)
+tr7 = new AbsoluteTransform(0.0, 0.0, 0.0)
+lm.update(tr7, 0.016)
+tNear(tr7.velocity[1], 10.0, 0.001, "Linear vx")
+tNear(tr7.velocity[2], 20.0, 0.001, "Linear vy")
+
+# ── PlatformerMotion ──
+pm = new PlatformerMotion(-980.0, 450.0)
+tr8 = new AbsoluteTransform(0.0, 0.0, 0.0)
+pm.update(tr8, 0.016)
+tNear(tr8.acceleration[2] < 0.0, true, 0.001, "Platformer gravity")
+
+pm.onGround = true
+pm.jump(tr8)
+tEq(tr8.velocity[2], 450.0, "Platformer jump")
+
+# ── TopDownMotion ──
+tm = new TopDownMotion(200.0, 2000.0)
+tm.setInput(1.0, 1.0)
+tNear(tm.inputX, 0.7071, 0.001, "TopDown normalize.x")
+
+# ── SeekMotion ──
+sm = new SeekMotion(100.0, 0.0, 0.0)
+tr9 = new AbsoluteTransform(0.0, 0.0, 0.0)
+sm.update(tr9, 0.016)
+tNear(tr9.acceleration[1] > 0.0, true, 0.001, "Seek +x")
+
+# ── MovementController ──
+ctrl = new MovementController(new AbsoluteTransform(0.0, 0.0, 0.0))
+ctrl.addMotion(new LinearMotion(100.0, 0.0, 0.0))
+ctrl.update(0.1)
+tNear(ctrl.transform.velocity[1], 100.0, 0.001, "Ctrl sets velocity")
+tNear(ctrl.findMotion("Linear") != NULL, true, 0.001, "Ctrl finds motion")
+ctrl.removeMotion("Linear")
+tNear(ctrl.findMotion("Linear") = NULL, true, 0.001, "Ctrl removes motion")
+
+see nl
+see "movement.ring: " + passed + " passed, " + failed + " failed" + nl
+if failed = 0 see "MOVEMENT TESTS PASSED" + nl
+else see "MOVEMENT TESTS FAILED" + nl ok
+
+
+
+========================================
+FILE: ./all.sh
+========================================
+#!/bin/bash
+
+OUTPUT="all_contents.txt"
+
+# Create/clear output file
+> "$OUTPUT"
+
+# Find all files recursively
+find . -type f ! -name "$OUTPUT" | while IFS= read -r file; do
+    echo "========================================" >> "$OUTPUT"
+    echo "FILE: $file" >> "$OUTPUT"
+    echo "========================================" >> "$OUTPUT"
+    cat "$file" >> "$OUTPUT"
+    echo -e "\n\n" >> "$OUTPUT"
+done
+
+echo "Done! All contents saved to $OUTPUT"
+
+
+
+
