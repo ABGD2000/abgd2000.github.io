@@ -1,0 +1,24 @@
+اسم_وحدة	./exFiles/replace.sh RNoteActiveFile 'وحدة_الملف_النشط' rnotefiles.ring rnoteactivefile.ring
+اسم_وحدة	./exFiles/replace.sh RNoteController 'وحدة_المتحكم' rnotefiles.ring rnotecontroller.ring
+اسم_وحدة	./exFiles/replace.sh RNoteEditMenu 'وحدة_قائمة_التحرير' rnotefiles.ring rnoteeditmenu.ring
+اسم_وحدة	./exFiles/replace.sh RNoteEditorEvents 'وحدة_أحداث_المحرر' rnotefiles.ring rnoteeditorevents.ring
+اسم_وحدة	./exFiles/replace.sh RNoteFileMenu 'وحدة_قائمة_الملف' rnotefiles.ring rnotefilemenu.ring
+اسم_وحدة	./exFiles/replace.sh RNoteFilesTabs 'وحدة_علامات_الملفات' rnotefiles.ring rnotefilestabs.ring
+اسم_وحدة	./exFiles/replace.sh RNoteFind 'وحدة_البحث' rnotefiles.ring rnotefind.ring rnotefindinfiles.ring
+اسم_وحدة	./exFiles/replace.sh RNoteFindInFiles 'وحدة_البحث_في_الملفات' rnotefiles.ring rnotefindinfiles.ring
+اسم_وحدة	./exFiles/replace.sh RNoteFormDesigner 'وحدة_مصمم_النماذج' rnotefiles.ring rnoteformdesigner.ring
+اسم_وحدة	./exFiles/replace.sh RNoteHelp 'وحدة_المساعدة' rnotehelp.ring rnotefiles.ring
+اسم_وحدة	./exFiles/replace.sh RNoteInsertText 'وحدة_إدراج_النص' rnotefiles.ring rnoteinserttext.ring
+اسم_وحدة	./exFiles/replace.sh RNoteLists 'وحدة_القوائم' rnotefiles.ring rnotelists.ring
+اسم_وحدة	./exFiles/replace.sh RNoteMainFileToolbar 'وحدة_شريط_أدوات_الملف_الرئيسي' rnotefiles.ring rnotemainfiletoolbar.ring
+اسم_وحدة	./exFiles/replace.sh RNoteMainWindow 'وحدة_النافذة_الرئيسية' rnotefiles.ring rnotemainwindow.ring
+اسم_وحدة	./exFiles/replace.sh RNoteMode 'وحدة_الوضع' rnotefiles.ring rnotemode.ring
+اسم_وحدة	./exFiles/replace.sh RNoteOutputWindow 'وحدة_نافذة_الإخراج' rnotefiles.ring rnoteoutputwindow.ring
+اسم_وحدة	./exFiles/replace.sh RNoteProgramMenu 'وحدة_قائمة_البرنامج' rnotefiles.ring rnoteprogrammenu.ring
+اسم_وحدة	./exFiles/replace.sh RNoteSelectFile 'وحدة_اختيار_الملف' rnotefiles.ring rnoteselectfile.ring
+اسم_وحدة	./exFiles/replace.sh RNoteSettings 'وحدة_الإعدادات' rnotefiles.ring rnotesettings.ring
+اسم_وحدة	./exFiles/replace.sh RNoteStyle 'وحدة_الأسلوب' rnotefiles.ring rnotestyle.ring
+اسم_وحدة	./exFiles/replace.sh RNoteTools 'وحدة_الأدوات' rnotefiles.ring rnotetools.ring
+اسم_وحدة	./exFiles/replace.sh RNoteTreeViewEvents 'وحدة_أحداث_عرض_الشجرة' rnotefiles.ring rnotetreeviewevents.ring
+اسم_وحدة	./exFiles/replace.sh RNoteViewMenu 'وحدة_قائمة_العرض' rnotefiles.ring rnoteviewmenu.ring
+اسم_وحدة	./exFiles/replace.sh RNoteWebBrowser 'وحدة_متصفح_الويب' rnotewebbrowser.ring rnotefiles.ring

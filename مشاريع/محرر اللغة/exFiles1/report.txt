@@ -1,0 +1,2351 @@
+========================================
+Translation Search Report
+CSV: file.csv
+========================================
+
+========================================
+English : RNoteActiveFile
+Arabic  : وحدة_الملف_النشط
+Type    : اسم_وحدة
+Base    : rnoteactivefile.ring
+CSV line: 2
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteactivefile.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteActiveFile' 'وحدة_الملف_النشط' 'rnotefiles.ring' 'rnoteactivefile.ring'
+
+========================================
+English : RNoteController
+Arabic  : وحدة_المتحكم
+Type    : اسم_وحدة
+Base    : rnotecontroller.ring
+CSV line: 6
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotecontroller.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteController' 'وحدة_المتحكم' 'rnotefiles.ring' 'rnotecontroller.ring'
+
+========================================
+English : RNoteDistribute
+Arabic  : وحدة_التوزيع
+Type    : اسم_وحدة
+Base    : rnotedistribute.ring
+CSV line: 7
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotedistribute.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteDistribute' 'وحدة_التوزيع' 'rnotefiles.ring' 'rnotedistribute.ring'
+
+========================================
+English : RNoteEditMenu
+Arabic  : وحدة_قائمة_التحرير
+Type    : اسم_وحدة
+Base    : rnoteeditmenu.ring
+CSV line: 8
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteEditMenu' 'وحدة_قائمة_التحرير' 'rnotefiles.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : RNoteEditorEvents
+Arabic  : وحدة_أحداث_المحرر
+Type    : اسم_وحدة
+Base    : rnoteeditorevents.ring
+CSV line: 9
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteeditorevents.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteEditorEvents' 'وحدة_أحداث_المحرر' 'rnotefiles.ring' 'rnoteeditorevents.ring'
+
+========================================
+English : RNoteFileMenu
+Arabic  : وحدة_قائمة_الملف
+Type    : اسم_وحدة
+Base    : rnotefilemenu.ring
+CSV line: 10
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotefilemenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteFileMenu' 'وحدة_قائمة_الملف' 'rnotefiles.ring' 'rnotefilemenu.ring'
+
+========================================
+English : RNoteFilesTabs
+Arabic  : وحدة_علامات_الملفات
+Type    : اسم_وحدة
+Base    : rnotefilestabs.ring
+CSV line: 11
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotefilestabs.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteFilesTabs' 'وحدة_علامات_الملفات' 'rnotefiles.ring' 'rnotefilestabs.ring'
+
+========================================
+English : RNoteFind
+Arabic  : وحدة_البحث
+Type    : اسم_وحدة
+Base    : rnotefind.ring
+CSV line: 12
+Files:
+  rnotefiles.ring (2 occurrence(s))
+  rnotefind.ring (1 occurrence(s))
+  rnotefindinfiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteFind' 'وحدة_البحث' 'rnotefiles.ring' 'rnotefind.ring' 'rnotefindinfiles.ring'
+
+========================================
+English : RNoteFindInFiles
+Arabic  : وحدة_البحث_في_الملفات
+Type    : اسم_وحدة
+Base    : rnotefindinfiles.ring
+CSV line: 13
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotefindinfiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteFindInFiles' 'وحدة_البحث_في_الملفات' 'rnotefiles.ring' 'rnotefindinfiles.ring'
+
+========================================
+English : RNoteFormDesigner
+Arabic  : وحدة_مصمم_النماذج
+Type    : اسم_وحدة
+Base    : rnoteformdesigner.ring
+CSV line: 14
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteformdesigner.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteFormDesigner' 'وحدة_مصمم_النماذج' 'rnotefiles.ring' 'rnoteformdesigner.ring'
+
+========================================
+English : RNoteGoto
+Arabic  : وحدة_الانتقال_إلى
+Type    : اسم_وحدة
+Base    : rnotegoto.ring
+CSV line: 15
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotegoto.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteGoto' 'وحدة_الانتقال_إلى' 'rnotefiles.ring' 'rnotegoto.ring'
+
+========================================
+English : RNoteHelp
+Arabic  : وحدة_المساعدة
+Type    : اسم_وحدة
+Base    : rnotehelp.ring
+CSV line: 16
+Files:
+  rnotehelp.ring (1 occurrence(s))
+  rnotefiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteHelp' 'وحدة_المساعدة' 'rnotehelp.ring' 'rnotefiles.ring'
+
+========================================
+English : RNoteInsertText
+Arabic  : وحدة_إدراج_النص
+Type    : اسم_وحدة
+Base    : rnoteinserttext.ring
+CSV line: 17
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteinserttext.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteInsertText' 'وحدة_إدراج_النص' 'rnotefiles.ring' 'rnoteinserttext.ring'
+
+========================================
+English : RNoteLists
+Arabic  : وحدة_القوائم
+Type    : اسم_وحدة
+Base    : rnotelists.ring
+CSV line: 18
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotelists.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteLists' 'وحدة_القوائم' 'rnotefiles.ring' 'rnotelists.ring'
+
+========================================
+English : RNoteMainFileToolbar
+Arabic  : وحدة_شريط_أدوات_الملف_الرئيسي
+Type    : اسم_وحدة
+Base    : rnotemainfiletoolbar.ring
+CSV line: 19
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteMainFileToolbar' 'وحدة_شريط_أدوات_الملف_الرئيسي' 'rnotefiles.ring' 'rnotemainfiletoolbar.ring'
+
+========================================
+English : RNoteMainWindow
+Arabic  : وحدة_النافذة_الرئيسية
+Type    : اسم_وحدة
+Base    : rnotemainwindow.ring
+CSV line: 20
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteMainWindow' 'وحدة_النافذة_الرئيسية' 'rnotefiles.ring' 'rnotemainwindow.ring'
+
+========================================
+English : RNoteMode
+Arabic  : وحدة_الوضع
+Type    : اسم_وحدة
+Base    : rnotemode.ring
+CSV line: 21
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemode.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteMode' 'وحدة_الوضع' 'rnotefiles.ring' 'rnotemode.ring'
+
+========================================
+English : RNoteOutputWindow
+Arabic  : وحدة_نافذة_الإخراج
+Type    : اسم_وحدة
+Base    : rnoteoutputwindow.ring
+CSV line: 22
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteoutputwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteOutputWindow' 'وحدة_نافذة_الإخراج' 'rnotefiles.ring' 'rnoteoutputwindow.ring'
+
+========================================
+English : RNoteProgramMenu
+Arabic  : وحدة_قائمة_البرنامج
+Type    : اسم_وحدة
+Base    : rnoteprogrammenu.ring
+CSV line: 23
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteProgramMenu' 'وحدة_قائمة_البرنامج' 'rnotefiles.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : RNoteRun
+Arabic  : وحدة_التشغيل
+Type    : اسم_وحدة
+Base    : rnoterun.ring
+CSV line: 24
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoterun.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteRun' 'وحدة_التشغيل' 'rnotefiles.ring' 'rnoterun.ring'
+
+========================================
+English : RNoteSelectFile
+Arabic  : وحدة_اختيار_الملف
+Type    : اسم_وحدة
+Base    : rnoteselectfile.ring
+CSV line: 25
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteselectfile.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteSelectFile' 'وحدة_اختيار_الملف' 'rnotefiles.ring' 'rnoteselectfile.ring'
+
+========================================
+English : RNoteSettings
+Arabic  : وحدة_الإعدادات
+Type    : اسم_وحدة
+Base    : rnotesettings.ring
+CSV line: 26
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotesettings.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteSettings' 'وحدة_الإعدادات' 'rnotefiles.ring' 'rnotesettings.ring'
+
+========================================
+English : RNoteStyle
+Arabic  : وحدة_الأسلوب
+Type    : اسم_وحدة
+Base    : rnotestyle.ring
+CSV line: 27
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotestyle.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteStyle' 'وحدة_الأسلوب' 'rnotefiles.ring' 'rnotestyle.ring'
+
+========================================
+English : RNoteTabWidth
+Arabic  : وحدة_عرض_التبويب
+Type    : اسم_وحدة
+Base    : rnotetabwidth.ring
+CSV line: 28
+Files:
+  rnotetabwidth.ring (1 occurrence(s))
+  rnotefiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteTabWidth' 'وحدة_عرض_التبويب' 'rnotetabwidth.ring' 'rnotefiles.ring'
+
+========================================
+English : RNoteTools
+Arabic  : وحدة_الأدوات
+Type    : اسم_وحدة
+Base    : rnotetools.ring
+CSV line: 29
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotetools.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteTools' 'وحدة_الأدوات' 'rnotefiles.ring' 'rnotetools.ring'
+
+========================================
+English : RNoteTreeViewEvents
+Arabic  : وحدة_أحداث_عرض_الشجرة
+Type    : اسم_وحدة
+Base    : rnotetreeviewevents.ring
+CSV line: 30
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotetreeviewevents.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteTreeViewEvents' 'وحدة_أحداث_عرض_الشجرة' 'rnotefiles.ring' 'rnotetreeviewevents.ring'
+
+========================================
+English : RNoteViewMenu
+Arabic  : وحدة_قائمة_العرض
+Type    : اسم_وحدة
+Base    : rnoteviewmenu.ring
+CSV line: 31
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteviewmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteViewMenu' 'وحدة_قائمة_العرض' 'rnotefiles.ring' 'rnoteviewmenu.ring'
+
+========================================
+English : RNoteWebBrowser
+Arabic  : وحدة_متصفح_الويب
+Type    : اسم_وحدة
+Base    : rnotewebbrowser.ring
+CSV line: 32
+Files:
+  rnotewebbrowser.ring (1 occurrence(s))
+  rnotefiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RNoteWebBrowser' 'وحدة_متصفح_الويب' 'rnotewebbrowser.ring' 'rnotefiles.ring'
+
+========================================
+English : AutoCompleteTimer
+Arabic  : مؤقت_الإكمال_التلقائي
+Type    : اسم_دالة
+Base    : rnoteautocomplete.ring
+CSV line: 36
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnoteautocomplete.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'AutoCompleteTimer' 'مؤقت_الإكمال_التلقائي' 'rnotemainwindow.ring' 'rnoteautocomplete.ring'
+
+========================================
+English : CallAutoComplete
+Arabic  : استدعاء_الإكمال_التلقائي
+Type    : اسم_دالة
+Base    : rnoteautocomplete.ring
+CSV line: 37
+Files:
+  rnoteautocomplete.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CallAutoComplete' 'استدعاء_الإكمال_التلقائي' 'rnoteautocomplete.ring'
+
+========================================
+English : AutoComplete
+Arabic  : الإكمال_التلقائي
+Type    : اسم_دالة
+Base    : rnoteautocomplete.ring
+CSV line: 38
+Files:
+  rnotefilemenu.ring (1 occurrence(s))
+  rnotetreeviewevents.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+  rnotefindinfiles.ring (1 occurrence(s))
+  rnoteautocomplete.ring (6 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'AutoComplete' 'الإكمال_التلقائي' 'rnotefilemenu.ring' 'rnotetreeviewevents.ring' 'rnotemainwindow.ring' 'rnotefindinfiles.ring' 'rnoteautocomplete.ring'
+
+========================================
+English : GetFontFamilyName
+Arabic  : احصل_على_اسم_عائلة_الخط
+Type    : اسم_دالة
+Base    : rnotebase.ring
+CSV line: 39
+Files:
+  rnotebase.ring (2 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'GetFontFamilyName' 'احصل_على_اسم_عائلة_الخط' 'rnotebase.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : GetHelpURL
+Arabic  : احصل_على_رابط_المساعدة
+Type    : اسم_دالة
+Base    : rnotebase.ring
+CSV line: 40
+Files:
+  rnotebase.ring (2 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'GetHelpURL' 'احصل_على_رابط_المساعدة' 'rnotebase.ring' 'rnotemainwindow.ring'
+
+========================================
+English : Distribute
+Arabic  : توزيع
+Type    : اسم_دالة
+Base    : rnotedistribute.ring
+CSV line: 41
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemainwindow.ring (20 occurrence(s))
+  rnotedistribute.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Distribute' 'توزيع' 'rnotefiles.ring' 'rnotemainwindow.ring' 'rnotedistribute.ring'
+
+========================================
+English : Undo
+Arabic  : تراجع
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 42
+Files:
+  rnotefind.ring (4 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Undo' 'تراجع' 'rnotefind.ring' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : Cut
+Arabic  : قص
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 43
+Files:
+  rnotemainwindow.ring (4 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Cut' 'قص' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : CopyText
+Arabic  : نسخ_النص
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 44
+Files:
+  s.sh (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CopyText' 'نسخ_النص' 's.sh' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : Paste
+Arabic  : لصق
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 45
+Files:
+  rnotemainwindow.ring (4 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Paste' 'لصق' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : Font
+Arabic  : الخط
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 46
+Files:
+  rnotetabwidth.ring (6 occurrence(s))
+  rnotesettings.ring (2 occurrence(s))
+  rnotebase.ring (11 occurrence(s))
+  rnoteoutputwindow.ring (3 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+  rnoteautocomplete.ring (3 occurrence(s))
+  rnoteeditmenu.ring (20 occurrence(s))
+  rnotelists.ring (6 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Font' 'الخط' 'rnotetabwidth.ring' 'rnotesettings.ring' 'rnotebase.ring' 'rnoteoutputwindow.ring' 'rnotemainwindow.ring' 'rnoteautocomplete.ring' 'rnoteeditmenu.ring' 'rnotelists.ring'
+
+========================================
+English : FontAction
+Arabic  : إجراء_الخط
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 47
+Files:
+  rnoteeditmenu.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'FontAction' 'إجراء_الخط' 'rnoteeditmenu.ring'
+
+========================================
+English : SelectColor
+Arabic  : اختر_اللون
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 49
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+  rnoteeditmenu.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectColor' 'اختر_اللون' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : SelectColor2
+Arabic  : اختر_اللون_الثاني
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 50
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectColor2' 'اختر_اللون_الثاني' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : SetColors
+Arabic  : اضبط_الألوان
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 51
+Files:
+  rnotesettings.ring (1 occurrence(s))
+  rnoteeditmenu.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetColors' 'اضبط_الألوان' 'rnotesettings.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : LowerCase
+Arabic  : حالة_سفلى
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 52
+Files:
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'LowerCase' 'حالة_سفلى' 'rnoteeditmenu.ring'
+
+========================================
+English : UpperCase
+Arabic  : حالة_عليا
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 53
+Files:
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'UpperCase' 'حالة_عليا' 'rnoteeditmenu.ring'
+
+========================================
+English : Capitalize
+Arabic  : رسملة
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 54
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Capitalize' 'رسملة' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : CommentLines
+Arabic  : ضع_تعليقات_على_الأسطر
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 55
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CommentLines' 'ضع_تعليقات_على_الأسطر' 'rnotemainwindow.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : CommentBlocklines
+Arabic  : ضع_تعليقات_على_كتلة_من_الأسطر
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 56
+Files:
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CommentBlocklines' 'ضع_تعليقات_على_كتلة_من_الأسطر' 'rnoteeditmenu.ring'
+
+========================================
+English : UpdateSelectedText
+Arabic  : حدّث_النص_المحدد
+Type    : اسم_دالة
+Base    : rnoteeditmenu.ring
+CSV line: 57
+Files:
+  rnoteeditmenu.ring (6 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'UpdateSelectedText' 'حدّث_النص_المحدد' 'rnoteeditmenu.ring'
+
+========================================
+English : TextChanged
+Arabic  : تغير_النص
+Type    : اسم_دالة
+Base    : rnoteeditorevents.ring
+CSV line: 58
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+  rnoteeditorevents.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'TextChanged' 'تغير_النص' 'rnotemainwindow.ring' 'rnoteeditorevents.ring'
+
+========================================
+English : CursorPositionChanged
+Arabic  : تغير_موضع_المؤشر
+Type    : اسم_دالة
+Base    : rnoteeditorevents.ring
+CSV line: 59
+Files:
+  rnotetreeviewevents.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+  rnoteeditorevents.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CursorPositionChanged' 'تغير_موضع_المؤشر' 'rnotetreeviewevents.ring' 'rnotemainwindow.ring' 'rnoteeditorevents.ring'
+
+========================================
+English : NewFile
+Arabic  : ملف_جديد
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 60
+Files:
+  rnotefilemenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'NewFile' 'ملف_جديد' 'rnotefilemenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : OneExtension
+Arabic  : امتداد_واحد
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 61
+Files:
+  rnotefilemenu.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OneExtension' 'امتداد_واحد' 'rnotefilemenu.ring'
+
+========================================
+English : Open
+Arabic  : افتح
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 62
+Files:
+  rnoterun.ring (1 occurrence(s))
+  rnotefilemenu.ring (3 occurrence(s))
+  rnotetreeviewevents.ring (3 occurrence(s))
+  rnotefind.ring (1 occurrence(s))
+  rnotemainwindow.ring (14 occurrence(s))
+  rnotefindinfiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Open' 'افتح' 'rnoterun.ring' 'rnotefilemenu.ring' 'rnotetreeviewevents.ring' 'rnotefind.ring' 'rnotemainwindow.ring' 'rnotefindinfiles.ring'
+
+========================================
+English : OpenFile
+Arabic  : افتح_الملف
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 63
+Files:
+  rnotefilemenu.ring (1 occurrence(s))
+  rnotetreeviewevents.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OpenFile' 'افتح_الملف' 'rnotefilemenu.ring' 'rnotetreeviewevents.ring'
+
+========================================
+English : refereshFileInfo
+Arabic  : حدّث_معلومات_الملف
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 64
+Files:
+  rnotefilemenu.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'refereshFileInfo' 'حدّث_معلومات_الملف' 'rnotefilemenu.ring'
+
+========================================
+English : Save
+Arabic  : احفظ
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 65
+Files:
+  rnotemainfiletoolbar.ring (4 occurrence(s))
+  rnotesettings.ring (2 occurrence(s))
+  rnotefilemenu.ring (5 occurrence(s))
+  rnotefind.ring (1 occurrence(s))
+  rnotemainwindow.ring (8 occurrence(s))
+  rnoteprogrammenu.ring (4 occurrence(s))
+  rnotedistribute.ring (1 occurrence(s))
+  rnoteautocomplete.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Save' 'احفظ' 'rnotemainfiletoolbar.ring' 'rnotesettings.ring' 'rnotefilemenu.ring' 'rnotefind.ring' 'rnotemainwindow.ring' 'rnoteprogrammenu.ring' 'rnotedistribute.ring' 'rnoteautocomplete.ring'
+
+========================================
+English : SaveAs
+Arabic  : احفظ_باسم
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 66
+Files:
+  rnotefilemenu.ring (2 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SaveAs' 'احفظ_باسم' 'rnotefilemenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : WriteFile
+Arabic  : اكتب_الملف
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 67
+Files:
+  rnotefilemenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'WriteFile' 'اكتب_الملف' 'rnotefilemenu.ring'
+
+========================================
+English : Print
+Arabic  : طباعة
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 69
+Files:
+  stat.sh (1 occurrence(s))
+  rnotefilemenu.ring (2 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Print' 'طباعة' 'stat.sh' 'rnotefilemenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : Quit
+Arabic  : خروج
+Type    : اسم_دالة
+Base    : rnotefilemenu.ring
+CSV line: 70
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Quit' 'خروج' 'rnotemainwindow.ring'
+
+========================================
+English : ChangeFileTab
+Arabic  : غيّر_علامة_الملف
+Type    : اسم_دالة
+Base    : rnotefilestabs.ring
+CSV line: 72
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnotefilestabs.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ChangeFileTab' 'غيّر_علامة_الملف' 'rnotemainwindow.ring' 'rnotefilestabs.ring'
+
+========================================
+English : CloseFileTab
+Arabic  : أغلق_علامة_الملف
+Type    : اسم_دالة
+Base    : rnotefilestabs.ring
+CSV line: 73
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnotefilestabs.ring (7 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CloseFileTab' 'أغلق_علامة_الملف' 'rnotemainwindow.ring' 'rnotefilestabs.ring'
+
+========================================
+English : CloseFileTabByIndex
+Arabic  : أغلق_علامة_الملف_حسب_الفهرس
+Type    : اسم_دالة
+Base    : rnotefilestabs.ring
+CSV line: 74
+Files:
+  rnotefilestabs.ring (6 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CloseFileTabByIndex' 'أغلق_علامة_الملف_حسب_الفهرس' 'rnotefilestabs.ring'
+
+========================================
+English : TabsContextMenu
+Arabic  : قائمة_سياق_العلامات
+Type    : اسم_دالة
+Base    : rnotefilestabs.ring
+CSV line: 75
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnotefilestabs.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'TabsContextMenu' 'قائمة_سياق_العلامات' 'rnotemainwindow.ring' 'rnotefilestabs.ring'
+
+========================================
+English : TabsCMCloseActiveFile
+Arabic  : أغلق_الملف_النشط
+Type    : اسم_دالة
+Base    : rnotefilestabs.ring
+CSV line: 76
+Files:
+  rnotefilestabs.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'TabsCMCloseActiveFile' 'أغلق_الملف_النشط' 'rnotefilestabs.ring'
+
+========================================
+English : TabsCMCloseOtherFiles
+Arabic  : أغلق_الملفات_الأخرى
+Type    : اسم_دالة
+Base    : rnotefilestabs.ring
+CSV line: 77
+Files:
+  rnotefilestabs.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'TabsCMCloseOtherFiles' 'أغلق_الملفات_الأخرى' 'rnotefilestabs.ring'
+
+========================================
+English : TabsCMCloseAll
+Arabic  : أغلق_الكل
+Type    : اسم_دالة
+Base    : rnotefilestabs.ring
+CSV line: 78
+Files:
+  rnotefilestabs.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'TabsCMCloseAll' 'أغلق_الكل' 'rnotefilestabs.ring'
+
+========================================
+English : OpenFindWindow
+Arabic  : افتح_نافذة_البحث
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 79
+Files:
+  rnotefind.ring (1 occurrence(s))
+  rnotemainwindow.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OpenFindWindow' 'افتح_نافذة_البحث' 'rnotefind.ring' 'rnotemainwindow.ring'
+
+========================================
+English : FindValue
+Arabic  : ابحث_عن_القيمة
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 80
+Files:
+  rnotefind.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'FindValue' 'ابحث_عن_القيمة' 'rnotefind.ring'
+
+========================================
+English : FindPrevValue
+Arabic  : ابحث_عن_القيمة_السابقة
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 81
+Files:
+  rnotefind.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'FindPrevValue' 'ابحث_عن_القيمة_السابقة' 'rnotefind.ring'
+
+========================================
+English : IsNotCaseSensitive
+Arabic  : ليس_حساس_لحالة_الأحرف
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 82
+Files:
+  rnotefind.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'IsNotCaseSensitive' 'ليس_حساس_لحالة_الأحرف' 'rnotefind.ring'
+
+========================================
+English : SelectSearchResult
+Arabic  : اختر_نتيجة_البحث
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 83
+Files:
+  rnotefind.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectSearchResult' 'اختر_نتيجة_البحث' 'rnotefind.ring'
+
+========================================
+English : Replace
+Arabic  : استبدل
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 84
+Files:
+  rnotebase.ring (3 occurrence(s))
+  rnotefind.ring (21 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+  find.sh (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Replace' 'استبدل' 'rnotebase.ring' 'rnotefind.ring' 'rnotemainwindow.ring' 'find.sh'
+
+========================================
+English : ReplaceAll
+Arabic  : استبدل_الكل
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 85
+Files:
+  rnotefind.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ReplaceAll' 'استبدل_الكل' 'rnotefind.ring'
+
+========================================
+English : setTextAllowUndo
+Arabic  : اضبط_النص_السماح_بالتراجع
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 86
+Files:
+  rnotefind.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'setTextAllowUndo' 'اضبط_النص_السماح_بالتراجع' 'rnotefind.ring'
+
+========================================
+English : ToQString
+Arabic  : تحويل_إلى_سلسلة_Q
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 87
+Files:
+  rnotefind.ring (5 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ToQString' 'تحويل_إلى_سلسلة_Q' 'rnotefind.ring'
+
+========================================
+English : UTF8Size
+Arabic  : حجم_UTF8
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 88
+Files:
+  rnotefind.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'UTF8Size' 'حجم_UTF8' 'rnotefind.ring'
+
+========================================
+English : SelectFromTo
+Arabic  : اختر_من_إلى
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 89
+Files:
+  rnotefind.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectFromTo' 'اختر_من_إلى' 'rnotefind.ring'
+
+========================================
+English : CursorPosition
+Arabic  : موضع_المؤشر
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 90
+Files:
+  rnotetreeviewevents.ring (1 occurrence(s))
+  rnotefind.ring (9 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+  rnoteeditorevents.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CursorPosition' 'موضع_المؤشر' 'rnotetreeviewevents.ring' 'rnotefind.ring' 'rnotemainwindow.ring' 'rnoteeditorevents.ring'
+
+========================================
+English : SetCursorPosition
+Arabic  : اضبط_موضع_المؤشر
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 91
+Files:
+  rnotefind.ring (6 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetCursorPosition' 'اضبط_موضع_المؤشر' 'rnotefind.ring'
+
+========================================
+English : NoOutput
+Arabic  : بلا_إخراج
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 92
+Files:
+  rnotefind.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'NoOutput' 'بلا_إخراج' 'rnotefind.ring'
+
+========================================
+English : Count
+Arabic  : عد
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 94
+Files:
+  rnotetabwidth.ring (1 occurrence(s))
+  stat.sh (1 occurrence(s))
+  rnotefind.ring (1 occurrence(s))
+  rnoteautocomplete.ring (1 occurrence(s))
+  find.sh (1 occurrence(s))
+  rnotelists.ring (10 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Count' 'عد' 'rnotetabwidth.ring' 'stat.sh' 'rnotefind.ring' 'rnoteautocomplete.ring' 'find.sh' 'rnotelists.ring'
+
+========================================
+English : SearchKeyPress
+Arabic  : الضغط_على_مفتاح_البحث
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 95
+Files:
+  rnotefind.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SearchKeyPress' 'الضغط_على_مفتاح_البحث' 'rnotefind.ring'
+
+========================================
+English : SearchClose
+Arabic  : أغلق_البحث
+Type    : اسم_دالة
+Base    : rnotefind.ring
+CSV line: 96
+Files:
+  rnotefind.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SearchClose' 'أغلق_البحث' 'rnotefind.ring'
+
+========================================
+English : OpenFindInFiles
+Arabic  : افتح_البحث_في_الملفات
+Type    : اسم_دالة
+Base    : rnotefindinfiles.ring
+CSV line: 97
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnotefindinfiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OpenFindInFiles' 'افتح_البحث_في_الملفات' 'rnotemainwindow.ring' 'rnotefindinfiles.ring'
+
+========================================
+English : FindInFilesSelect
+Arabic  : اختر_البحث_في_الملفات
+Type    : اسم_دالة
+Base    : rnotefindinfiles.ring
+CSV line: 98
+Files:
+  rnotefindinfiles.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'FindInFilesSelect' 'اختر_البحث_في_الملفات' 'rnotefindinfiles.ring'
+
+========================================
+English : FormDesignerDock
+Arabic  : رسو_مصمم_النماذج
+Type    : اسم_دالة
+Base    : rnoteformdesigner.ring
+CSV line: 99
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+  rnoteformdesigner.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'FormDesignerDock' 'رسو_مصمم_النماذج' 'rnotemainwindow.ring' 'rnoteformdesigner.ring'
+
+========================================
+English : ClearActiveFormFile
+Arabic  : امسح_ملف_النموذج_النشط
+Type    : اسم_دالة
+Base    : rnoteformdesigner.ring
+CSV line: 100
+Files:
+  rnoteformdesigner.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ClearActiveFormFile' 'امسح_ملف_النموذج_النشط' 'rnoteformdesigner.ring'
+
+========================================
+English : NewEventName
+Arabic  : اسم_حدث_جديد
+Type    : اسم_دالة
+Base    : rnoteformdesigner.ring
+CSV line: 101
+Files:
+  rnoteformdesigner.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'NewEventName' 'اسم_حدث_جديد' 'rnoteformdesigner.ring'
+
+========================================
+English : Goto
+Arabic  : انتقل_إلى
+Type    : اسم_دالة
+Base    : rnotegoto.ring
+CSV line: 102
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotegoto.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Goto' 'انتقل_إلى' 'rnotefiles.ring' 'rnotegoto.ring' 'rnotemainwindow.ring'
+
+========================================
+English : Lang
+Arabic  : اللغة
+Type    : اسم_دالة
+Base    : rnotehelp.ring
+CSV line: 107
+Files:
+  rnotehelp.ring (1 occurrence(s))
+  rnotemainwindow.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Lang' 'اللغة' 'rnotehelp.ring' 'rnotemainwindow.ring'
+
+========================================
+English : GUI
+Arabic  : واجهة_الرسوميات
+Type    : اسم_دالة
+Base    : rnotehelp.ring
+CSV line: 108
+Files:
+  rnotehelp.ring (3 occurrence(s))
+  rnotemainfiletoolbar.ring (2 occurrence(s))
+  rnotebase.ring (1 occurrence(s))
+  rnoterun.ring (1 occurrence(s))
+  rnotemainwindow.ring (22 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+  rnotemode.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'GUI' 'واجهة_الرسوميات' 'rnotehelp.ring' 'rnotemainfiletoolbar.ring' 'rnotebase.ring' 'rnoterun.ring' 'rnotemainwindow.ring' 'rnoteprogrammenu.ring' 'rnotemode.ring'
+
+========================================
+English : pAbout
+Arabic  : حول
+Type    : اسم_دالة
+Base    : rnotehelp.ring
+CSV line: 109
+Files:
+  rnotehelp.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'pAbout' 'حول' 'rnotehelp.ring' 'rnotemainwindow.ring'
+
+========================================
+English : insertText
+Arabic  : أدرج_النص
+Type    : اسم_دالة
+Base    : rnoteinserttext.ring
+CSV line: 111
+Files:
+  rnoteinserttext.ring (3 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'insertText' 'أدرج_النص' 'rnoteinserttext.ring' 'rnoteeditmenu.ring'
+
+========================================
+English : pCancel
+Arabic  : إلغاء
+Type    : اسم_دالة
+Base    : rnoteinserttext.ring
+CSV line: 112
+Files:
+  rnoteinserttext.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'pCancel' 'إلغاء' 'rnoteinserttext.ring'
+
+========================================
+English : AddItems
+Arabic  : أضف_عناصر
+Type    : اسم_دالة
+Base    : rnotelists.ring
+CSV line: 113
+Files:
+  rnoteautocomplete.ring (6 occurrence(s))
+  rnotelists.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'AddItems' 'أضف_عناصر' 'rnoteautocomplete.ring' 'rnotelists.ring'
+
+========================================
+English : SetMainFile
+Arabic  : اضبط_الملف_الرئيسي
+Type    : اسم_دالة
+Base    : rnotemainfiletoolbar.ring
+CSV line: 118
+Files:
+  rnotemainfiletoolbar.ring (2 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetMainFile' 'اضبط_الملف_الرئيسي' 'rnotemainfiletoolbar.ring' 'rnotemainwindow.ring'
+
+========================================
+English : GetMainFile
+Arabic  : احصل_على_الملف_الرئيسي
+Type    : اسم_دالة
+Base    : rnotemainfiletoolbar.ring
+CSV line: 119
+Files:
+  rnotemainfiletoolbar.ring (5 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'GetMainFile' 'احصل_على_الملف_الرئيسي' 'rnotemainfiletoolbar.ring'
+
+========================================
+English : DebugMainFile
+Arabic  : تصحيح_الملف_الرئيسي
+Type    : اسم_دالة
+Base    : rnotemainfiletoolbar.ring
+CSV line: 120
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'DebugMainFile' 'تصحيح_الملف_الرئيسي' 'rnotemainfiletoolbar.ring' 'rnotemainwindow.ring'
+
+========================================
+English : RunMainFile
+Arabic  : شغّل_الملف_الرئيسي
+Type    : اسم_دالة
+Base    : rnotemainfiletoolbar.ring
+CSV line: 121
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunMainFile' 'شغّل_الملف_الرئيسي' 'rnotemainfiletoolbar.ring' 'rnotemainwindow.ring'
+
+========================================
+English : RunGUIMainFile
+Arabic  : شغّل_الملف_الرئيسي_واجهة_رسومية
+Type    : اسم_دالة
+Base    : rnotemainfiletoolbar.ring
+CSV line: 122
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunGUIMainFile' 'شغّل_الملف_الرئيسي_واجهة_رسومية' 'rnotemainfiletoolbar.ring' 'rnotemainwindow.ring'
+
+========================================
+English : RunInBrowserMainFile
+Arabic  : شغّل_الملف_الرئيسي_في_المتصفح
+Type    : اسم_دالة
+Base    : rnotemainfiletoolbar.ring
+CSV line: 123
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunInBrowserMainFile' 'شغّل_الملف_الرئيسي_في_المتصفح' 'rnotemainfiletoolbar.ring' 'rnotemainwindow.ring'
+
+========================================
+English : CreateMainWindow
+Arabic  : أنشئ_النافذة_الرئيسية
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 124
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateMainWindow' 'أنشئ_النافذة_الرئيسية' 'rnotemainwindow.ring'
+
+========================================
+English : CreateToolBars
+Arabic  : أنشئ_أشرطة_الأدوات
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 125
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateToolBars' 'أنشئ_أشرطة_الأدوات' 'rnotemainwindow.ring'
+
+========================================
+English : CreateMenubar
+Arabic  : أنشئ_شريط_القوائم
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 126
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateMenubar' 'أنشئ_شريط_القوائم' 'rnotemainwindow.ring'
+
+========================================
+English : CreateStatusbar
+Arabic  : أنشئ_شريط_الحالة
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 127
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateStatusbar' 'أنشئ_شريط_الحالة' 'rnotemainwindow.ring'
+
+========================================
+English : CreateProjectFiles
+Arabic  : أنشئ_ملفات_المشروع
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 128
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateProjectFiles' 'أنشئ_ملفات_المشروع' 'rnotemainwindow.ring'
+
+========================================
+English : CreateSourceCode
+Arabic  : أنشئ_الكود_المصدري
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 129
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateSourceCode' 'أنشئ_الكود_المصدري' 'rnotemainwindow.ring'
+
+========================================
+English : CreateWebBrowser
+Arabic  : أنشئ_متصفح_الويب
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 130
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateWebBrowser' 'أنشئ_متصفح_الويب' 'rnotemainwindow.ring'
+
+========================================
+English : CreateOutputWindow
+Arabic  : أنشئ_نافذة_الإخراج
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 133
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateOutputWindow' 'أنشئ_نافذة_الإخراج' 'rnotemainwindow.ring'
+
+========================================
+English : CreateFormDesigner
+Arabic  : أنشئ_مصمم_النماذج
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 134
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CreateFormDesigner' 'أنشئ_مصمم_النماذج' 'rnotemainwindow.ring'
+
+========================================
+English : PrepareDockableWindows
+Arabic  : جهز_نوافذ_قابلة_للرسو
+Type    : اسم_دالة
+Base    : rnotemainwindow.ring
+CSV line: 135
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'PrepareDockableWindows' 'جهز_نوافذ_قابلة_للرسو' 'rnotemainwindow.ring'
+
+========================================
+English : SetMode
+Arabic  : اضبط_الوضع
+Type    : اسم_دالة
+Base    : rnotemode.ring
+CSV line: 136
+Files:
+  rnotemainwindow.ring (9 occurrence(s))
+  rnotemode.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetMode' 'اضبط_الوضع' 'rnotemainwindow.ring' 'rnotemode.ring'
+
+========================================
+English : RunProcess
+Arabic  : عملية_التشغيل
+Type    : اسم_دالة
+Base    : rnoteoutputwindow.ring
+CSV line: 137
+Files:
+  rnotetools.ring (1 occurrence(s))
+  rnoterun.ring (4 occurrence(s))
+  rnoteoutputwindow.ring (1 occurrence(s))
+  rnotedistribute.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunProcess' 'عملية_التشغيل' 'rnotetools.ring' 'rnoterun.ring' 'rnoteoutputwindow.ring' 'rnotedistribute.ring'
+
+========================================
+English : GetProcessData
+Arabic  : احصل_على_بيانات_العملية
+Type    : اسم_دالة
+Base    : rnoteoutputwindow.ring
+CSV line: 138
+Files:
+  rnotetools.ring (1 occurrence(s))
+  rnotebase.ring (2 occurrence(s))
+  rnoterun.ring (4 occurrence(s))
+  rnoteoutputwindow.ring (1 occurrence(s))
+  rnotedistribute.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'GetProcessData' 'احصل_على_بيانات_العملية' 'rnotetools.ring' 'rnotebase.ring' 'rnoterun.ring' 'rnoteoutputwindow.ring' 'rnotedistribute.ring'
+
+========================================
+English : SendProcessData
+Arabic  : أرسل_بيانات_العملية
+Type    : اسم_دالة
+Base    : rnoteoutputwindow.ring
+CSV line: 139
+Files:
+  rnoteoutputwindow.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SendProcessData' 'أرسل_بيانات_العملية' 'rnoteoutputwindow.ring' 'rnotemainwindow.ring'
+
+========================================
+English : ClearProcess
+Arabic  : امسح_العملية
+Type    : اسم_دالة
+Base    : rnoteoutputwindow.ring
+CSV line: 140
+Files:
+  rnoteoutputwindow.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ClearProcess' 'امسح_العملية' 'rnoteoutputwindow.ring' 'rnotemainwindow.ring'
+
+========================================
+English : Debug
+Arabic  : تصحيح
+Type    : اسم_دالة
+Base    : rnoteprogrammenu.ring
+CSV line: 141
+Files:
+  rnotemainfiletoolbar.ring (2 occurrence(s))
+  rnoterun.ring (1 occurrence(s))
+  rnotemainwindow.ring (10 occurrence(s))
+  rnoteprogrammenu.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Debug' 'تصحيح' 'rnotemainfiletoolbar.ring' 'rnoterun.ring' 'rnotemainwindow.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : Run
+Arabic  : شغّل
+Type    : اسم_دالة
+Base    : rnoteprogrammenu.ring
+CSV line: 142
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemainfiletoolbar.ring (6 occurrence(s))
+  rnotetools.ring (5 occurrence(s))
+  rnoterun.ring (20 occurrence(s))
+  rnoteoutputwindow.ring (1 occurrence(s))
+  rnotemainwindow.ring (36 occurrence(s))
+  rnoteprogrammenu.ring (6 occurrence(s))
+  rnotedistribute.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'Run' 'شغّل' 'rnotefiles.ring' 'rnotemainfiletoolbar.ring' 'rnotetools.ring' 'rnoterun.ring' 'rnoteoutputwindow.ring' 'rnotemainwindow.ring' 'rnoteprogrammenu.ring' 'rnotedistribute.ring'
+
+========================================
+English : RunNoConsole
+Arabic  : شغّل_بدون_وحدة_تحكم
+Type    : اسم_دالة
+Base    : rnoteprogrammenu.ring
+CSV line: 143
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunNoConsole' 'شغّل_بدون_وحدة_تحكم' 'rnotemainwindow.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : checkWebApplication
+Arabic  : تحقق_من_تطبيق_الويب
+Type    : اسم_دالة
+Base    : rnoteprogrammenu.ring
+CSV line: 144
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnoteprogrammenu.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'checkWebApplication' 'تحقق_من_تطبيق_الويب' 'rnotemainfiletoolbar.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : RunInBrowser
+Arabic  : شغّل_في_المتصفح
+Type    : اسم_دالة
+Base    : rnoteprogrammenu.ring
+CSV line: 145
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunInBrowser' 'شغّل_في_المتصفح' 'rnotemainfiletoolbar.ring' 'rnotemainwindow.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : DebugOperation
+Arabic  : عملية_التصحيح
+Type    : اسم_دالة
+Base    : rnoterun.ring
+CSV line: 146
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnoterun.ring (1 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'DebugOperation' 'عملية_التصحيح' 'rnotemainfiletoolbar.ring' 'rnoterun.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : RunOperation
+Arabic  : عملية_التشغيل
+Type    : اسم_دالة
+Base    : rnoterun.ring
+CSV line: 147
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnoterun.ring (1 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunOperation' 'عملية_التشغيل' 'rnotemainfiletoolbar.ring' 'rnoterun.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : RunGUIOperation
+Arabic  : عملية_واجهة_الرسومية
+Type    : اسم_دالة
+Base    : rnoterun.ring
+CSV line: 148
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnoterun.ring (1 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunGUIOperation' 'عملية_واجهة_الرسومية' 'rnotemainfiletoolbar.ring' 'rnoterun.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : RunWebApplication
+Arabic  : شغّل_تطبيق_الويب
+Type    : اسم_دالة
+Base    : rnoterun.ring
+CSV line: 149
+Files:
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+  rnoterun.ring (1 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunWebApplication' 'شغّل_تطبيق_الويب' 'rnotemainfiletoolbar.ring' 'rnoterun.ring' 'rnoteprogrammenu.ring'
+
+========================================
+English : isBatchFile
+Arabic  : ملف_دفعي
+Type    : اسم_دالة
+Base    : rnoterun.ring
+CSV line: 150
+Files:
+  rnoterun.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'isBatchFile' 'ملف_دفعي' 'rnoterun.ring'
+
+========================================
+English : RunBatchFile
+Arabic  : شغّل_ملف_الدفعة
+Type    : اسم_دالة
+Base    : rnoterun.ring
+CSV line: 151
+Files:
+  rnoterun.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunBatchFile' 'شغّل_ملف_الدفعة' 'rnoterun.ring'
+
+========================================
+English : OpenSelectFileWindow
+Arabic  : افتح_نافذة_اختيار_الملف
+Type    : اسم_دالة
+Base    : rnoteselectfile.ring
+CSV line: 152
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OpenSelectFileWindow' 'افتح_نافذة_اختيار_الملف' 'rnotemainwindow.ring'
+
+========================================
+English : SelectFileCancelAction
+Arabic  : إجراء_إلغاء_اختيار_الملف
+Type    : اسم_دالة
+Base    : rnoteselectfile.ring
+CSV line: 154
+Files:
+  rnoteselectfile.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectFileCancelAction' 'إجراء_إلغاء_اختيار_الملف' 'rnoteselectfile.ring'
+
+========================================
+English : SelectFileKeyPress
+Arabic  : الضغط_على_مفتاح_اختيار_الملف
+Type    : اسم_دالة
+Base    : rnoteselectfile.ring
+CSV line: 155
+Files:
+  rnoteselectfile.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectFileKeyPress' 'الضغط_على_مفتاح_اختيار_الملف' 'rnoteselectfile.ring'
+
+========================================
+English : SetWindows
+Arabic  : اضبط_النوافذ
+Type    : اسم_دالة
+Base    : rnotesettings.ring
+CSV line: 160
+Files:
+  rnotesettings.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetWindows' 'اضبط_النوافذ' 'rnotesettings.ring'
+
+========================================
+English : CheckCustomColors
+Arabic  : تحقق_من_الألوان_المخصصة
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 161
+Files:
+  rnotestyle.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CheckCustomColors' 'تحقق_من_الألوان_المخصصة' 'rnotestyle.ring'
+
+========================================
+English : SetActiveLineColor
+Arabic  : اضبط_لون_السطر_النشط
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 162
+Files:
+  rnotestyle.ring (2 occurrence(s))
+  rnoteeditorevents.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetActiveLineColor' 'اضبط_لون_السطر_النشط' 'rnotestyle.ring' 'rnoteeditorevents.ring'
+
+========================================
+English : SetStyleColor
+Arabic  : اضبط_لون_الأسلوب
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 163
+Files:
+  rnotestyle.ring (1 occurrence(s))
+  rnotemainwindow.ring (16 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetStyleColor' 'اضبط_لون_الأسلوب' 'rnotestyle.ring' 'rnotemainwindow.ring'
+
+========================================
+English : SelectStyleColor
+Arabic  : اختر_لون_الأسلوب
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 164
+Files:
+  rnotesettings.ring (1 occurrence(s))
+  rnotestyle.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectStyleColor' 'اختر_لون_الأسلوب' 'rnotesettings.ring' 'rnotestyle.ring'
+
+========================================
+English : SelectStyleColor2
+Arabic  : اختر_لون_الأسلوب_2
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 165
+Files:
+  rnotesettings.ring (1 occurrence(s))
+  rnotestyle.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SelectStyleColor2' 'اختر_لون_الأسلوب_2' 'rnotesettings.ring' 'rnotestyle.ring'
+
+========================================
+English : SetEditorColors
+Arabic  : اضبط_ألوان_المحرر
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 166
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetEditorColors' 'اضبط_ألوان_المحرر' 'rnotestyle.ring'
+
+========================================
+English : StyleBlue
+Arabic  : أسلوب_أزرق
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 167
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleBlue' 'أسلوب_أزرق' 'rnotestyle.ring'
+
+========================================
+English : StyleBlack
+Arabic  : أسلوب_أسود
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 168
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleBlack' 'أسلوب_أسود' 'rnotestyle.ring'
+
+========================================
+English : StyleWhite
+Arabic  : أسلوب_أبيض
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 169
+Files:
+  rnotestyle.ring (5 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleWhite' 'أسلوب_أبيض' 'rnotestyle.ring'
+
+========================================
+English : StyleWhiteColors
+Arabic  : ألوان_أسلوب_أبيض
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 170
+Files:
+  rnotestyle.ring (3 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleWhiteColors' 'ألوان_أسلوب_أبيض' 'rnotestyle.ring'
+
+========================================
+English : StyleWindows
+Arabic  : أسلوب_نوافذ
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 171
+Files:
+  rnotestyle.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleWindows' 'أسلوب_نوافذ' 'rnotestyle.ring'
+
+========================================
+English : StyleModern
+Arabic  : أسلوب_حديث
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 172
+Files:
+  rnotestyle.ring (6 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleModern' 'أسلوب_حديث' 'rnotestyle.ring'
+
+========================================
+English : StyleModernBlack
+Arabic  : أسلوب_حديث_أسود
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 173
+Files:
+  rnotestyle.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleModernBlack' 'أسلوب_حديث_أسود' 'rnotestyle.ring'
+
+========================================
+English : StyleModernBlack2
+Arabic  : أسلوب_حديث_أسود_2
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 174
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleModernBlack2' 'أسلوب_حديث_أسود_2' 'rnotestyle.ring'
+
+========================================
+English : StyleNotepadWhite
+Arabic  : أسلوب_دفتر_ملاحظات_أبيض
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 175
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleNotepadWhite' 'أسلوب_دفتر_ملاحظات_أبيض' 'rnotestyle.ring'
+
+========================================
+English : StyleNotepadPurple
+Arabic  : أسلوب_دفتر_ملاحظات_أرجواني
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 176
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleNotepadPurple' 'أسلوب_دفتر_ملاحظات_أرجواني' 'rnotestyle.ring'
+
+========================================
+English : StyleNotepadDarkBlue
+Arabic  : أسلوب_دفتر_ملاحظات_أزرق_غامق
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 177
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleNotepadDarkBlue' 'أسلوب_دفتر_ملاحظات_أزرق_غامق' 'rnotestyle.ring'
+
+========================================
+English : StyleNotepadBlack
+Arabic  : أسلوب_دفتر_ملاحظات_أسود
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 178
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleNotepadBlack' 'أسلوب_دفتر_ملاحظات_أسود' 'rnotestyle.ring'
+
+========================================
+English : StyleArt
+Arabic  : أسلوب_فني
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 179
+Files:
+  rnotestyle.ring (8 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleArt' 'أسلوب_فني' 'rnotestyle.ring'
+
+========================================
+English : StyleArt2
+Arabic  : أسلوب_فني_2
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 180
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleArt2' 'أسلوب_فني_2' 'rnotestyle.ring'
+
+========================================
+English : StyleArt3
+Arabic  : أسلوب_فني_3
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 181
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleArt3' 'أسلوب_فني_3' 'rnotestyle.ring'
+
+========================================
+English : StyleImage
+Arabic  : أسلوب_صورة
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 182
+Files:
+  rnotestyle.ring (7 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleImage' 'أسلوب_صورة' 'rnotestyle.ring'
+
+========================================
+English : StyleImage2
+Arabic  : أسلوب_صورة_2
+Type    : اسم_دالة
+Base    : rnotestyle.ring
+CSV line: 183
+Files:
+  rnotestyle.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'StyleImage2' 'أسلوب_صورة_2' 'rnotestyle.ring'
+
+========================================
+English : TabWidth
+Arabic  : عرض_التبويب
+Type    : اسم_دالة
+Base    : rnotetabwidth.ring
+CSV line: 184
+Files:
+  rnotetabwidth.ring (1 occurrence(s))
+  rnotefiles.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'TabWidth' 'عرض_التبويب' 'rnotetabwidth.ring' 'rnotefiles.ring' 'rnotemainwindow.ring'
+
+========================================
+English : RunTool
+Arabic  : شغّل_الأداة
+Type    : اسم_دالة
+Base    : rnotetools.ring
+CSV line: 186
+Files:
+  rnotetools.ring (4 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunTool' 'شغّل_الأداة' 'rnotetools.ring'
+
+========================================
+English : RunToolConsole
+Arabic  : شغّل_أداة_في_وحدة_التحكم
+Type    : اسم_دالة
+Base    : rnotetools.ring
+CSV line: 187
+Files:
+  rnotetools.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RunToolConsole' 'شغّل_أداة_في_وحدة_التحكم' 'rnotetools.ring'
+
+========================================
+English : OpenFormDesigner
+Arabic  : افتح_مصمم_النماذج
+Type    : اسم_دالة
+Base    : rnotetools.ring
+CSV line: 188
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OpenFormDesigner' 'افتح_مصمم_النماذج' 'rnotemainwindow.ring'
+
+========================================
+English : REPLConsole
+Arabic  : وحدة_تحكم_REPL
+Type    : اسم_دالة
+Base    : rnotetools.ring
+CSV line: 189
+Files:
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'REPLConsole' 'وحدة_تحكم_REPL' 'rnotemainwindow.ring'
+
+========================================
+English : REPLGUI
+Arabic  : واجهة_رسومية_REPL
+Type    : اسم_دالة
+Base    : rnotetools.ring
+CSV line: 190
+Files:
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'REPLGUI' 'واجهة_رسومية_REPL' 'rnotemainwindow.ring'
+
+========================================
+English : OSTerminal
+Arabic  : محطة_النظام
+Type    : اسم_دالة
+Base    : rnotetools.ring
+CSV line: 191
+Files:
+  rnotetools.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OSTerminal' 'محطة_النظام' 'rnotetools.ring' 'rnotemainwindow.ring'
+
+========================================
+English : OSFilesManager
+Arabic  : مدير_ملفات_النظام
+Type    : اسم_دالة
+Base    : rnotetools.ring
+CSV line: 192
+Files:
+  rnotetools.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+  rnotedistribute.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OSFilesManager' 'مدير_ملفات_النظام' 'rnotetools.ring' 'rnotemainwindow.ring' 'rnotedistribute.ring'
+
+========================================
+English : ChangeFile
+Arabic  : غيّر_الملف
+Type    : اسم_دالة
+Base    : rnotetreeviewevents.ring
+CSV line: 194
+Files:
+  rnotetreeviewevents.ring (1 occurrence(s))
+  rnotemainwindow.ring (3 occurrence(s))
+  rnotefilestabs.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ChangeFile' 'غيّر_الملف' 'rnotetreeviewevents.ring' 'rnotemainwindow.ring' 'rnotefilestabs.ring'
+
+========================================
+English : ActivateProjectWindow
+Arabic  : تفعيل_نافذة_المشروع
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 196
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ActivateProjectWindow' 'تفعيل_نافذة_المشروع' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : ActivateSourceCodeWindow
+Arabic  : تفعيل_نافذة_الكود_المصدري
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 197
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ActivateSourceCodeWindow' 'تفعيل_نافذة_الكود_المصدري' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : ActivateWebBrowserWindow
+Arabic  : تفعيل_نافذة_متصفح_الويب
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 198
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ActivateWebBrowserWindow' 'تفعيل_نافذة_متصفح_الويب' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : ActivateOutputWindow
+Arabic  : تفعيل_نافذة_الإخراج
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 201
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ActivateOutputWindow' 'تفعيل_نافذة_الإخراج' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : ActivateFormDesignerWindow
+Arabic  : تفعيل_نافذة_مصمم_النماذج
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 202
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ActivateFormDesignerWindow' 'تفعيل_نافذة_مصمم_النماذج' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : ProjectWindowStatus
+Arabic  : حالة_نافذة_المشروع
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 203
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'ProjectWindowStatus' 'حالة_نافذة_المشروع' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : SourceCodeWindowStatus
+Arabic  : حالة_نافذة_الكود_المصدري
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 204
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SourceCodeWindowStatus' 'حالة_نافذة_الكود_المصدري' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : WebBrowserWindowStatus
+Arabic  : حالة_نافذة_متصفح_الويب
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 205
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'WebBrowserWindowStatus' 'حالة_نافذة_متصفح_الويب' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : OutputWindowStatus
+Arabic  : حالة_نافذة_الإخراج
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 208
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'OutputWindowStatus' 'حالة_نافذة_الإخراج' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : FormDesignerWindowStatus
+Arabic  : حالة_نافذة_مصمم_النماذج
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 209
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'FormDesignerWindowStatus' 'حالة_نافذة_مصمم_النماذج' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : RefreshAppearanceMenu
+Arabic  : حدّث_قائمة_المظهر
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 210
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemode.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'RefreshAppearanceMenu' 'حدّث_قائمة_المظهر' 'rnoteviewmenu.ring' 'rnotemode.ring'
+
+========================================
+English : CloseDockable
+Arabic  : أغلق_النافذة_القابلة_للرسو
+Type    : اسم_دالة
+Base    : rnoteviewmenu.ring
+CSV line: 211
+Files:
+  rnoteviewmenu.ring (1 occurrence(s))
+  rnotemainwindow.ring (7 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'CloseDockable' 'أغلق_النافذة_القابلة_للرسو' 'rnoteviewmenu.ring' 'rnotemainwindow.ring'
+
+========================================
+English : WebGo
+Arabic  : انتقل_ويب
+Type    : اسم_دالة
+Base    : rnotewebbrowser.ring
+CSV line: 212
+Files:
+  rnotewebbrowser.ring (1 occurrence(s))
+  rnotemainwindow.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'WebGo' 'انتقل_ويب' 'rnotewebbrowser.ring' 'rnotemainwindow.ring'
+
+========================================
+English : WebBack
+Arabic  : عودة_ويب
+Type    : اسم_دالة
+Base    : rnotewebbrowser.ring
+CSV line: 213
+Files:
+  rnotewebbrowser.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'WebBack' 'عودة_ويب' 'rnotewebbrowser.ring' 'rnotemainwindow.ring'
+
+========================================
+English : SetWebsite
+Arabic  : اضبط_موقع_الويب
+Type    : اسم_دالة
+Base    : rnotewebbrowser.ring
+CSV line: 214
+Files:
+  rnotewebbrowser.ring (1 occurrence(s))
+  rnotesettings.ring (1 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'SetWebsite' 'اضبط_موقع_الويب' 'rnotewebbrowser.ring' 'rnotesettings.ring'
+
+========================================
+English : BrowserLink
+Arabic  : رابط_المتصفح
+Type    : اسم_دالة
+Base    : rnotewebbrowser.ring
+CSV line: 215
+Files:
+  rnotewebbrowser.ring (2 occurrence(s))
+  rnotebase.ring (1 occurrence(s))
+  rnotemainwindow.ring (4 occurrence(s))
+  rnotemode.ring (2 occurrence(s))
+
+REPLACE COMMAND:
+'./exFiles/replace.sh' 'BrowserLink' 'رابط_المتصفح' 'rnotewebbrowser.ring' 'rnotebase.ring' 'rnotemainwindow.ring' 'rnotemode.ring'
+
+
+
+

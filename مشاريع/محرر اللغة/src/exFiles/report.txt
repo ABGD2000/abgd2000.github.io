@@ -1,0 +1,293 @@
+========================================
+Translation Search Report
+========================================
+
+----------------------------------------
+English : RNoteActiveFile
+Arabic  : وحدة_الملف_النشط
+Type    : اسم_وحدة
+Base    : rnoteactivefile.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteactivefile.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteActiveFile 'وحدة_الملف_النشط' rnotefiles.ring rnoteactivefile.ring
+
+----------------------------------------
+English : RNoteController
+Arabic  : وحدة_المتحكم
+Type    : اسم_وحدة
+Base    : rnotecontroller.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotecontroller.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteController 'وحدة_المتحكم' rnotefiles.ring rnotecontroller.ring
+
+----------------------------------------
+English : RNoteEditMenu
+Arabic  : وحدة_قائمة_التحرير
+Type    : اسم_وحدة
+Base    : rnoteeditmenu.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteeditmenu.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteEditMenu 'وحدة_قائمة_التحرير' rnotefiles.ring rnoteeditmenu.ring
+
+----------------------------------------
+English : RNoteEditorEvents
+Arabic  : وحدة_أحداث_المحرر
+Type    : اسم_وحدة
+Base    : rnoteeditorevents.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteeditorevents.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteEditorEvents 'وحدة_أحداث_المحرر' rnotefiles.ring rnoteeditorevents.ring
+
+----------------------------------------
+English : RNoteFileMenu
+Arabic  : وحدة_قائمة_الملف
+Type    : اسم_وحدة
+Base    : rnotefilemenu.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotefilemenu.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteFileMenu 'وحدة_قائمة_الملف' rnotefiles.ring rnotefilemenu.ring
+
+----------------------------------------
+English : RNoteFilesTabs
+Arabic  : وحدة_علامات_الملفات
+Type    : اسم_وحدة
+Base    : rnotefilestabs.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotefilestabs.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteFilesTabs 'وحدة_علامات_الملفات' rnotefiles.ring rnotefilestabs.ring
+
+----------------------------------------
+English : RNoteFind
+Arabic  : وحدة_البحث
+Type    : اسم_وحدة
+Base    : rnotefind.ring
+Files:
+  rnotefiles.ring (2 occurrence(s))
+  rnotefind.ring (1 occurrence(s))
+  rnotefindinfiles.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteFind 'وحدة_البحث' rnotefiles.ring rnotefind.ring rnotefindinfiles.ring
+
+----------------------------------------
+English : RNoteFindInFiles
+Arabic  : وحدة_البحث_في_الملفات
+Type    : اسم_وحدة
+Base    : rnotefindinfiles.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotefindinfiles.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteFindInFiles 'وحدة_البحث_في_الملفات' rnotefiles.ring rnotefindinfiles.ring
+
+----------------------------------------
+English : RNoteFormDesigner
+Arabic  : وحدة_مصمم_النماذج
+Type    : اسم_وحدة
+Base    : rnoteformdesigner.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteformdesigner.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteFormDesigner 'وحدة_مصمم_النماذج' rnotefiles.ring rnoteformdesigner.ring
+
+----------------------------------------
+English : RNoteHelp
+Arabic  : وحدة_المساعدة
+Type    : اسم_وحدة
+Base    : rnotehelp.ring
+Files:
+  rnotehelp.ring (1 occurrence(s))
+  rnotefiles.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteHelp 'وحدة_المساعدة' rnotehelp.ring rnotefiles.ring
+
+----------------------------------------
+English : RNoteInsertText
+Arabic  : وحدة_إدراج_النص
+Type    : اسم_وحدة
+Base    : rnoteinserttext.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteinserttext.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteInsertText 'وحدة_إدراج_النص' rnotefiles.ring rnoteinserttext.ring
+
+----------------------------------------
+English : RNoteLists
+Arabic  : وحدة_القوائم
+Type    : اسم_وحدة
+Base    : rnotelists.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotelists.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteLists 'وحدة_القوائم' rnotefiles.ring rnotelists.ring
+
+----------------------------------------
+English : RNoteMainFileToolbar
+Arabic  : وحدة_شريط_أدوات_الملف_الرئيسي
+Type    : اسم_وحدة
+Base    : rnotemainfiletoolbar.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemainfiletoolbar.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteMainFileToolbar 'وحدة_شريط_أدوات_الملف_الرئيسي' rnotefiles.ring rnotemainfiletoolbar.ring
+
+----------------------------------------
+English : RNoteMainWindow
+Arabic  : وحدة_النافذة_الرئيسية
+Type    : اسم_وحدة
+Base    : rnotemainwindow.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemainwindow.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteMainWindow 'وحدة_النافذة_الرئيسية' rnotefiles.ring rnotemainwindow.ring
+
+----------------------------------------
+English : RNoteMode
+Arabic  : وحدة_الوضع
+Type    : اسم_وحدة
+Base    : rnotemode.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotemode.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteMode 'وحدة_الوضع' rnotefiles.ring rnotemode.ring
+
+----------------------------------------
+English : RNoteOutputWindow
+Arabic  : وحدة_نافذة_الإخراج
+Type    : اسم_وحدة
+Base    : rnoteoutputwindow.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteoutputwindow.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteOutputWindow 'وحدة_نافذة_الإخراج' rnotefiles.ring rnoteoutputwindow.ring
+
+----------------------------------------
+English : RNoteProgramMenu
+Arabic  : وحدة_قائمة_البرنامج
+Type    : اسم_وحدة
+Base    : rnoteprogrammenu.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteprogrammenu.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteProgramMenu 'وحدة_قائمة_البرنامج' rnotefiles.ring rnoteprogrammenu.ring
+
+----------------------------------------
+English : RNoteSelectFile
+Arabic  : وحدة_اختيار_الملف
+Type    : اسم_وحدة
+Base    : rnoteselectfile.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteselectfile.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteSelectFile 'وحدة_اختيار_الملف' rnotefiles.ring rnoteselectfile.ring
+
+----------------------------------------
+English : RNoteSettings
+Arabic  : وحدة_الإعدادات
+Type    : اسم_وحدة
+Base    : rnotesettings.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotesettings.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteSettings 'وحدة_الإعدادات' rnotefiles.ring rnotesettings.ring
+
+----------------------------------------
+English : RNoteStyle
+Arabic  : وحدة_الأسلوب
+Type    : اسم_وحدة
+Base    : rnotestyle.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotestyle.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteStyle 'وحدة_الأسلوب' rnotefiles.ring rnotestyle.ring
+
+----------------------------------------
+English : RNoteTools
+Arabic  : وحدة_الأدوات
+Type    : اسم_وحدة
+Base    : rnotetools.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotetools.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteTools 'وحدة_الأدوات' rnotefiles.ring rnotetools.ring
+
+----------------------------------------
+English : RNoteTreeViewEvents
+Arabic  : وحدة_أحداث_عرض_الشجرة
+Type    : اسم_وحدة
+Base    : rnotetreeviewevents.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnotetreeviewevents.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteTreeViewEvents 'وحدة_أحداث_عرض_الشجرة' rnotefiles.ring rnotetreeviewevents.ring
+
+----------------------------------------
+English : RNoteViewMenu
+Arabic  : وحدة_قائمة_العرض
+Type    : اسم_وحدة
+Base    : rnoteviewmenu.ring
+Files:
+  rnotefiles.ring (1 occurrence(s))
+  rnoteviewmenu.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteViewMenu 'وحدة_قائمة_العرض' rnotefiles.ring rnoteviewmenu.ring
+
+----------------------------------------
+English : RNoteWebBrowser
+Arabic  : وحدة_متصفح_الويب
+Type    : اسم_وحدة
+Base    : rnotewebbrowser.ring
+Files:
+  rnotewebbrowser.ring (1 occurrence(s))
+  rnotefiles.ring (1 occurrence(s))
+
+CMD:
+./exFiles/replace.sh RNoteWebBrowser 'وحدة_متصفح_الويب' rnotewebbrowser.ring rnotefiles.ring
+

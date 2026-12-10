@@ -1,0 +1,153 @@
+ ./exFiles/replace.sh AutoCompleteTimer 'مؤقت_الإكمال_التلقائي' rnotemainwindow.ring rnoteautocomplete.ring
+ ./exFiles/replace.sh CallAutoComplete 'استدعاء_الإكمال_التلقائي' rnoteautocomplete.ring
+ ./exFiles/replace.sh AutoComplete 'الإكمال_التلقائي' rnotefilemenu.ring rnotetreeviewevents.ring rnotemainwindow.ring rnotefindinfiles.ring rnoteautocomplete.ring
+ ./exFiles/replace.sh GetFontFamilyName 'احصل_على_اسم_عائلة_الخط' rnotebase.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh GetHelpURL 'احصل_على_رابط_المساعدة' rnotebase.ring rnotemainwindow.ring
+ ./exFiles/replace.sh Distribute 'توزيع' rnotefiles.ring rnotemainwindow.ring rnotedistribute.ring
+ ./exFiles/replace.sh Undo 'تراجع' rnotefind.ring rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh Cut 'قص' rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh CopyText 'نسخ_النص' s.sh rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh Paste 'لصق' rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh Font 'الخط' rnotetabwidth.ring rnotebase.ring rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh FontAction 'إجراء_الخط' rnoteeditmenu.ring
+ ./exFiles/replace.sh SelectColor 'اختر_اللون' rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh SelectColor2 'اختر_اللون_الثاني' rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh SetColors 'اضبط_الألوان' rnotesettings.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh LowerCase 'حالة_سفلى' rnoteeditmenu.ring
+ ./exFiles/replace.sh UpperCase 'حالة_عليا' rnoteeditmenu.ring
+ ./exFiles/replace.sh Capitalize 'رسملة' rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh CommentLines 'ضع_تعليقات_على_الأسطر' rnotemainwindow.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh CommentBlocklines 'ضع_تعليقات_على_كتلة_من_الأسطر' rnoteeditmenu.ring
+ ./exFiles/replace.sh UpdateSelectedText 'حدّث_النص_المحدد' rnoteeditmenu.ring
+ ./exFiles/replace.sh TextChanged 'تغير_النص' rnotemainwindow.ring rnoteeditorevents.ring
+ ./exFiles/replace.sh CursorPositionChanged 'تغير_موضع_المؤشر' rnotetreeviewevents.ring rnotemainwindow.ring rnoteeditorevents.ring
+ ./exFiles/replace.sh NewFile 'ملف_جديد' rnotefilemenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh OneExtension 'امتداد_واحد' rnotefilemenu.ring
+ ./exFiles/replace.sh Open 'افتح' rnoterun.ring rnotefilemenu.ring rnotetreeviewevents.ring rnotefind.ring rnotemainwindow.ring rnotefindinfiles.ring
+ ./exFiles/replace.sh OpenFile 'افتح_الملف' rnotefilemenu.ring rnotetreeviewevents.ring
+ ./exFiles/replace.sh refereshFileInfo 'حدّث_معلومات_الملف' rnotefilemenu.ring
+ ./exFiles/replace.sh Save 'احفظ' apply.sh rnotemainfiletoolbar.ring rnotesettings.ring rnotefilemenu.ring rnotefind.ring rnotemainwindow.ring rnoteprogrammenu.ring rnotedistribute.ring rnoteautocomplete.ring
+ ./exFiles/replace.sh SaveAs 'احفظ_باسم' rnotefilemenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh WriteFile 'اكتب_الملف' rnotefilemenu.ring
+ ./exFiles/replace.sh Print 'طباعة' stat.sh rnotefilemenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh Quit 'خروج' rnotemainwindow.ring
+ ./exFiles/replace.sh ChangeFileTab 'غيّر_علامة_الملف' rnotemainwindow.ring rnotefilestabs.ring
+ ./exFiles/replace.sh CloseFileTab 'أغلق_علامة_الملف' rnotemainwindow.ring rnotefilestabs.ring
+ ./exFiles/replace.sh CloseFileTabByIndex 'أغلق_علامة_الملف_حسب_الفهرس' rnotefilestabs.ring
+ ./exFiles/replace.sh TabsContextMenu 'قائمة_سياق_العلامات' rnotemainwindow.ring rnotefilestabs.ring
+ ./exFiles/replace.sh TabsCMCloseActiveFile 'أغلق_الملف_النشط' rnotefilestabs.ring
+ ./exFiles/replace.sh TabsCMCloseOtherFiles 'أغلق_الملفات_الأخرى' rnotefilestabs.ring
+ ./exFiles/replace.sh TabsCMCloseAll 'أغلق_الكل' rnotefilestabs.ring
+ ./exFiles/replace.sh OpenFindWindow 'افتح_نافذة_البحث' rnotefind.ring rnotemainwindow.ring
+ ./exFiles/replace.sh FindValue 'ابحث_عن_القيمة' rnotefind.ring
+ ./exFiles/replace.sh FindPrevValue 'ابحث_عن_القيمة_السابقة' rnotefind.ring
+ ./exFiles/replace.sh IsNotCaseSensitive 'ليس_حساس_لحالة_الأحرف' rnotefind.ring
+ ./exFiles/replace.sh SelectSearchResult 'اختر_نتيجة_البحث' rnotefind.ring
+ ./exFiles/replace.sh Replace 'استبدل' apply.sh rnotebase.ring rnotefind.ring rnotemainwindow.ring find.sh
+ ./exFiles/replace.sh ReplaceAll 'استبدل_الكل' rnotefind.ring
+ ./exFiles/replace.sh setTextAllowUndo 'اضبط_النص_السماح_بالتراجع' rnotefind.ring
+ ./exFiles/replace.sh ToQString 'تحويل_إلى_سلسلة_Q' rnotefind.ring
+ ./exFiles/replace.sh UTF8Size 'حجم_UTF8' rnotefind.ring
+ ./exFiles/replace.sh SelectFromTo 'اختر_من_إلى' rnotefind.ring
+ ./exFiles/replace.sh CursorPosition 'موضع_المؤشر' rnotetreeviewevents.ring rnotefind.ring rnotemainwindow.ring rnoteeditorevents.ring
+ ./exFiles/replace.sh SetCursorPosition 'اضبط_موضع_المؤشر' rnotefind.ring
+ ./exFiles/replace.sh NoOutput 'بلا_إخراج' rnotefind.ring
+ ./exFiles/replace.sh Count 'عد' rnotetabwidth.ring stat.sh rnotefind.ring rnoteautocomplete.ring find.sh rnotelists.ring
+ ./exFiles/replace.sh SearchKeyPress 'الضغط_على_مفتاح_البحث' rnotefind.ring
+ ./exFiles/replace.sh SearchClose 'أغلق_البحث' rnotefind.ring
+ ./exFiles/replace.sh OpenFindInFiles 'افتح_البحث_في_الملفات' rnotemainwindow.ring rnotefindinfiles.ring
+ ./exFiles/replace.sh FindInFilesSelect 'اختر_البحث_في_الملفات' rnotefindinfiles.ring
+ ./exFiles/replace.sh FormDesignerDock 'رسو_مصمم_النماذج' rnotemainwindow.ring rnoteformdesigner.ring
+ ./exFiles/replace.sh ClearActiveFormFile 'امسح_ملف_النموذج_النشط' rnoteformdesigner.ring
+ ./exFiles/replace.sh NewEventName 'اسم_حدث_جديد' rnoteformdesigner.ring
+ ./exFiles/replace.sh Goto 'انتقل_إلى' rnotefiles.ring rnotegoto.ring rnotemainwindow.ring
+ ./exFiles/replace.sh Lang 'اللغة' rnotehelp.ring rnotemainwindow.ring
+ ./exFiles/replace.sh GUI 'واجهة_الرسوميات' rnotehelp.ring rnotemainfiletoolbar.ring rnoterun.ring rnotemainwindow.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh pAbout 'حول' rnotehelp.ring rnotemainwindow.ring
+ ./exFiles/replace.sh insertText 'أدرج_النص' rnoteinserttext.ring rnoteeditmenu.ring
+ ./exFiles/replace.sh pCancel 'إلغاء' rnoteinserttext.ring
+ ./exFiles/replace.sh AddItems 'أضف_عناصر' rnoteautocomplete.ring rnotelists.ring
+ ./exFiles/replace.sh SetMainFile 'اضبط_الملف_الرئيسي' rnotemainfiletoolbar.ring rnotemainwindow.ring
+ ./exFiles/replace.sh GetMainFile 'احصل_على_الملف_الرئيسي' rnotemainfiletoolbar.ring
+ ./exFiles/replace.sh DebugMainFile 'تصحيح_الملف_الرئيسي' rnotemainfiletoolbar.ring rnotemainwindow.ring
+ ./exFiles/replace.sh RunMainFile 'شغّل_الملف_الرئيسي' rnotemainfiletoolbar.ring rnotemainwindow.ring
+ ./exFiles/replace.sh RunGUIMainFile 'شغّل_الملف_الرئيسي_واجهة_رسومية' rnotemainfiletoolbar.ring rnotemainwindow.ring
+ ./exFiles/replace.sh RunInBrowserMainFile 'شغّل_الملف_الرئيسي_في_المتصفح' rnotemainfiletoolbar.ring rnotemainwindow.ring
+ ./exFiles/replace.sh CreateMainWindow 'أنشئ_النافذة_الرئيسية' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateToolBars 'أنشئ_أشرطة_الأدوات' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateMenubar 'أنشئ_شريط_القوائم' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateStatusbar 'أنشئ_شريط_الحالة' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateProjectFiles 'أنشئ_ملفات_المشروع' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateSourceCode 'أنشئ_الكود_المصدري' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateWebBrowser 'أنشئ_متصفح_الويب' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateOutputWindow 'أنشئ_نافذة_الإخراج' rnotemainwindow.ring
+ ./exFiles/replace.sh CreateFormDesigner 'أنشئ_مصمم_النماذج' rnotemainwindow.ring
+ ./exFiles/replace.sh PrepareDockableWindows 'جهز_نوافذ_قابلة_للرسو' rnotemainwindow.ring
+ ./exFiles/replace.sh SetMode 'اضبط_الوضع' rnotemainwindow.ring rnotemode.ring
+ ./exFiles/replace.sh RunProcess 'عملية_التشغيل' rnotetools.ring rnoterun.ring rnoteoutputwindow.ring rnotedistribute.ring
+ ./exFiles/replace.sh GetProcessData 'احصل_على_بيانات_العملية' rnotetools.ring rnotebase.ring rnoterun.ring rnoteoutputwindow.ring rnotedistribute.ring
+ ./exFiles/replace.sh SendProcessData 'أرسل_بيانات_العملية' rnoteoutputwindow.ring rnotemainwindow.ring
+ ./exFiles/replace.sh ClearProcess 'امسح_العملية' rnoteoutputwindow.ring rnotemainwindow.ring
+ ./exFiles/replace.sh Debug 'تصحيح' rnotemainfiletoolbar.ring rnoterun.ring rnotemainwindow.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh Run 'شغّل' rnotefiles.ring rnotemainfiletoolbar.ring rnotetools.ring rnoterun.ring rnoteoutputwindow.ring rnotemainwindow.ring rnoteprogrammenu.ring rnotedistribute.ring
+ ./exFiles/replace.sh RunNoConsole 'شغّل_بدون_وحدة_تحكم' rnotemainwindow.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh checkWebApplication 'تحقق_من_تطبيق_الويب' rnotemainfiletoolbar.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh RunInBrowser 'شغّل_في_المتصفح' rnotemainfiletoolbar.ring rnotemainwindow.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh DebugOperation 'عملية_التصحيح' rnotemainfiletoolbar.ring rnoterun.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh RunOperation 'عملية_التشغيل' rnotemainfiletoolbar.ring rnoterun.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh RunGUIOperation 'عملية_واجهة_الرسومية' rnotemainfiletoolbar.ring rnoterun.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh RunWebApplication 'شغّل_تطبيق_الويب' rnotemainfiletoolbar.ring rnoterun.ring rnoteprogrammenu.ring
+ ./exFiles/replace.sh isBatchFile 'ملف_دفعي' rnoterun.ring
+ ./exFiles/replace.sh RunBatchFile 'شغّل_ملف_الدفعة' rnoterun.ring
+ ./exFiles/replace.sh OpenSelectFileWindow 'افتح_نافذة_اختيار_الملف' rnotemainwindow.ring
+ ./exFiles/replace.sh SelectFileCancelAction 'إجراء_إلغاء_اختيار_الملف' rnoteselectfile.ring
+ ./exFiles/replace.sh SelectFileKeyPress 'الضغط_على_مفتاح_اختيار_الملف' rnoteselectfile.ring
+ ./exFiles/replace.sh SetWindows 'اضبط_النوافذ' rnotesettings.ring
+ ./exFiles/replace.sh CheckCustomColors 'تحقق_من_الألوان_المخصصة' rnotestyle.ring
+ ./exFiles/replace.sh SetActiveLineColor 'اضبط_لون_السطر_النشط' rnotestyle.ring rnoteeditorevents.ring
+ ./exFiles/replace.sh SetStyleColor 'اضبط_لون_الأسلوب' rnotestyle.ring rnotemainwindow.ring
+ ./exFiles/replace.sh SelectStyleColor 'اختر_لون_الأسلوب' rnotesettings.ring rnotestyle.ring
+ ./exFiles/replace.sh SelectStyleColor2 'اختر_لون_الأسلوب_2' rnotesettings.ring rnotestyle.ring
+ ./exFiles/replace.sh SetEditorColors 'اضبط_ألوان_المحرر' rnotestyle.ring
+ ./exFiles/replace.sh StyleBlue 'أسلوب_أزرق' rnotestyle.ring
+ ./exFiles/replace.sh StyleBlack 'أسلوب_أسود' rnotestyle.ring
+ ./exFiles/replace.sh StyleWhite 'أسلوب_أبيض' rnotestyle.ring
+ ./exFiles/replace.sh StyleWhiteColors 'ألوان_أسلوب_أبيض' rnotestyle.ring
+ ./exFiles/replace.sh StyleWindows 'أسلوب_نوافذ' rnotestyle.ring
+ ./exFiles/replace.sh StyleModern 'أسلوب_حديث' rnotestyle.ring
+ ./exFiles/replace.sh StyleModernBlack 'أسلوب_حديث_أسود' rnotestyle.ring
+ ./exFiles/replace.sh StyleModernBlack2 'أسلوب_حديث_أسود_2' rnotestyle.ring
+ ./exFiles/replace.sh StyleNotepadWhite 'أسلوب_دفتر_ملاحظات_أبيض' rnotestyle.ring
+ ./exFiles/replace.sh StyleNotepadPurple 'أسلوب_دفتر_ملاحظات_أرجواني' rnotestyle.ring
+ ./exFiles/replace.sh StyleNotepadDarkBlue 'أسلوب_دفتر_ملاحظات_أزرق_غامق' rnotestyle.ring
+ ./exFiles/replace.sh StyleNotepadBlack 'أسلوب_دفتر_ملاحظات_أسود' rnotestyle.ring
+ ./exFiles/replace.sh StyleArt 'أسلوب_فني' rnotestyle.ring
+ ./exFiles/replace.sh StyleArt2 'أسلوب_فني_2' rnotestyle.ring
+ ./exFiles/replace.sh StyleArt3 'أسلوب_فني_3' rnotestyle.ring
+ ./exFiles/replace.sh StyleImage 'أسلوب_صورة' rnotestyle.ring
+ ./exFiles/replace.sh StyleImage2 'أسلوب_صورة_2' rnotestyle.ring
+ ./exFiles/replace.sh TabWidth 'عرض_التبويب' rnotetabwidth.ring rnotefiles.ring rnotemainwindow.ring
+ ./exFiles/replace.sh RunTool 'شغّل_الأداة' rnotetools.ring
+ ./exFiles/replace.sh RunToolConsole 'شغّل_أداة_في_وحدة_التحكم' rnotetools.ring
+ ./exFiles/replace.sh OpenFormDesigner 'افتح_مصمم_النماذج' rnotemainwindow.ring
+ ./exFiles/replace.sh REPLConsole 'وحدة_تحكم_REPL' rnotemainwindow.ring
+ ./exFiles/replace.sh REPLGUI 'واجهة_رسومية_REPL' rnotemainwindow.ring
+ ./exFiles/replace.sh OSTerminal 'محطة_النظام' rnotetools.ring rnotemainwindow.ring
+ ./exFiles/replace.sh OSFilesManager 'مدير_ملفات_النظام' rnotetools.ring rnotemainwindow.ring rnotedistribute.ring
+ ./exFiles/replace.sh ChangeFile 'غيّر_الملف' rnotetreeviewevents.ring rnotemainwindow.ring rnotefilestabs.ring
+ ./exFiles/replace.sh ActivateProjectWindow 'تفعيل_نافذة_المشروع' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh ActivateSourceCodeWindow 'تفعيل_نافذة_الكود_المصدري' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh ActivateWebBrowserWindow 'تفعيل_نافذة_متصفح_الويب' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh ActivateOutputWindow 'تفعيل_نافذة_الإخراج' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh ActivateFormDesignerWindow 'تفعيل_نافذة_مصمم_النماذج' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh ProjectWindowStatus 'حالة_نافذة_المشروع' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh SourceCodeWindowStatus 'حالة_نافذة_الكود_المصدري' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh WebBrowserWindowStatus 'حالة_نافذة_متصفح_الويب' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh OutputWindowStatus 'حالة_نافذة_الإخراج' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh FormDesignerWindowStatus 'حالة_نافذة_مصمم_النماذج' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh RefreshAppearanceMenu 'حدّث_قائمة_المظهر' rnoteviewmenu.ring rnotemode.ring
+ ./exFiles/replace.sh CloseDockable 'أغلق_النافذة_القابلة_للرسو' rnoteviewmenu.ring rnotemainwindow.ring
+ ./exFiles/replace.sh WebGo 'انتقل_ويب' rnotewebbrowser.ring rnotemainwindow.ring
+ ./exFiles/replace.sh WebBack 'عودة_ويب' rnotewebbrowser.ring rnotemainwindow.ring
+ ./exFiles/replace.sh SetWebsite 'اضبط_موقع_الويب' rnotewebbrowser.ring rnotesettings.ring
+ ./exFiles/replace.sh BrowserLink 'رابط_المتصفح' rnotewebbrowser.ring rnotemainwindow.ring rnotemode.ring
