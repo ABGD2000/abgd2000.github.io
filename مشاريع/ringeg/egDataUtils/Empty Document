@@ -1,0 +1,271 @@
+تمام. راجعت الكود، والمطلوب هو إضافة متغيرات الربط الناقصة بنفس نظام المكتبة، بحيث كل دالة تكون بالشكل:
+
+ring
+
+```ring
+egfunction_name = module["function_name"]
+```
+
+لاحظت أن عندك بالفعل متغيرات `eg` لبعض الدوال، لذلك هذه هي **المتغيرات الناقصة فقط**، مرتبة حسب الأقسام.
+
+## 1\. NumPy (np)
+
+ring
+
+```ring
+egclip = np["clip"]
+egabs = np["abs"]
+egsign = np["sign"]
+egdiff = np["diff"]
+egcumsum = np["cumsum"]
+egcumprod = np["cumprod"]
+egsort = np["sort"]
+egargsort = np["argsort"]
+
+egsin = np["sin"]
+egcos = np["cos"]
+egtan = np["tan"]
+egexp = np["exp"]
+eglog = np["log"]
+eglog10 = np["log10"]
+egsqrt = np["sqrt"]
+egsquare = np["square"]
+egpower = np["power"]
+
+egidentity = np["identity"]
+egones = np["ones"]
+egrandom_seed = np["random_seed"]
+egrandint = np["randint"]
+eguniform = np["uniform"]
+eginv = np["inv"]
+egeig = np["eig"]
+```
+
+## 2\. Pandas (pd)
+
+ring
+
+```ring
+egshow = pd["show"]
+egshape = pd["shape"]
+eghead = pd["head"]
+egtail = pd["tail"]
+
+egadd_column = pd["add_column"]
+egdrop_column = pd["drop_column"]
+
+egfilter = pd["filter"]
+egapply = pd["apply"]
+egdescribe = pd["describe"]
+egmerge = pd["merge"]
+egsort_values = pd["sort_values"]
+eggroupby_count = pd["groupby_count"]
+
+egread_csv = pd["read_csv"]
+egto_json = pd["to_json"]
+egread_json = pd["read_json"]
+```
+
+## 3\. Input / Output (io)
+
+ring
+
+```ring
+egexists = io["exists"]
+egmkdir = io["mkdir"]
+eglistdir = io["listdir"]
+egget_size = io["get_size"]
+
+egcsv_to_json = io["csv_to_json"]
+egjson_to_csv = io["json_to_csv"]
+
+egsqlite_connect = io["sqlite_connect"]
+egsqlite_execute = io["sqlite_execute"]
+egsqlite_to_csv = io["sqlite_to_csv"]
+
+egdownload_file = io["download_file"]
+egread_html = io["read_html"]
+
+egzip_files = io["zip_files"]
+egunzip = io["unzip"]
+eggzip_compress = io["gzip_compress"]
+eggzip_decompress = io["gzip_decompress"]
+
+egload_weights = io["load_weights"]
+egsave_weights = io["save_weights"]
+
+eglog = io["log"]
+egread_log = io["read_log"]
+```
+
+## 4\. Machine Learning (ml)
+
+ring
+
+```ring
+egpolynomial_regression = ml["polynomial_regression"]
+egridge_regression = ml["ridge_regression"]
+eglasso_regression = ml["lasso_regression"]
+
+egknn = ml["knn"]
+egknn_predict = ml["knn_predict"]
+egnaive_bayes = ml["naive_bayes"]
+egdecision_tree = ml["decision_tree"]
+egsvm = ml["svm"]
+
+egkmeans = ml["kmeans"]
+egdbscan = ml["dbscan"]
+egmerge_arrays = ml["merge_arrays"]
+
+egmse = ml["mse"]
+egprecision = ml["precision"]
+egrecall = ml["recall"]
+egf1_score = ml["f1_score"]
+egconfusion_matrix = ml["confusion_matrix"]
+egr2_score = ml["r2_score"]
+
+egtrain_test_split = ml["train_test_split"]
+egnormalize = ml["normalize"]
+egstandardize = ml["standardize"]
+egone_hot_encode = ml["one_hot_encode"]
+
+egmanhattan_distance = ml["manhattan_distance"]
+egcosine_similarity = ml["cosine_similarity"]
+egcross_validation = ml["cross_validation"]
+eggrid_search = ml["grid_search"]
+```
+
+## 5\. Deep Learning (dl)
+
+ring
+
+```ring
+egtrain_perceptron = dl["train_perceptron"]
+
+egleaky_relu = dl["leaky_relu"]
+egelu = dl["elu"]
+
+egDense = dl["Dense"]
+
+egmse_loss = dl["mse_loss"]
+egbinary_crossentropy = dl["binary_crossentropy"]
+egcategorical_crossentropy = dl["categorical_crossentropy"]
+
+egsgd = dl["sgd"]
+egadam = dl["adam"]
+
+egSequential = dl["Sequential"]
+egadd = dl["add"]
+egcompile = dl["compile"]
+egfit = dl["fit"]
+egpredict = dl["predict"]
+
+egConv2D = dl["Conv2D"]
+egMaxPooling2D = dl["MaxPooling2D"]
+egFlatten = dl["Flatten"]
+
+egSimpleRNN = dl["SimpleRNN"]
+egLSTM = dl["LSTM"]
+
+egxavier_init = dl["xavier_init"]
+eghe_init = dl["he_init"]
+egdropout = dl["dropout"]
+egbatch_norm = dl["batch_norm"]
+```
+
+## 6\. NLP
+
+ring
+
+```ring
+egsentence_tokenize = nlp["sentence_tokenize"]
+egngrams = nlp["ngrams"]
+egchar_tokenize = nlp["char_tokenize"]
+
+egstem = nlp["stem"]
+egnormalize_text = nlp["normalize_text"]
+
+egmost_frequent = nlp["most_frequent"]
+egtfidf = nlp["tfidf"]
+egjaccard_similarity = nlp["jaccard_similarity"]
+egnlp_euclidean_distance = nlp["euclidean_distance"]
+egnlp_manhattan_distance = nlp["manhattan_distance"]
+
+egnlp_one_hot_encode = nlp["one_hot_encode"]
+egbag_of_words = nlp["bag_of_words"]
+
+egtrain_naive_bayes = nlp["train_naive_bayes"]
+egpredict_text = nlp["predict_text"]
+egsentiment_analysis = nlp["sentiment_analysis"]
+
+egtext_summarization = nlp["text_summarization"]
+eglanguage_detection = nlp["language_detection"]
+egspell_check = nlp["spell_check"]
+
+egtext_statistics = nlp["text_statistics"]
+egis_palindrome = nlp["is_palindrome"]
+eganagram_check = nlp["anagram_check"]
+```
+
+## 7\. Utility Functions (utils)
+
+ring
+
+```ring
+egtimer_start = utils["timer_start"]
+egtimer_stop = utils["timer_stop"]
+egmemory_usage = utils["memory_usage"]
+egprogress_bar = utils["progress_bar"]
+egshuffle = utils["shuffle"]
+```
+
+**ملاحظة مهمة:** عندك دالة `utils["timer_}"]`، ويبدو أن اسمها خطأ مطبعي. الأفضل تعديلها إلى:
+
+ring
+
+```ring
+utils["timer_stop"] = func start_time{
+        return time() - start_time
+}
+
+egtimer_stop = utils["timer_stop"]
+```
+
+كذلك توجد بعض أسماء الدوال غير المتطابقة في الكود، مثل:
+
+- `isin` يجب أن تكون `egin`.
+- `keys` يجب أن تستدعي `egkeys` إذا كنت تريد توحيد الاستدعاءات.
+- `egmleuclidean_distance` اسمها مختلف عن `egeuclidean_distance`، لكن الاسم الحالي مستخدم داخل الكود، فلا تغيّره دون تعديل الاستدعاءات.
+
+**اقتراح:** ضع جميع متغيرات الربط `eg` مباشرة بعد تعريف كل دالة، وليس في نهاية المكتبة؛ حتى تستطيع الدوال الأخرى استخدامها دون مشاكل في ترتيب التحميل.
+
+
+
+
+NumPy
+
+عدد المتغيرات = 42 يحتوي2=egin مفتاح1=egkeys المجموع=egsum المتوسط=egmean الأكبر=egmax الأصغر=egmin الانحراف_المعياري=egstd التباين=egvar الوسيط=egmedian المنوال=egmode النسبة_المئوية=egpercentile الارتباط=egcorr التغاير=egcov الالتواء=egskew التفرطح=egkurtosis القيمة_المعيارية=egzscore إنشاء_مدى=egarange إعادة_تشكيل=egreshape تسطيح=egflatten دمج=egconcatenate تقسيم=egsplit اختيار_شرطي=egwhere قص=egclip القيمة_المطلقة=egabs الإشارة=egsign الفرق=egdiff المجموع_التراكمي=egcumsum الضرب_التراكمي=egcumprod القيم_الفريدة=egunique ترتيب=egsort فهرس_الترتيب=egargsort جيب=egsin جيب_التمام=egcos الظل=egtan الأس=egexp اللوغاريتم=eglog اللوغاريتم_العشري=eglog10 الجذر=egsqrt التربيع=egsquare القوة=egpower الضرب_النقطي=egdot ضرب_المصفوفات=egmatmul النقل=egtranspose مصفوفة_الوحدة=egidentity الأصفار=egzeros الآحاد=egones البذرة_العشوائية=egrandom_seed عشوائي=egrand عدد_صحيح_عشوائي=egrandint طبيعي=egnormal منتظم=eguniform المحدد=egdet المعكوس=eginv القيم_الذاتية=egeig تحويل_فورييه=egfft
+
+Pandas
+
+عدد المتغيرات = 16 عرض=egshow الشكل=egshape الرأس=eghead الذيل=egtail الحصول_على_عمود=egget_column إضافة_عمود=egadd_column حذف_عمود=egdrop_column تصفية=egfilter تطبيق=egapply وصف=egdescribe دمج=egmerge ترتيب_القيم=egsort_values تجميع_وعد=eggroupby_count قراءة_CSV=egread_csv كتابة_CSV=egto_csv كتابة_JSON=egto_json قراءة_JSON=egread_json
+
+IO
+
+عدد المتغيرات = 29 حذف=egdelete نسخ=egcopy نقل=egmove قراءة_نص=egread_text كتابة_نص=egwrite_text إضافة_نص=egappend_text قراءة_CSV=egread_csv كتابة_CSV=egwrite_csv تحويل_CSV_إلى_JSON=egcsv_to_json تحويل_JSON_إلى_CSV=egjson_to_csv اتصال_SQLite=egsqlite_connect قراءة_SQLite=egsqlite_read تصدير_SQLite_إلى_CSV=egsqlite_to_csv جلب_URL=egfetch_url تحميل_ملف=egdownload_file قراءة_HTML=egread_html ضغط_ZIP=egzip_files فك_ZIP=egunzip ضغط_GZIP=eggzip_compress فك_GZIP=eggzip_decompress حفظ_نموذج=egsave_model تحميل_نموذج=egload_model حفظ_الأوزان=egsave_weights تحميل_الأوزان=egload_weights تسجيل=eglog قراءة_السجل=egread_log
+
+Machine Learning
+
+عدد المتغيرات = 28 الانحدار_الخطي=eglinear_regression التنبؤ=egmlpredict الانحدار_متعدد_الحدود=egpolynomial_regression انحدار_Ridge=egridge_regression انحدار_Lasso=eglasso_regression خوارزمية_KNN=egknn تنبؤ_KNN=egknn_predict الانحدار_اللوجستي=eglogistic_regression Naive_Bayes=egnaive_bayes شجرة_القرار=egdecision_tree SVM=egsvm KMeans=egkmeans DBSCAN=egdbscan استعلام_المنطقة=egregion_query دمج_المصفوفات=egmerge_arrays متوسط_مربع_الخطأ=egmse الدقة=egaccuracy Precision=egprecision Recall=egrecall درجة_F1=egf1_score مصفوفة_الالتباس=egconfusion_matrix معامل_R2=egr2_score تقسيم_التدريب_والاختبار=egtrain_test_split تطبيع=egnormalize توحيد=egstandardize ترميز_واحد=egone_hot_encode المسافة_الإقليدية=egmleuclidean_distance المسافة_مانهاتن=egmanhattan_distance تشابه_جيب_التمام=egcosine_similarity التحقق_المتقاطع=egcross_validation البحث_الشبكي=eggrid_search
+
+Deep Learning
+
+عدد المتغيرات = 32 تدريب_بيرسيبترون=egtrain_perceptron ReLU=egrelu Sigmoid=egsigmoid Tanh=egtanh Softmax=egsoftmax Leaky_ReLU=egleaky_relu ELU=egelu Dense=egDense التمرير_الأمامي=egforward خسارة_MSE=egmse_loss خسارة_Binary_Crossentropy=egbinary_crossentropy خسارة_Categorical_Crossentropy=egcategorical_crossentropy SGD=egsgd Adam=egadam Sequential=egSequential إضافة_طبقة=egadd Compile=egcompile Fit=egfit Predict=egpredict Conv2D=egConv2D MaxPooling2D=egMaxPooling2D Flatten=egFlatten SimpleRNN=egSimpleRNN LSTM=egLSTM تهيئة_Xavier=egxavier_init تهيئة_He=eghe_init Dropout=egdropout Batch_Normalization=egbatch_norm
+
+NLP
+
+عدد المتغيرات = 29 تقطيع_الجمل=egsentence_tokenize تقطيع_NGrams=egngrams تقطيع_الحروف=egchar_tokenize أحرف_صغيرة=eglowercase إزالة_الترقيم=egremove_punctuation إزالة_الأرقام=egremove_numbers إزالة_المسافات=egremove_whitespace إزالة_الكلمات_الشائعة=egremove_stopwords اشتقاق_الكلمات=egstem إرجاع_أصل_الكلمة=eglemmatize تطبيع_النص=egnormalize_text عد_الكلمات=egword_count TF=egtf IDF=egidf TFIDF=egtfidf أكثر_الكلمات_تكرارا=egmost_frequent تشابه_جيب_التمام=egcosine_similarity تشابه_جاكارد=egjaccard_similarity المسافة_الإقليدية=egnlp_euclidean_distance المسافة_مانهاتن=egnlp_manhattan_distance إنشاء_القاموس=egbuild_vocab تحويل_النص_إلى_متجه=egvectorize ترميز_واحد=egnlp_one_hot_encode حقيبة_الكلمات=egbag_of_words تدريب_Naive_Bayes=egtrain_naive_bayes تصنيف_النص=egpredict_text تحليل_المشاعر=egsentiment_analysis استخراج_الكلمات_المفتاحية=egkeyword_extraction تلخيص_النص=egtext_summarization كشف_اللغة=eglanguage_detection مسافة_التحرير=egedit_distance تصحيح_الإملاء=egspell_check إحصائيات_النص=egtext_statistics التحقق_من_التماثل=egis_palindrome التحقق_من_الجناس=eganagram_check
+
+Utilities
+
+عدد المتغيرات = 5 بدء_المؤقت=egtimer_start إيقاف_المؤقت=egtimer_stop استهلاك_الذاكرة=egmemory_usage شريط_التقدم=egprogress_bar خلط=egshuffle

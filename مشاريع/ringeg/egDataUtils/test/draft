@@ -1,0 +1,53 @@
+=== ملخص الاختبارات ===
+ناجح: 263
+خطأ: 39
+فشل (استثناء): 104
+
+
+egflatten : فشل : في اختبار 1
+egflatten : فشل : في اختبار 2
+
+egsplit : فشل : في اختبار 1
+egsplit : فشل : في اختبار 2
+
+
+egargsort : فشل : في اختبار 1
+egargsort : فشل : في اختبار 2
+
+egunique : فشل : في اختبار 1
+egunique : فشل : في اختبار 2
+
+
+egsort_values : فشل : في اختبار 1
+egsort_values : اختبار 2 : ناجح
+eggroupby_count : فشل : في اختبار 1
+eggroupby_count : اختبار 2 : ناجح
+egread_csv : فشل : في اختبار 1
+egread_csv : فشل : في اختبار 2
+egto_csv : فشل : في اختبار 1
+egto_csv : اختبار 2 : خطأ (المتوقع: 1 | الفعلي: 0)
+egto_json : فشل : في اختبار 1
+egto_json : اختبار 2 : خطأ (المتوقع: 1 | الفعلي: 0)
+egread_json : فشل : في اختبار 1
+egread_json : فشل : في اختبار 2
+egexists : اختبار 1 : ناجح
+egexists : اختبار 2 : ناجح
+egwrite_text : اختبار 1 : ناجح
+egwrite_text : اختبار 2 : ناجح
+egread_text : اختبار 1 : ناجح
+egread_text : اختبار 2 : ناجح
+egappend_text : اختبار 1 : ناجح
+egappend_text : اختبار 2 : ناجح
+Copied to tmp_io_copy.txt
+egcopy : اختبار 1 : ناجح
+egcopy : اختبار 2 : ناجح
+egmove : فشل : في اختبار 1
+egmove : اختبار 2 : خطأ (المتوقع: 0 | الفعلي: 1)
+egdelete : فشل : في اختبار 1
+egdelete : فشل : في اختبار 2
+egmkdir : فشل : في اختبار 1
+egmkdir : فشل : في اختبار 2
+
+
+
+
