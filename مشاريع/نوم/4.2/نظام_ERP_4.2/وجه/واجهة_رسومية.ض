@@ -1,0 +1,185 @@
+تحميل "freeglut.ring"
+تحميل "opengl21lib.ring"
+الرسم=فارغ
+  مدير__البيانات = فارغ
+    مدير__المستخدمين = فارغ
+    المستخدم__الحالي = فارغ
+WIN_W = 1024
+    WIN_H = 768
+  rotX = 0.0
+    rotY = 0.0
+    mode = "2d"
+ دالة تحديث
+        rotX += 0.1
+        rotY += 0.2
+        glutPostRedisplay()
+    تمام
+  دالة عرض()
+  
+        glClearColor(0.1, 0.1, 0.2, 1)
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+       لو الرسم !=فارغ
+      ظل الرسم()
+      
+      تم
+      
+        glutSwapBuffers()
+        
+    تمام
+    
+     
+
+    دالة عرض_2D()
+        glMatrixMode(GL_PROJECTION)
+        glLoadIdentity()
+        gluOrtho2D(0, WIN_W, 0, WIN_H)
+        glMatrixMode(GL_MODELVIEW)
+        glLoadIdentity()
+        glColor3f(0.15, 0.15, 0.25)
+        glBegin(GL_QUADS)
+            glVertex2f(0, 0)
+            glVertex2f(WIN_W, 0)
+            glVertex2f(WIN_W, WIN_H)
+            glVertex2f(0, WIN_H)
+        glEnd()
+        glColor3f(1, 1, 0.5)
+        رسم_نص(20, WIN_H - 40, "نظام ERP 4.2 - لوحة التحكم (2D)")
+        رسم_نص(20, WIN_H - 70, "اضغط 2 للتبديل إلى 2D، 3 للتبديل إلى 3D، ESC للخروج")
+        إحصائيات = مدير__البيانات.الحصول_على_إحصائيات()
+        س = 50
+        ص = WIN_H - 150
+        من مفتاح في إحصائيات
+            رسم_بطاقة(س, ص, 160, 80, مفتاح, ستر(إحصائيات[مفتاح[1]]["العدد"]))
+            س += 190
+            لو س > WIN_W - 200
+                س = 50
+                ص -= 120
+            تم
+        دور
+        منتجات = مدير__البيانات.جلب_البيانات("المنتجات")
+        لو طول(منتجات) > 0
+            glColor3f(0.5, 0.8, 1)
+            رسم_نص(50, 100, "آخر المنتجات:")
+            من ع = 1 إلى min(5, طول(منتجات))
+                منتج = منتجات[ع]
+                رسم_نص(70, 80 - (ع-1)*20, ستر(ع) + "- " + منتج["الاسم"] + " (" + ستر(منتج["السعر"]) + " ريال)")
+            دور
+        تم
+    تمام
+
+    دالة عرض_3D()
+        glMatrixMode(GL_PROJECTION)
+        glLoadIdentity()
+        gluPerspective(45, WIN_W/WIN_H, 0.1, 100)
+        glMatrixMode(GL_MODELVIEW)
+        glLoadIdentity()
+        gluLookAt(5, 3, 5, 0, 0, 0, 0, 1, 0)
+        glRotatef(rotX, 1, 0, 0)
+        glRotatef(rotY, 0, 1, 0)
+        glBegin(GL_LINES)
+            glColor3f(1,0,0) glVertex3f(0,0,0) glVertex3f(2,0,0)
+            glColor3f(0,1,0) glVertex3f(0,0,0) glVertex3f(0,2,0)
+            glColor3f(0,0,1) glVertex3f(0,0,0) glVertex3f(0,0,2)
+        glEnd()
+        منتجات = مدير__البيانات.جلب_البيانات("المنتجات")
+        من ع = 1 إلى min(10, طول(منتجات))
+            منتج = منتجات[ع]
+            x = (ع-1) * 0.4 - 1.8
+            y = 0
+            z = 0
+            حجم = 0.2 + (منتج["الكمية"] / 100) * 0.3
+            glColor3f(0.2 + (ع/10)*0.8, 0.4, 0.6)
+            glPushMatrix()
+                glTranslatef(x, y, z)
+                glutSolidCube(حجم)
+            glPopMatrix()
+        دور
+    تمام
+
+    دالة رسم_نص(س, ص, نص)
+        glRasterPos2f(س, ص)
+        من حرف في نص
+        شوف سطر
+        شوف  طول(حرف)
+       لو  type(حرف) = "STRING" && طول(حرف) > 2
+      من ح في حرف
+        glutBitmapCharacter(GLUT_BITMAP_HELVETICA_12, ascii(ح))
+      دور
+       لا
+      
+      حل
+       
+            glutBitmapCharacter(GLUT_BITMAP_HELVETICA_12, ascii(حرف))
+            فشل 
+            فل
+            تم
+        دور
+    تمام
+
+    دالة رسم_بطاقة(س, ص, عرض, ارتفاع, عنوان, قيمة)
+        glColor3f(0.2, 0.2, 0.35)
+        glBegin(GL_QUADS)
+            glVertex2f(س, ص)
+            glVertex2f(س + عرض, ص)
+            glVertex2f(س + عرض, ص + ارتفاع)
+            glVertex2f(س, ص + ارتفاع)
+        glEnd()
+        glColor3f(0.4, 0.6, 0.9)
+        glBegin(GL_LINE_LOOP)
+            glVertex2f(س, ص)
+            glVertex2f(س + عرض, ص)
+            glVertex2f(س + عرض, ص + ارتفاع)
+            glVertex2f(س, ص + ارتفاع)
+        glEnd()
+        glColor3f(1, 1, 1)
+        رسم_نص(س + 10, ص + ارتفاع - 20, عنوان)
+        glColor3f(0.7, 1, 0.7)
+        رسم_نص(س + 10, ص + 10, قيمة)
+    تمام
+
+وحدة واجهة_رسومية
+      مدير_البيانات = فارغ
+    مدير_المستخدمين = فارغ
+    المستخدم_الحالي = فارغ
+    
+  
+  
+
+    دالة غرة(مدير_البيانات_المدخل, مدير_المستخدمين_المدخل)
+    مدير__البيانات = مدير_البيانات_المدخل
+        مدير_البيانات = مدير_البيانات_المدخل
+        مدير_المستخدمين = مدير_المستخدمين_المدخل
+  //
+    تمام
+
+ 
+    
+    دالة تشغيل()
+        glutInit()
+        glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+        glutInitWindowSize(WIN_W, WIN_H)
+        glutCreateWindow("نظام ERP 4.2 - GUI")
+       لو mode = "2d" الرسم=عرض_2D() لا الرسم=عرض_3D() تم
+        glEnable(GL_DEPTH_TEST)
+        glutDisplayFunc("عرض")
+        glutKeyboardFunc("مدخل_لوحة_المفاتيح")
+        glutIdleFunc("تحديث")
+        glutMainLoop()
+    تمام
+
+ 
+    دالة مدخل_لوحة_المفاتيح()
+        مفتاح = char(glutEventKey())
+        لو مفتاح = "2" mode = "2d" تم
+        لو مفتاح = "3" mode = "3d" تم
+        لو مفتاح = chr(27)
+            مدير_البيانات.حفظ_جميع_البيانات()
+            خروج()
+        تم
+    تمام
+
+  
+
+    دالة خروج()
+        glutLeaveMainLoop()
+    تمام
