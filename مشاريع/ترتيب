@@ -1,0 +1,20 @@
+
+
+
+def sort(arr):
+    l, r = min(arr), max(arr)
+    index = 0
+    rnge = r - l + 1
+    tmp = [0] * rnge
+    for val in arr:
+        tmp[val-l] += 1
+    for i in range(rnge):
+        while tmp[i] > 0:
+            tmp[i] -= 1
+            arr[index] = l + i
+            index += 1
+            
+            
+// Today I learned about the pigeonhole sort algorithm
+
+            

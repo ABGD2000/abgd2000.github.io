@@ -1,0 +1,62 @@
+
+
+وحدة معنى {
+ كلمة=""
+ جملة=""
+مؤنث =[]
+مفرد =[]
+  firstObject,lastObject;
+   cnt=0;
+   curObject="|"; // | ^ #
+دالة generateObj(){
+  cnt+=1;
+  curObject="#";
+}
+ 
+دالة هل_اسم_اشاره (String){
+
+}
+دالة هل_اسم_مذكر(String){
+
+}
+دالة هل_حرف(String){
+
+}
+دالة هل_اسم(String){
+
+}
+دالة هل_ضمير(String dt){
+if(dt = "أنا"){
+curObject ="|";
+ lastObject=curObject;
+ return true;
+}
+if(dt = "أنت"){
+curObject ="^";
+ lastObject=curObject;
+ return true;
+}
+if(dt = "هي"){
+  String obj="#";
+  if(cnt=0)generateObj();
+مؤنث[obj+cnt];
+مفرد[obj+cnt];
+ return true;
+}
+}
+دالة me(){
+
+  gmlh.split(" ").forEach((block) {
+    هل_ضمير(block);
+
+    هل_اسم_اشاره(block);
+    isAsmMosol(block);
+
+    هل_حرف(block);
+    هل_اسم(block);
+    lastObject=isObject(block);
+    if(firstObject=null)firstObject=lastObject
+  });
+}
+
+}

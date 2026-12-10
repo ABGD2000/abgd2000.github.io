@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تطبيق موحد - كل الإمكانيات</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+</head>
+<body>
+<script>
+// ===== إنشاء تطبيق PixiJS =====
+const app = new PIXI.Application({
+  background: 0x1a1a2e,
+  width: 1200,
+  height: 800,
+  resizeTo: window,
+  antialias: true,
+  resolution: window.devicePixelRatio || 1,
+  autoDensity: true
+});
+document.body.appendChild(app.view);
+
+// ===== الحاوية الجذر =====
+const root = new PIXI.Container();
+app.stage.sortableChildren = true;
+root.sortableChildren = true;
+app.stage.addChild(root);
+
+const objectsById = {};
+
+// ===== نظام التحريك المركزي =====
+const __anims = [];
+const __easings = {
+  linear: t => t,
+  easeInQuad: t => t * t,
+  easeOutQuad: t => t * (2 - t),
+  easeInOutQuad: t => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t,
+  easeInCubic: t => t * t * t,
+  easeOutCubic: t => (--t) * t * t + 1,
+  easeInOutCubic: t => t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1
+};
+
+function __registerAnim(target, prop, from, to, duration, easingName, loop) {
+  __anims.push({
+    target,
+    prop,
+    from,
+    to,
+    duration,
+    easing: __easings[easingName] || __easings.linear,
+    loop: !!loop,
+    startTime: performance.now()
+  });
+}
+
+app.ticker.add(() => {
+  const now = performance.now();
+  for (let i = __anims.length - 1; i >= 0; i--) {
+    const a = __anims[i];
+    const t = Math.min(1, (now - a.startTime) / a.duration);
+    const e = a.easing(t);
+
+    if (a.prop === 'position') {
+      a.target.x = a.from[0] + (a.to[0] - a.from[0]) * e;
+      a.target.y = a.from[1] + (a.to[1] - a.from[1]) * e;
+    } else if (a.prop === 'rotation') {
+      a.target.rotation = (a.from + (a.to - a.from) * e) * Math.PI / 180;
+    } else if (a.prop === 'alpha') {
+      a.target.alpha = a.from + (a.to - a.from) * e;
+    } else if (a.prop === 'scale') {
+      a.target.scale.x = a.from[0] + (a.to[0] - a.from[0]) * e;
+      a.target.scale.y = a.from[1] + (a.to[1] - a.from[1]) * e;
+    }
+
+    if (t >= 1) {
+      if (a.loop) a.startTime = now;
+      else __anims.splice(i, 1);
+    }
+  }
+});
+
+// ===== الكائنات =====
+// مجموعة: خلفية
+const obj_خلفية = new PIXI.Container();
+obj_خلفية.sortableChildren = true;
+obj_خلفية.position.set(0, 0);
+obj_خلفية.zIndex = 0;
+obj_خلفية.id = 'خلفية';
+root.addChild(obj_خلفية);
+objectsById['خلفية'] = obj_خلفية;
+
+// نجوم الخلفية (توزيع عشوائي واضح)
+for (let i = 1; i <= 50; i++) {
+  const star = new PIXI.Graphics();
+  const radius = 1 + (i % 3) * 0.8;
+  star.beginFill(0xffffc8);
+  star.drawCircle(0, 0, radius);
+  star.endFill();
+
+  // توزيع حتمي/متوازن داخل مساحة العرض الأولية
+  const x = ((i * 197) % 1200);
+  const y = ((i * 131) % 800);
+  star.position.set(x, y);
+  star.alpha = 0.4 + (i % 6) * 0.1;
+  star.zIndex = 0;
+  star.id = `نجم${i}`;
+
+  obj_خلفية.addChild(star);
+  objectsById[star.id] = star;
+}
+
+// مجموعة: مركز
+const obj_مركز = new PIXI.Container();
+obj_مركز.sortableChildren = true;
+obj_مركز.position.set(600, 400);
+obj_مركز.zIndex = 1;
+obj_مركز.id = 'مركز';
+root.addChild(obj_مركز);
+objectsById['مركز'] = obj_مركز;
+
+// مستطيل: مربع
+const obj_مربع = new PIXI.Graphics();
+obj_مربع.beginFill(0xff5050);
+obj_مربع.drawRect(-40, -40, 80, 80);
+obj_مربع.endFill();
+obj_مربع.position.set(0, 0);
+obj_مربع.zIndex = 0;
+obj_مربع.id = 'مربع';
+obj_مربع.eventMode = 'static';
+obj_مربع.cursor = 'pointer';
+obj_مركز.addChild(obj_مربع);
+objectsById['مربع'] = obj_مربع;
+
+// دائرة: دائرة
+const obj_دائرة = new PIXI.Graphics();
+obj_دائرة.beginFill(0x50ff50);
+obj_دائرة.drawCircle(0, 0, 40);
+obj_دائرة.endFill();
+obj_دائرة.position.set(120, 0);
+obj_دائرة.zIndex = 0;
+obj_دائرة.id = 'دائرة';
+obj_مركز.addChild(obj_دائرة);
+objectsById['دائرة'] = obj_دائرة;
+
+// نص: ترحيب
+const style_ترحيب = new PIXI.TextStyle({
+  fontFamily: 'Arial',
+  fontSize: 32,
+  fill: 0xffffff
+});
+const obj_ترحيب = new PIXI.Text('مرحباً في المحرك الموحد', style_ترحيب);
+obj_ترحيب.anchor.set(0.5, 0.5);
+obj_ترحيب.position.set(600, 100);
+obj_ترحيب.zIndex = 2;
+obj_ترحيب.id = 'ترحيب';
+root.addChild(obj_ترحيب);
+objectsById['ترحيب'] = obj_ترحيب;
+
+// خط: خط
+const obj_خط = new PIXI.Graphics();
+obj_خط.lineStyle(2, 0xffc864);
+obj_خط.moveTo(-300, 0);
+obj_خط.lineTo(300, 0);
+obj_خط.position.set(600, 600);
+obj_خط.zIndex = 1;
+obj_خط.id = 'خط';
+root.addChild(obj_خط);
+objectsById['خط'] = obj_خط;
+
+// مضلع: مثلث
+const obj_مثلث = new PIXI.Graphics();
+obj_مثلث.beginFill(0x6464ff);
+obj_مثلث.drawPolygon([0, -50, 50, 50, -50, 50]);
+obj_مثلث.endFill();
+obj_مثلث.position.set(600, 550);
+obj_مثلث.zIndex = 1;
+obj_مثلث.id = 'مثلث';
+root.addChild(obj_مثلث);
+objectsById['مثلث'] = obj_مثلث;
+
+// ===== المؤثرات =====
+__registerAnim(obj_مركز, 'rotation', 0, 360, 6000, 'easeInOutQuad', true);
+__registerAnim(obj_مربع, 'position', [0, 0], [150, 0], 1500, 'linear', true);
+__registerAnim(obj_ترحيب, 'alpha', 0.30, 1, 2000, 'linear', true);
+
+// ===== الأحداث =====
+obj_مربع.on('pointertap', () => {
+  console.log('نقرت على المربع');
+  alert('مرحباً');
+});
+
+// ===== نصوص برمجية إضافية =====
+console.log('تم تحميل نص برمجي إضافي');
+console.log('تم إنشاء الكائنات:', Object.keys(objectsById));
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>لوحة مبيعات BI</title>
+<script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+<script src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'></script>
+<style>
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f5f7fa;color:#212529}
+.dash{max-width:1400px;margin:0 auto;padding:24px}
+.dash-h{font-size:1.5rem;font-weight:700;margin:0 0 24px 0;color:#212529}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:24px}
+.tables{display:grid;gap:16px}
+</style>
+</head>
+<body>
+<div class='dash'>
+<h1 class='dash-h'>لوحة مبيعات BI</h1>
+<div class='kpis'>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-right:4px solid #28a745;'>
+<div style='font-size:0.85rem;color:#6c757d;margin-bottom:8px'>إجمالي الإيرادات</div>
+<div style='font-size:1.9rem;font-weight:700;color:#212529;line-height:1.2'>1,250,000 ر.س</div>
+<div style='font-size:0.85rem;color:#28a745;margin-top:8px'>▲ 12.5% عن الشهر السابق</div>
+</div>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-right:4px solid #28a745;'>
+<div style='font-size:0.85rem;color:#6c757d;margin-bottom:8px'>عدد الطلبات</div>
+<div style='font-size:1.9rem;font-weight:700;color:#212529;line-height:1.2'>3,847</div>
+<div style='font-size:0.85rem;color:#28a745;margin-top:8px'>▲ 8.2% عن الشهر السابق</div>
+</div>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-right:4px solid #dc3545;'>
+<div style='font-size:0.85rem;color:#6c757d;margin-bottom:8px'>متوسط قيمة الطلب</div>
+<div style='font-size:1.9rem;font-weight:700;color:#212529;line-height:1.2'>325 ر.س</div>
+<div style='font-size:0.85rem;color:#dc3545;margin-top:8px'>▼ 2.1% عن الشهر السابق</div>
+</div>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-right:4px solid #17a2b8;'>
+<div style='font-size:0.85rem;color:#6c757d;margin-bottom:8px'>عملاء جدد</div>
+<div style='font-size:1.9rem;font-weight:700;color:#212529;line-height:1.2'>612</div>
+<div style='font-size:0.85rem;color:#17a2b8;margin-top:8px'>▲ 15.3% عن الشهر السابق</div>
+</div>
+</div>
+<div class='charts'>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08)'>
+<h3 style='margin:0 0 15px 0;font-size:1.1rem;color:#212529'>اتجاه المبيعات الشهرية</h3>
+<div style='position:relative;height:300px'>
+<canvas id='sales_trend'></canvas>
+</div></div>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08)'>
+<h3 style='margin:0 0 15px 0;font-size:1.1rem;color:#212529'>المبيعات حسب المنطقة</h3>
+<div style='position:relative;height:300px'>
+<canvas id='sales_region'></canvas>
+</div></div>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08)'>
+<h3 style='margin:0 0 15px 0;font-size:1.1rem;color:#212529'>توزيع المنتجات</h3>
+<div style='position:relative;height:300px'>
+<canvas id='product_mix'></canvas>
+</div></div>
+</div>
+<div class='tables'>
+<div style='background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08)'>
+<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:15px'>
+<h3 style='margin:0;font-size:1.1rem;color:#212529'>sales_table</h3>
+<div>
+<button onclick=__exportXLSX('sales_table','تقرير_المبيعات') style='padding:8px 14px;margin-left:6px;border:none;border-radius:6px;background:#1d6f42;color:#fff;cursor:pointer;font-size:0.85rem'>&#11015; XLSX</button>
+<button onclick="__exportCSV('sales_table','تقرير_المبيعات')" style='padding:8px 14px;margin-left:6px;border:none;border-radius:6px;background:#0d6efd;color:#fff;cursor:pointer;font-size:0.85rem'>&#11015; CSV</button>
+</div></div>
+<div style='overflow-x:auto'><table id='sales_table' style='width:100%;border-collapse:collapse;font-size:0.9rem'>
+<thead><tr>
+<th style='padding:12px;text-align:right;border-bottom:2px solid #dee2e6;background:#f8f9fa;font-weight:600;color:#495057'>الشهر</th>
+<th style='padding:12px;text-align:right;border-bottom:2px solid #dee2e6;background:#f8f9fa;font-weight:600;color:#495057'>الإيرادات</th>
+<th style='padding:12px;text-align:right;border-bottom:2px solid #dee2e6;background:#f8f9fa;font-weight:600;color:#495057'>الطلبات</th>
+<th style='padding:12px;text-align:right;border-bottom:2px solid #dee2e6;background:#f8f9fa;font-weight:600;color:#495057'>النمو %</th>
+<th style='padding:12px;text-align:right;border-bottom:2px solid #dee2e6;background:#f8f9fa;font-weight:600;color:#495057'>المنطقة الأولى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>يناير</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>85,000</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>1,200</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>+5.2%</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>الرياض</td>
+</tr>
+<tr>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>فبراير</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>92,000</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>1,350</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>+8.2%</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>الرياض</td>
+</tr>
+<tr>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>مارس</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>88,000</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>1,290</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>-4.3%</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>جدة</td>
+</tr>
+<tr>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>أبريل</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>105,000</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>1,540</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>+19.3%</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>الرياض</td>
+</tr>
+<tr>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>مايو</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>120,000</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>1,780</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>+14.3%</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>جدة</td>
+</tr>
+<tr>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>يونيو</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>115,000</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>1,690</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>-4.2%</td>
+<td style='padding:10px 12px;border-bottom:1px solid #e9ecef;text-align:right'>الرياض</td>
+</tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+<script>
+function __exportXLSX(id, name){
+  const t = document.getElementById(id);
+  const rows = [];
+  t.querySelectorAll('tr').forEach(tr => {
+    const r = [];
+    tr.querySelectorAll('th,td').forEach(c => r.push(c.textContent.trim()));
+    rows.push(r);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+  XLSX.writeFile(wb, name + '.xlsx');
+}
+function __exportCSV(id, name){
+  const t = document.getElementById(id);
+  const rows = [];
+  t.querySelectorAll('tr').forEach(tr => {
+    const r = [];
+    tr.querySelectorAll('th,td').forEach(c => r.push('' + c.textContent.trim().replace(//g,'') + ''));
+    rows.push(r.join(','));
+  });
+  const blob = new Blob([String.fromCharCode(65279) + rows.join('\\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name + '.csv';
+  a.click();
+}
+new Chart(document.getElementById('sales_trend').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: ['يناير','فبراير','مارس','أبريل','مايو','يونيو'],
+    datasets: [{
+      label: 'اتجاه المبيعات الشهرية',
+      data: [85000,92000,88000,105000,120000,115000],
+      backgroundColor: '#007bff',
+      borderColor: '#007bff',
+      borderWidth: 2, fill: false, tension: 0.3
+    }]
+  },
+  options: { responsive: true, maintainAspectRatio: false }
+});
+new Chart(document.getElementById('sales_region').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['الرياض','جدة','الدمام','مكة'],
+    datasets: [{
+      label: 'المبيعات حسب المنطقة',
+      data: [45000,38000,25000,18000],
+      backgroundColor: '#007bff',
+      borderColor: '#007bff',
+      borderWidth: 2
+    }]
+  },
+  options: { responsive: true, maintainAspectRatio: false }
+});
+new Chart(document.getElementById('product_mix').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: ['إلكترونيات','ملابس','منزل','أخرى'],
+    datasets: [{
+      label: 'توزيع المنتجات',
+      data: [45000,30000,20000,5000],
+      backgroundColor: ['#007bff','#28a745','#ffc107','#dc3545']
+    }]
+  },
+  options: { responsive: true, maintainAspectRatio: false }
+});
+</script>
+</body></html>

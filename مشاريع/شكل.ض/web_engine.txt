@@ -1,0 +1,679 @@
+# =====================================================================
+# web_engine.ring - محرك رسومي متقدم لتوليد HTML/PixiJS (كامل الإمكانيات)
+# =====================================================================
+
+func لون_إلى_نص(لون)
+    return "0x" + hex(لون)
+end
+
+func rgb(ر, غ, ب)
+    return (ر*65536 + غ*256 + ب)
+end
+
+# دالة مساعدة لكتابة الملفات (لأن Ring لا تحتوي عليها افتراضياً)
+func writeFile(اسم, محتوى)
+    fp = fopen(اسم, "w")
+    if fp != NULL
+        fwrite(fp, محتوى)
+        fclose(fp)
+        return true
+    end
+    return false
+end
+
+# =============== الفئات الأساسية ===============
+
+class كائن_رسومي
+ 
+   
+        func init(معرف)
+           this.معرف = معرف
+        end
+        
+        func ضبط_الموقع(س, ص)
+            this.س = س
+            this.ص = ص
+        end
+        
+        func ضبط_الدوران(زاوية)
+            this.دوران = زاوية
+        end
+        
+        func ضبط_المقياس(س, ص)
+            this.مقياس_س = س
+            this.مقياس_ص = ص
+        end
+        
+        func ضبط_الشفافية(شفافية)
+            this.شفافية = شفافية
+        end
+        
+        func ضبط_الطبقة(طبقة)
+            this.طبقة = طبقة
+        end
+        
+        func تفعيل_التفاعل(حالة)
+            this.تفاعلي = حالة
+        end
+        
+        func إضافة_ابن(ابن)
+            this.أبناء + ابن
+        end
+        
+        func جلب_المعرف()
+            return this.معرف
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            return ""  # يتم تجاوزها في الأبناء
+        end
+        
+        func توليد_المعرفات()
+            return "    objectsById['" + this.معرف + "'] = " + "obj_" + this.معرف + ";\n"
+        end
+        
+        func توليد_التفاعل()
+            if this.تفاعلي
+                return "obj_" + this.معرف + ".interactive = true;\n"
+            else
+                return ""
+            ok
+        end
+           private
+        معرف = ""
+        س = 0
+        ص = 0
+        دوران = 0
+        مقياس_س = 1
+        مقياس_ص = 1
+        شفافية = 1
+        طبقة = 0
+        أبناء = []
+        النوع = "كائن_رسومي"
+        معلمات_خاصة = []
+        تفاعلي = false
+end
+
+# أنواع الكائنات
+class مستطيل from كائن_رسومي
+    public
+        func init(معرف, عرض, ارتفاع, لون)
+            super.init(معرف)
+            this.النوع = "مستطيل"
+            this.معلمات_خاصة = [عرض, ارتفاع, لون]
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            عرض = this.معلمات_خاصة[1]
+            ارتفاع = this.معلمات_خاصة[2]
+            لون = this.معلمات_خاصة[3]
+            متغير = "obj_" + this.معرف
+            code = '''
+            // إنشاء " + this.النوع + " : " + this.معرف + "
+            const " + متغير + " = new PIXI.Graphics();
+            " + متغير + ".beginFill(" + لون_إلى_نص(لون) + ");
+            " + متغير + ".drawRect(-" + عرض/2 + ", -" + ارتفاع/2 + ", " + عرض + ", " + ارتفاع + ");
+            " + متغير + ".endFill();
+            " + متغير + ".position.set(" + this.س + ", " + this.ص + ");
+            " + متغير + ".rotation = " + (this.دوران * Math.PI/180) + ";
+            " + متغير + ".scale.set(" + this.مقياس_س + ", " + this.مقياس_ص + ");
+            " + متغير + ".alpha = " + this.شفافية + ";
+            " + متغير + ".zIndex = " + this.طبقة + ";
+            " + متغير + ".id = '" + this.معرف + "';
+            " + متغير_الأب + ".addChild(" + متغير + ");
+            '''
+            code += this.توليد_التفاعل()
+            for ابن in this.أبناء
+                code += ابن.توليد_جافاسكريبت(متغير)
+            end
+            return code
+        end
+end
+
+class دائرة from كائن_رسومي
+    public
+        func init(معرف, نصف_القطر, لون)
+            super.init(معرف)
+            this.النوع = "دائرة"
+            this.معلمات_خاصة = [نصف_القطر, لون]
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            نصف_قطر = this.معلمات_خاصة[1]
+            لون = this.معلمات_خاصة[2]
+            متغير = "obj_" + this.معرف
+            code = '''
+            // إنشاء " + this.النوع + " : " + this.معرف + "
+            const " + متغير + " = new PIXI.Graphics();
+            " + متغير + ".beginFill(" + لون_إلى_نص(لون) + ");
+            " + متغير + ".drawCircle(0, 0, " + نصف_قطر + ");
+            " + متغير + ".endFill();
+            " + متغير + ".position.set(" + this.س + ", " + this.ص + ");
+            " + متغير + ".rotation = " + (this.دوران * Math.PI/180) + ";
+            " + متغير + ".scale.set(" + this.مقياس_س + ", " + this.مقياس_ص + ");
+            " + متغير + ".alpha = " + this.شفافية + ";
+            " + متغير + ".zIndex = " + this.طبقة + ";
+            " + متغير + ".id = '" + this.معرف + "';
+            " + متغير_الأب + ".addChild(" + متغير + ");
+            '''
+            code += this.توليد_التفاعل()
+            for ابن in this.أبناء
+                code += ابن.توليد_جافاسكريبت(متغير)
+            end
+            return code
+        end
+end
+
+class نص from كائن_رسومي
+    public
+        func init(معرف, محتوى, حجم_الخط, لون)
+            super.init(معرف)
+            this.النوع = "نص"
+            this.معلمات_خاصة = [محتوى, حجم_الخط, لون]
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            محتوى = this.معلمات_خاصة[1]
+            حجم_الخط = this.معلمات_خاصة[2]
+            لون = this.معلمات_خاصة[3]
+            متغير = "obj_" + this.معرف
+            code = '''
+            // إنشاء " + this.النوع + " : " + this.معرف + "
+            const style_" + this.معرف + " = new PIXI.TextStyle({
+                fontFamily: "Arial",
+                fontSize: " + حجم_الخط + ",
+                fill: '" + لون_إلى_نص(لون) + "'
+            });
+            const " + متغير + " = new PIXI.Text('" + محتوى + "', style_" + this.معرف + ");
+            " + متغير + ".anchor.set(0.5, 0.5);
+            " + متغير + ".position.set(" + this.س + ", " + this.ص + ");
+            " + متغير + ".rotation = " + (this.دوران * Math.PI/180) + ";
+            " + متغير + ".scale.set(" + this.مقياس_س + ", " + this.مقياس_ص + ");
+            " + متغير + ".alpha = " + this.شفافية + ";
+            " + متغير + ".zIndex = " + this.طبقة + ";
+            " + متغير + ".id = '" + this.معرف + "';
+            " + متغير_الأب + ".addChild(" + متغير + ");
+            '''
+            code += this.توليد_التفاعل()
+            for ابن in this.أبناء
+                code += ابن.توليد_جافاسكريبت(متغير)
+            end
+            return code
+        end
+end
+
+class صورة from كائن_رسومي
+    public
+        func init(معرف, مسار, عرض, ارتفاع)
+            super.init(معرف)
+            this.النوع = "صورة"
+            this.معلمات_خاصة = [مسار, عرض, ارتفاع]
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            مسار = this.معلمات_خاصة[1]
+            عرض = this.معلمات_خاصة[2]
+            ارتفاع = this.معلمات_خاصة[3]
+            متغير = "obj_" + this.معرف
+            code = '''
+            // إنشاء صورة: " + this.معرف + "
+            const texture_" + this.معرف + " = PIXI.Texture.from('" + مسار + "');
+            const " + متغير + " = new PIXI.Sprite(texture_" + this.معرف + ");
+            " + متغير + ".width = " + عرض + ";
+            " + متغير + ".height = " + ارتفاع + ";
+            " + متغير + ".anchor.set(0.5, 0.5);
+            " + متغير + ".position.set(" + this.س + ", " + this.ص + ");
+            " + متغير + ".rotation = " + (this.دوران * Math.PI/180) + ";
+            " + متغير + ".scale.set(" + this.مقياس_س + ", " + this.مقياس_ص + ");
+            " + متغير + ".alpha = " + this.شفافية + ";
+            " + متغير + ".zIndex = " + this.طبقة + ";
+            " + متغير + ".id = '" + this.معرف + "';
+            " + متغير_الأب + ".addChild(" + متغير + ");
+           '''
+            code += this.توليد_التفاعل()
+            for ابن in this.أبناء
+                code += ابن.توليد_جافاسكريبت(متغير)
+            end
+            return code
+        end
+end
+
+class مجموعة from كائن_رسومي
+    public
+        func init(معرف)
+            super.init(معرف)
+            this.النوع = "مجموعة"
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            متغير = "obj_" + this.معرف
+            code = '''
+            // إنشاء مجموعة: " + this.معرف + "
+            const " + متغير + " = new PIXI.Container();
+            " + متغير + ".position.set(" + this.س + ", " + this.ص + ");
+            " + متغير + ".rotation = " + (this.دوران * Math.PI/180) + ";
+            " + متغير + ".scale.set(" + this.مقياس_س + ", " + this.مقياس_ص + ");
+            " + متغير + ".alpha = " + this.شفافية + ";
+            " + متغير + ".zIndex = " + this.طبقة + ";
+            " + متغير + ".id = '" + this.معرف + "';
+            " + متغير_الأب + ".addChild(" + متغير + ");
+            '''
+            code += this.توليد_التفاعل()
+            for ابن in this.أبناء
+                code += ابن.توليد_جافاسكريبت(متغير)
+            end
+            return code
+        end
+end
+
+class خط from كائن_رسومي
+    public
+        func init(معرف, من_س, من_ص, إلى_س, إلى_ص, لون, سمك)
+            super.init(معرف)
+            this.النوع = "خط"
+            this.معلمات_خاصة = [من_س, من_ص, إلى_س, إلى_ص, لون, سمك]
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            من_س = this.معلمات_خاصة[1]
+            من_ص = this.معلمات_خاصة[2]
+            إلى_س = this.معلمات_خاصة[3]
+            إلى_ص = this.معلمات_خاصة[4]
+            لون = this.معلمات_خاصة[5]
+            سمك = this.معلمات_خاصة[6]
+            متغير = "obj_" + this.معرف
+            code = '''
+            // إنشاء خط: " + this.معرف + "
+            const " + متغير + " = new PIXI.Graphics();
+            " + متغير + ".lineStyle(" + سمك + ", " + لون_إلى_نص(لون) + ");
+            " + متغير + ".moveTo(" + من_س + ", " + من_ص + ");
+            " + متغير + ".lineTo(" + إلى_س + ", " + إلى_ص + ");
+            " + متغير + ".position.set(0, 0);
+            " + متغير + ".rotation = " + (this.دوران * Math.PI/180) + ";
+            " + متغير + ".scale.set(" + this.مقياس_س + ", " + this.مقياس_ص + ");
+            " + متغير + ".alpha = " + this.شفافية + ";
+            " + متغير + ".zIndex = " + this.طبقة + ";
+            " + متغير + ".id = '" + this.معرف + "';
+            " + متغير_الأب + ".addChild(" + متغير + ");
+            '''
+            code += this.توليد_التفاعل()
+            for ابن in this.أبناء
+                code += ابن.توليد_جافاسكريبت(متغير)
+            end
+            return code
+        end
+end
+
+class مضلع from كائن_رسومي
+    public
+        func init(معرف, نقاط, لون)
+            super.init(معرف)
+            this.النوع = "مضلع"
+            this.معلمات_خاصة = [نقاط, لون]
+        end
+        
+        func توليد_جافاسكريبت(متغير_الأب)
+            نقاط = this.معلمات_خاصة[1]
+            لون = this.معلمات_خاصة[2]
+            متغير = "obj_" + this.معرف
+            # تحويل مصفوفة النقاط من Ring إلى نص JavaScript
+            نقاط_نص = "["
+            for i = 1 to len(نقاط)
+                نقاط_نص += string(نقاط[i])
+                if i < len(نقاط) نقاط_نص += ", " end
+            end
+            نقاط_نص += "]"
+            code = '''
+            // إنشاء مضلع: " + this.معرف + "
+            const " + متغير + " = new PIXI.Graphics();
+            " + متغير + ".beginFill(" + لون_إلى_نص(لون) + ");
+            " + متغير + ".drawPolygon(" + نقاط_نص + ");
+            " + متغير + ".endFill();
+            " + متغير + ".position.set(" + this.س + ", " + this.ص + ");
+            " + متغير + ".rotation = " + (this.دوران * Math.PI/180) + ";
+            " + متغير + ".scale.set(" + this.مقياس_س + ", " + this.مقياس_ص + ");
+            " + متغير + ".alpha = " + this.شفافية + ";
+            " + متغير + ".zIndex = " + this.طبقة + ";
+            " + متغير + ".id = '" + this.معرف + "';
+            " + متغير_الأب + ".addChild(" + متغير + ");
+            '''
+            code += this.توليد_التفاعل()
+            for ابن in this.أبناء
+                code += ابن.توليد_جافاسكريبت(متغير)
+            end
+            return code
+        end
+end
+
+# =============== نظام الأحداث ===============
+
+class حدث_النقر
+    
+    public
+        func init(الكائن, الدالة)
+            this.الكائن = الكائن
+            this.الدالة = الدالة
+            this.الكائن.تفعيل_التفاعل(true)
+        end
+        
+        func توليد_جافاسكريبت()
+            معرف = this.الكائن.جلب_المعرف()
+            return "
+            obj_" + معرف + ".on('click', function(event) { " + this.الدالة + " });
+            obj_" + معرف + ".on('tap', function(event) { " + this.الدالة + " });
+            "
+        end
+      private
+        الكائن = NULL
+        الدالة = ""        
+end
+
+class حدث_التحريك
+   
+    public
+        func init(الكائن, الدالة)
+            this.الكائن = الكائن
+            this.الدالة = الدالة
+            this.الكائن.تفعيل_التفاعل(true)
+        end
+        
+        func توليد_جافاسكريبت()
+            معرف = this.الكائن.جلب_المعرف()
+            return "
+            obj_" + معرف + ".on('mousemove', function(event) { " + this.الدالة + " });
+            "
+        end
+        private
+        الكائن = NULL
+        الدالة = ""
+end
+
+class حدث_السحب
+   
+    public
+        func init(الكائن, بدء, سحب, انتهاء)
+            this.الكائن = الكائن
+            this.دالة_بدء = بدء
+            this.دالة_سحب = سحب
+            this.دالة_انتهاء = انتهاء
+            this.الكائن.تفعيل_التفاعل(true)
+        end
+        
+        func توليد_جافاسكريبت()
+            معرف = this.الكائن.جلب_المعرف()
+            return "
+            let dragging_" + معرف + " = false;
+            obj_" + معرف + ".on('pointerdown', function(event) { " + this.دالة_بدء + "; dragging_" + معرف + " = true; event.stopPropagation(); });
+            window.addEventListener('pointermove', function(event) { if(dragging_" + معرف + ") { " + this.دالة_سحب + "; } });
+            window.addEventListener('pointerup', function(event) { if(dragging_" + معرف + ") { " + this.دالة_انتهاء + "; dragging_" + معرف + " = false; } });
+            "
+        end
+      private
+        الكائن = NULL
+        دالة_بدء = ""
+        دالة_سحب = ""
+        دالة_انتهاء = ""        
+end
+
+# =============== نظام التحريك المتقدم ===============
+
+class مؤثر
+   
+    public
+        func init(الكائن, الخاصية, المدة)
+            this.الكائن = الكائن
+            this.الخاصية = الخاصية
+            this.المدة = المدة
+        end
+        
+        func ضبط_القيمة_الابتدائية(قيمة)
+            this.من_قيمة = قيمة
+        end
+        
+        func ضبط_القيمة_النهائية(قيمة)
+            this.إلى_قيمة = قيمة
+        end
+        
+        func ضبط_الحلقة(حالة)
+            this.تكرار = حالة
+        end
+        
+        func ضبط_التسارع(نوع)
+            this.التسارع = نوع
+        end
+        
+        func توليد_جافاسكريبت()
+            معرف = this.الكائن.جلب_المعرف()
+            متغير = "obj_" + معرف
+            
+            # اختيار دالة التسارع
+            easing_func = "function(t) { return t; }"  # linear
+            if this.التسارع = "easeInQuad"
+                easing_func = "function(t) { return t*t; }"
+            elseif this.التسارع = "easeOutQuad"
+                easing_func = "function(t) { return t*(2-t); }"
+            elseif this.التسارع = "easeInOutQuad"
+                easing_func = "function(t) { return t<0.5 ? 2*t*t : -1+(4-2*t)*t; }"
+            elseif this.التسارع = "easeInCubic"
+                easing_func = "function(t) { return t*t*t; }"
+            elseif this.التسارع = "easeOutCubic"
+                easing_func = "function(t) { return (--t)*t*t+1; }"
+            elseif this.التسارع = "easeInOutCubic"
+                easing_func = "function(t) { return t<0.5 ? 4*t*t*t : (t-1)*(2*t-2)*(2*t-2)+1; }"
+            end
+            
+            if this.الخاصية = "position"
+                fromX = this.من_قيمة[1]
+                fromY = this.من_قيمة[2]
+                toX = this.إلى_قيمة[1]
+                toY = this.إلى_قيمة[2]
+                code ='''
+                // تحريك الموقع لـ " + معرف + "
+                let startX = " + fromX + ";
+                let startY = " + fromY + ";
+                let endX = " + toX + ";
+                let endY = " + toY + ";
+                let duration = " + this.المدة + ";
+                let startTime = performance.now();
+                let easing = " + easing_func + ";
+                function animatePos_" + معرف + "(currentTime) {
+                    let elapsed = currentTime - startTime;
+                    let t = Math.min(1, elapsed / duration);
+                    let eased = easing(t);
+                    " + متغير + ".x = startX + (endX - startX) * eased;
+                    " + متغير + ".y = startY + (endY - startY) * eased;
+                    if (t < 1) {
+                        requestAnimationFrame(animatePos_" + معرف + ");
+                    } else if (" + (if this.تكرار "true" else "false") + ") {
+                        startTime = performance.now();
+                        requestAnimationFrame(animatePos_" + معرف + ");
+                    }
+                }
+                requestAnimationFrame(animatePos_" + معرف + ");
+                '''
+            elseif this.الخاصية = "rotation"
+                from = this.من_قيمة
+                to = this.إلى_قيمة
+                code = '''
+                // تحريك الدوران لـ " + معرف + "
+                let startRot = " + from + ";
+                let endRot = " + to + ";
+                let duration = " + this.المدة + ";
+                let startTime = performance.now();
+                let easing = " + easing_func + ";
+                function animateRot_" + معرف + "(currentTime) {
+                    let elapsed = currentTime - startTime;
+                    let t = Math.min(1, elapsed / duration);
+                    let eased = easing(t);
+                    " + متغير + ".rotation = (startRot + (endRot - startRot) * eased) * Math.PI / 180;
+                    if (t < 1) {
+                        requestAnimationFrame(animateRot_" + معرف + ");
+                    } else if (" + (if this.تكرار "true" else "false") + ") {
+                        startTime = performance.now();
+                        requestAnimationFrame(animateRot_" + معرف + ");
+                    }
+                }
+                requestAnimationFrame(animateRot_" + معرف + ");
+                '''
+            elseif this.الخاصية = "scale"
+                fromX = this.من_قيمة[1]
+                fromY = this.من_قيمة[2]
+                toX = this.إلى_قيمة[1]
+                toY = this.إلى_قيمة[2]
+                code = '''
+                // تحريك المقياس لـ " + معرف + "
+                let startScaleX = " + fromX + ";
+                let startScaleY = " + fromY + ";
+                let endScaleX = " + toX + ";
+                let endScaleY = " + toY + ";
+                let duration = " + this.المدة + ";
+                let startTime = performance.now();
+                let easing = " + easing_func + ";
+                function animateScale_" + معرف + "(currentTime) {
+                    let elapsed = currentTime - startTime;
+                    let t = Math.min(1, elapsed / duration);
+                    let eased = easing(t);
+                    " + متغير + ".scale.x = startScaleX + (endScaleX - startScaleX) * eased;
+                    " + متغير + ".scale.y = startScaleY + (endScaleY - startScaleY) * eased;
+                    if (t < 1) {
+                        requestAnimationFrame(animateScale_" + معرف + ");
+                    } else if (" + (if this.تكرار "true" else "false") + ") {
+                        startTime = performance.now();
+                        requestAnimationFrame(animateScale_" + معرف + ");
+                    }
+                }
+                requestAnimationFrame(animateScale_" + معرف + ");
+                '''
+            elseif this.الخاصية = "alpha"
+                from = this.من_قيمة
+                to = this.إلى_قيمة
+                code = '''
+                // تحريك الشفافية لـ " + معرف + "
+                let startAlpha = " + from + ";
+                let endAlpha = " + to + ";
+                let duration = " + this.المدة + ";
+                let startTime = performance.now();
+                let easing = " + easing_func + ";
+                function animateAlpha_" + معرف + "(currentTime) {
+                    let elapsed = currentTime - startTime;
+                    let t = Math.min(1, elapsed / duration);
+                    let eased = easing(t);
+                    " + متغير + ".alpha = startAlpha + (endAlpha - startAlpha) * eased;
+                    if (t < 1) {
+                        requestAnimationFrame(animateAlpha_" + معرف + ");
+                    } else if (" + (if this.تكرار "true" else "false") + ") {
+                        startTime = performance.now();
+                        requestAnimationFrame(animateAlpha_" + معرف + ");
+                    }
+                }
+                requestAnimationFrame(animateAlpha_" + معرف + ");
+                '''
+          else
+                code = ""
+          ok
+          return code
+        end
+        private
+        الكائن = NULL
+        الخاصية = ""
+        المدة = 0
+        من_قيمة = ""
+        إلى_قيمة = ""
+        تكرار = false
+        التسارع = "linear"
+end
+
+# =============== الشاشة الرئيسية (توليد HTML وعرض) ===============
+
+class الشاشة_الرئيسية
+    
+    public
+        func init  end
+        func ضبط_العنوان(نص) this.العنوان = نص end
+        func ضبط_الحجم(عرض, ارتفاع) this.العرض = عرض; this.الارتفاع = ارتفاع end
+        func ضبط_الخلفية(لون) this.الخلفية = لون end
+        func إضافة_كائن(كائن) this.الكائنات + كائن end
+        func إضافة_مؤثر(مؤثر) this.المؤثرات + مؤثر end
+        func إضافة_حدث(حدث) this.الأحداث + حدث end
+        func إضافة_نص_برمجي(نص) this.نصوص_برمجية + نص end
+        
+        func توليد_HTML()
+            html = "<!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset='UTF-8'>
+                <title>" + this.العنوان + "</title>
+                <style>
+                    body { margin: 0; overflow: hidden; }
+                </style>
+                <script src='https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js'></script>
+            </head>
+            <body>
+                <script>
+                    // إنشاء تطبيق PixiJS
+                    const app = new PIXI.Application({ background: '" + this.الخلفية + "', width: " + this.العرض + ", height: " + this.الارتفاع + ", resizeTo: window });
+                    document.body.appendChild(app.view);
+                    
+                    // شجرة المشاهد: الحاوية الجذر
+                    const root = new PIXI.Container();
+                    app.stage.addChild(root);
+                    
+                    // تخزين الكائنات بالمعرفات
+                    const objectsById = {};
+                    "
+            
+            # توليد الكائنات
+            for كائن in this.الكائنات
+                html += كائن.توليد_جافاسكريبت("root")
+            end
+            
+            # توليد قاموس المعرفات
+            for كائن in this.الكائنات
+                html += كائن.توليد_المعرفات()
+            end
+            
+            # توليد المؤثرات
+            for مؤثر in this.المؤثرات
+                html += مؤثر.توليد_جافاسكريبت()
+            end
+            
+            # توليد الأحداث
+            for حدث in this.الأحداث
+                html += حدث.توليد_جافاسكريبت()
+            end
+            
+            # إضافة النصوص البرمجية المخصصة
+            for نص in this.نصوص_برمجية
+                html += نص + "\n"
+            end
+            
+            html += "
+                    console.log('تم إنشاء الكائنات:', Object.keys(objectsById));
+                </script>
+            </body>
+            </html>"
+            return html
+        end
+        
+        func حفظ_إلى_ملف(اسم_الملف)
+            writeFile(اسم_الملف, this.توليد_HTML())
+            see "تم حفظ الملف: " + اسم_الملف + nl
+        end
+        
+        func عرض()
+            اسم_الملف = "output_web.html"
+            this.حفظ_إلى_ملف(اسم_الملف)
+            system("start " + اسم_الملف)   # Windows
+            # system("open " + اسم_الملف)  # macOS
+            # system("xdg-open " + اسم_الملف) # Linux
+        end
+        private
+        العنوان = "تطبيق PixiJS"
+        العرض = 800
+        الارتفاع = 600
+        الخلفية = "#1099bb"
+        الكائنات = []
+        المؤثرات = []
+        الأحداث = []
+        نصوص_برمجية = []  # نصوص JS إضافية
+end
