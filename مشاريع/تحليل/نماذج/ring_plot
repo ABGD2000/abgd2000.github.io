@@ -1,0 +1,629 @@
+// ====================================================
+// ملف: ring_plot_fixed.ring
+// وصف: برنامج شامل لجميع أنواع الرسوم البيانية - نسخة مصححة
+// ====================================================
+
+load "libui.ring"
+# Define some colors
+	colorAqua = dec("00FFFF")
+	colorGray = dec("808080")
+	colorNavy = dec("000080")
+	colorSilver = dec("C0C0C0")
+	colorBlack = dec("000000")
+	colorGreen = dec("008000")
+	colorOlive = dec("808000")
+	colorTeal = dec("008080")
+	colorBlue = dec("0000FF")
+	colorLime = dec("00FF00")
+	colorPurple = dec("800080")
+	colorWhite = dec("FFFFFF")	
+	colorFuchsia = dec("FF00FF")
+	colorMaroon = dec("800000")
+	colorRed = dec("FF0000")
+	colorYellow = dec("FFFF00")
+	colorDarkGray = dec("A9A9A9")
+	colorDodgerBlue = dec("1E90FF")
+// ==================== إعدادات عامة ====================
+xoffLeft = 60
+yoffTop = 40
+xoffRight = 40
+yoffBottom = 60
+
+// بيانات مشتركة
+line_x = [1, 2, 3, 4, 5]
+line_y = [10, 12, 5, 8, 3]
+
+bar_categories = ["A", "B", "C", "D"]
+bar_values = [25, 40, 30, 20]
+
+pie_labels = ["Cat A", "Cat B", "Cat C"]
+pie_sizes = [30, 45, 25]
+// ألوان مخصصة (سيتم تعريفها لاحقاً)
+pie_colors = []  
+
+histo_data = []
+scatter_x = []
+scatter_y = []
+
+box_data = [[], [], []]
+violin_data = []
+
+heatmap_data = []
+
+radar_labels = ["A", "B", "C", "D", "E"]
+radar_values = [4, 5, 3, 4, 2]
+
+stacked_web = [20, 2, 5, 10, 14]
+stacked_dataScience = [15, 8, 5, 15, 2]
+stacked_games = [10, 1, 5, 5, 4]
+stacked_labels = ["Python", "Scala", "C#", "Java", "PHP"]
+
+grouped_teamA = [60, 75, 56, 62, 58]
+grouped_teamB = [55, 68, 80, 73, 55]
+grouped_labs = ["Lab1","Lab2","Lab3","Lab4","Lab5"]
+
+// ==================== تعريف الألوان المفقودة ====================
+// باستخدام قيم RGB (0-1)
+colorCyan = [0,1,1]
+colorPurple = [0.5,0,0.5]
+colorSkyBlue = [0.529,0.808,0.922]
+colorYellow = [1,1,0]
+colorOrange = [1,0.5,0]
+colorGray = [0.5,0.5,0.5]
+
+
+// ==================== واجهة المستخدم ====================
+win = NULL
+area = NULL
+currentPlot = 1
+
+// دالة مساعدة لتحويل لون [r,g,b] إلى فرشاة صلبة
+func solidBrushFromRGB(rgb, alpha)
+    brush = uiNewSolidBrush(0)
+    uiSetBrushType(brush, uiDrawBrushTypeSolid)
+    uiSetBrushR(brush, rgb[1])
+    uiSetBrushG(brush, rgb[2])
+    uiSetBrushB(brush, rgb[3])
+    uiSetBrushA(brush, alpha)
+    return brush
+
+// ==================== دوال مساعدة ====================
+func sum(lst)
+    s = 0
+    for x in lst s += x next
+    return s
+
+func minVal(lst)
+    m = lst[1]
+    for x in lst      if type(x) ="LIST" x=maxVal(x)  ok if x < m m = x ok next
+    return m
+
+func maxVal(lst)
+    m = lst[1]
+    see lst
+    for x in lst 
+     if type(x) ="LIST"
+     x=maxVal(x)
+     ok
+     if x > m 
+     m = x 
+     ok 
+    next
+    return m
+
+func pi() return 3.141592653589793
+
+func toCanvas(width, height, x, xmin, xmax, y, ymin, ymax)
+    xCanvas = xoffLeft + (x - xmin) / (xmax - xmin) * (width - xoffLeft - xoffRight)
+    yCanvas = yoffTop + (height - yoffTop - yoffBottom) * (1 - (y - ymin) / (ymax - ymin))
+    return [xCanvas, yCanvas]
+
+func drawAxes(ctx, width, height)
+    brush = uiNewSolidBrush(0)
+    setSolidBrush(brush, colorBlack,1.0)  // أسود
+    sp = new_managed_uiDrawStrokeParams()
+    set_uiDrawStrokeParams_Thickness(sp, 1.5)
+    path = uiDrawNewPath(uiDrawFillModeWinding)
+    uiDrawPathNewFigure(path, xoffLeft, yoffTop)
+    uiDrawPathLineTo(path, xoffLeft, height - yoffBottom)
+    uiDrawPathLineTo(path, width - xoffRight, height - yoffBottom)
+    uiDrawPathEnd(path)
+    uiDrawStroke(ctx, path, brush, sp)
+    uiDrawFreePath(path)
+    return brush
+
+func clearArea(ctx, w, h)
+    brush = uiNewSolidBrush(0)
+    setSolidBrush(brush, colorWhite,1.0)  // أبيض
+    path = uiDrawNewPath(uiDrawFillModeWinding)
+    uiDrawPathAddRectangle(path, 0, 0, w, h)
+    uiDrawPathEnd(path)
+    uiDrawFill(ctx, path, brush)
+    uiDrawFreePath(path)
+    return brush
+
+// ==================== دوال الرسم ====================
+func drawLineChart(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    sp = new_managed_uiDrawStrokeParams()
+    set_uiDrawStrokeParams_Thickness(sp, 2)
+    brush = uiNewSolidBrush(0)
+    setSolidBrush(brush,dec("0000FF"),1)  // أزرق
+    xmin = 1; xmax = 5; ymin = minVal(line_y); ymax = maxVal(line_y)
+    path = uiDrawNewPath(uiDrawFillModeWinding)
+    first = 1
+    for i = 1 to len(line_x)
+        p = toCanvas(width, height, line_x[i], xmin, xmax, line_y[i], ymin, ymax)
+        if first
+            uiDrawPathNewFigure(path, p[1], p[2])
+            first = 0
+        else
+            uiDrawPathLineTo(path, p[1], p[2])
+        ok
+    next
+    uiDrawPathEnd(path)
+    uiDrawStroke(ctx, path, brush, sp)
+    uiDrawFreePath(path)
+
+func drawBarChart(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    brush = uiNewSolidBrush(0)
+    maxV = maxVal(bar_values)
+    graphHeight = height - yoffTop - yoffBottom
+    stepX = (width - xoffLeft - xoffRight) / (len(bar_categories) + 1)
+    barWidth = 40
+    for i = 1 to len(bar_categories)
+        barHeight = (bar_values[i] / maxV) * graphHeight
+        x = xoffLeft + i * stepX - barWidth/2
+        y = height - yoffBottom - barHeight
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, x, y, barWidth, barHeight)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush,dec("0000FF"),1)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+func drawPieChart(ctx, width, height)
+    clearArea(ctx, width, height)
+    brush = uiNewSolidBrush(0)
+    centerX = width / 2
+    centerY = height / 2
+    radius = min(width, height) / 3
+    total = sum(pie_sizes)
+    start = 0
+    colors = [ dec("FF0000"), dec("00FF00"), dec("0000FF") ]  // أحمر, أخضر, أزرق
+    for i = 1 to len(pie_sizes)
+        angle = (pie_sizes[i] / total) * 2 * pi()
+        endAng = start + angle
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathNewFigureWithArc(path, centerX, centerY, radius, start, endAng, 1)
+        uiDrawPathLineTo(path, centerX, centerY)
+        uiDrawPathCloseFigure(path)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, colors[i], 1)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+        start = endAng
+    next
+
+func drawHistogram(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    data = []
+    for i = 1 to 1000 data + random()%100 next
+    nBins = 30
+    hist = list(nBins)
+    for i=1 to nBins hist[i]=0 next
+    for val in data
+        bin = floor(val / (100.0 / nBins)) + 1
+        if bin > nBins bin = nBins ok
+        hist[bin]++
+    next
+    maxFreq = maxVal(hist)
+    brush = uiNewSolidBrush(0)
+    barWidth = (width - xoffLeft - xoffRight) / nBins
+    for i = 1 to nBins
+        barHeight = (hist[i] / maxFreq) * (height - yoffTop - yoffBottom)
+        x = xoffLeft + (i-1) * barWidth
+        y = height - yoffBottom - barHeight
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, x, y, barWidth, barHeight)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, dec("009900"),1)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+func drawScatter(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    xdata = [] ; ydata = []
+    for i = 1 to 50
+        x = random()%100 / 100.0
+        y = 2*x + 1 + (random()%10 - 5)/50.0
+        xdata + x ; ydata + y
+    next
+    brush = uiNewSolidBrush(0)
+    setSolidBrush(brush, dec("FF0000"),1)
+    for i = 1 to len(xdata)
+        xc = xoffLeft + xdata[i] * (width - xoffLeft - xoffRight)
+        yc = yoffTop + (height - yoffTop - yoffBottom) * (1 - ydata[i])
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathNewFigureWithArc(path, xc, yc, 4, 0, 2*pi(), 0)
+        uiDrawPathEnd(path)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+func percentile(lst, p)
+    lst = sort(lst)
+    n = len(lst)
+    idx = (p/100.0) * (n-1) + 1
+    if floor(idx) = idx return lst[idx] ok
+    lower = lst[floor(idx)]
+    upper = lst[ceil(idx)]
+    return lower + (upper-lower)*(idx-floor(idx))
+
+func drawBoxPlot(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    categories = ["Cat1","Cat2","Cat3"]
+    data = [ [20,25,30,28,35,32,40], [50,55,48,60,52,58], [70,75,72,80,78] ]
+    brush = uiNewSolidBrush(0)
+    setSolidBrush(brush, dec("0000FF"),1)
+    boxWidth = 40
+    sp = new_managed_uiDrawStrokeParams()
+    set_uiDrawStrokeParams_Thickness(sp, 1)
+    for i = 1 to len(categories)
+        d = data[i]
+        q1 = percentile(d, 25)
+        median = percentile(d, 50)
+        q3 = percentile(d, 75)
+        iqr = q3 - q1
+        lower = q1 - 1.5*iqr ; if lower < minVal(d) lower = minVal(d) ok
+        upper = q3 + 1.5*iqr ; if upper > maxVal(d) upper = maxVal(d) ok
+        ymin = 0 ; ymax = 100
+        ylower = yoffTop + (height - yoffTop - yoffBottom) * (1 - lower/ymax)
+        yq1 = yoffTop + (height - yoffTop - yoffBottom) * (1 - q1/ymax)
+        ymedian = yoffTop + (height - yoffTop - yoffBottom) * (1 - median/ymax)
+        yq3 = yoffTop + (height - yoffTop - yoffBottom) * (1 - q3/ymax)
+        yupper = yoffTop + (height - yoffTop - yoffBottom) * (1 - upper/ymax)
+        xCenter = xoffLeft + i * (width - xoffLeft - xoffRight) / (len(categories)+1)
+        // خط عمودي
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathNewFigure(path, xCenter, ylower)
+        uiDrawPathLineTo(path, xCenter, yupper)
+        uiDrawPathEnd(path)
+        uiDrawStroke(ctx, path, brush, sp)
+        uiDrawFreePath(path)
+        // مستطيل
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, xCenter-boxWidth/2, yq3, boxWidth, yq1-yq3)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, dec("00FFFF"),0.7)  // سماوي
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+        // متوسط
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathNewFigure(path, xCenter-boxWidth/2, ymedian)
+        uiDrawPathLineTo(path, xCenter+boxWidth/2, ymedian)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, dec("00000"),1)
+        uiDrawStroke(ctx, path, brush, sp)
+        uiDrawFreePath(path)
+    next
+
+func drawViolinPlot(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    categories = ["Cat1","Cat2","Cat3"]
+    brush = solidBrushFromRGB(colorPurple, 0.5)
+    for i = 1 to len(categories)
+        xCenter = xoffLeft + i * (width - xoffLeft - xoffRight) / (len(categories)+1)
+        yCenter = height/2
+        widthViolin = 40
+        heightViolin = 150
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathNewFigureWithArc(path, xCenter, yCenter - heightViolin/2, widthViolin/2, pi()/2, 3*pi()/2, 1)
+        uiDrawPathLineTo(path, xCenter + widthViolin/2, yCenter + heightViolin/2)
+        uiDrawPathNewFigureWithArc(path, xCenter, yCenter + heightViolin/2, widthViolin/2, 3*pi()/2, pi()/2, 1)
+        uiDrawPathCloseFigure(path)
+        uiDrawPathEnd(path)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+func drawHeatmap(ctx, width, height)
+    clearArea(ctx, width, height)
+    data = []
+    for i = 1 to 10
+        row = []
+        for j = 1 to 10 row + random()%100 / 100.0 next
+        data + row
+    next
+    cellsX = 10 ; cellsY = 10
+    cellW = (width - xoffLeft - xoffRight) / cellsX
+    cellH = (height - yoffTop - yoffBottom) / cellsY
+    brush = uiNewSolidBrush(0)
+    for i = 1 to cellsX
+        for j = 1 to cellsY
+            val = data[i][j]
+           // r = val ; g = 0 ; b = 1 - val  ***
+           
+            setSolidBrush(brush,dec("FF0000"), 1)
+            x = xoffLeft + (i-1)*cellW
+            y = yoffTop + (j-1)*cellH
+            path = uiDrawNewPath(uiDrawFillModeWinding)
+            uiDrawPathAddRectangle(path, x, y, cellW, cellH)
+            uiDrawPathEnd(path)
+            uiDrawFill(ctx, path, brush)
+            uiDrawFreePath(path)
+        next
+    next
+
+func drawAreaChart(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    x = [1,2,3,4,5]
+    y1 = [10,15,25,30,35]
+    y2 = [5,10,20,25,30]
+    brush = solidBrushFromRGB(colorSkyBlue, 0.4)
+    path = uiDrawNewPath(uiDrawFillModeWinding)
+    xmin=1; xmax=5; ymin=minVal(y1+y2); ymax=maxVal(y1+y2)
+    first=1
+    for i=1 to len(x)
+        p = toCanvas(width, height, x[i], xmin, xmax, y1[i], ymin, ymax)
+        if first
+            uiDrawPathNewFigure(path, p[1], p[2])
+            first=0
+        else
+            uiDrawPathLineTo(path, p[1], p[2])
+        ok
+    next
+    for i=len(x) to 1 step -1
+        p = toCanvas(width, height, x[i], xmin, xmax, y2[i], ymin, ymax)
+        uiDrawPathLineTo(path, p[1], p[2])
+    next
+    uiDrawPathCloseFigure(path)
+    uiDrawPathEnd(path)
+    uiDrawFill(ctx, path, brush)
+    uiDrawFreePath(path)
+
+func drawRadarChart(ctx, width, height)
+    clearArea(ctx, width, height)
+    centerX = width / 2
+    centerY = height / 2
+    radius = min(width, height) / 3
+    angles = []
+    n = len(radar_labels)
+    for i = 1 to n
+        angles + (i-1) * 2*pi()/n
+    next
+    maxValRad = 5
+    brush = uiNewSolidBrush(0)
+    // مضلع
+    path = uiDrawNewPath(uiDrawFillModeWinding)
+    first=1
+    for i=1 to n
+        r = (radar_values[i] / maxValRad) * radius
+        x = centerX + r * cos(angles[i])
+        y = centerY + r * sin(angles[i])
+        if first
+            uiDrawPathNewFigure(path, x, y)
+            first=0
+        else
+            uiDrawPathLineTo(path, x, y)
+        ok
+    next
+    uiDrawPathCloseFigure(path)
+    uiDrawPathEnd(path)
+    setSolidBrush(brush, dec("FF0000"),0.3)
+    uiDrawFill(ctx, path, brush)
+    setSolidBrush(brush, dec("FF0000"),1)
+    sp = new_managed_uiDrawStrokeParams()
+    uiDrawStroke(ctx, path, brush, sp)
+    uiDrawFreePath(path)
+    // خطوط المحاور
+    for i=1 to n
+        x1 = centerX + radius * cos(angles[i])
+        y1 = centerY + radius * sin(angles[i])
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathNewFigure(path, centerX, centerY)
+        uiDrawPathLineTo(path, x1, y1)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush,dec("999999") ,1)//  0.5,0.5,0.5
+        uiDrawStroke(ctx, path, brush, sp)
+        uiDrawFreePath(path)
+    next
+
+func drawHorizontalBar(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    labels = ["Python", "Scala", "C#", "Java", "PHP"]
+    sizes = [45,10,15,30,22]
+    brush = uiNewSolidBrush(0)
+    maxSize = maxVal(sizes)
+    barHeight = 30
+    for i=1 to len(labels)
+        barWidth = (sizes[i]/maxSize) * (width - xoffLeft - xoffRight)
+        y = yoffTop + (i-1)*(barHeight+5)
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, xoffLeft, y, barWidth, barHeight)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, dec("FF9900"),1.0)  // برتقالي
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+func drawColoredBar(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    labels = ["Python","Scala","C#","Java","PHP"]
+    sizes = [45,10,15,30,22]
+    colors = [ colorRed, colorGreen, colorBlue, colorWhite , colorBlack ] // [1,1,0], [1,0.5,0]
+    brush = uiNewSolidBrush(0)
+    maxSize = maxVal(sizes)
+    barWidth = (width - xoffLeft - xoffRight) / (len(labels)*2)
+    for i=1 to len(labels)
+        barHeight = (sizes[i]/maxSize) * (height - yoffTop - yoffBottom)
+        x = xoffLeft + (i-1)*(barWidth+10)
+        y = height - yoffBottom - barHeight
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, x, y, barWidth, barHeight)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, colors[i] , 1.0)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+func drawStackedBar(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    web = stacked_web
+    ds = stacked_dataScience
+    games = stacked_games
+    labels = stacked_labels
+    maxTotal = 0
+    for i=1 to len(web)
+        total = web[i]+ds[i]+games[i]
+        if total > maxTotal maxTotal = total ok
+    next
+    brush = uiNewSolidBrush(0)
+    barWidth = 40
+    step = (width - xoffLeft - xoffRight) / (len(labels)+1)
+    for i=1 to len(labels)
+        x = xoffLeft + i*step - barWidth/2
+        yBottom = height - yoffBottom
+        // Web
+        h1 = (web[i]/maxTotal)*(height - yoffTop - yoffBottom)
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, x, yBottom-h1, barWidth, h1)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, colorBlue,1.0)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+        // Data Science
+        h2 = (ds[i]/maxTotal)*(height - yoffTop - yoffBottom)
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, x, yBottom-h1-h2, barWidth, h2)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, colorGreen,1.0)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+        // Games
+        h3 = (games[i]/maxTotal)*(height - yoffTop - yoffBottom)
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, x, yBottom-h1-h2-h3, barWidth, h3)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, colorRed,1.0)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+func drawGroupedBar(ctx, width, height)
+    clearArea(ctx, width, height)
+    drawAxes(ctx, width, height)
+    teamA = grouped_teamA
+    teamB = grouped_teamB
+    labels = grouped_labs
+    maxV = maxVal(teamA+teamB)
+    barWidth = 30
+    groupWidth = barWidth*2 + 10
+    step = (width - xoffLeft - xoffRight) / (len(labels)+1)
+    brush = uiNewSolidBrush(0)
+    for i=1 to len(labels)
+        xCenter = xoffLeft + i*step
+        // Team A
+        hA = (teamA[i]/maxV)*(height - yoffTop - yoffBottom)
+        xA = xCenter - barWidth - 5
+        yA = height - yoffBottom - hA
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, xA, yA, barWidth, hA)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, colorBlue,1.0)
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+        // Team B
+        hB = (teamB[i]/maxV)*(height - yoffTop - yoffBottom)
+        xB = xCenter + 5
+        yB = height - yoffBottom - hB
+        path = uiDrawNewPath(uiDrawFillModeWinding)
+        uiDrawPathAddRectangle(path, xB, yB, barWidth, hB)
+        uiDrawPathEnd(path)
+        setSolidBrush(brush, colorGreen ,1.0) 
+        uiDrawFill(ctx, path, brush)
+        uiDrawFreePath(path)
+    next
+
+
+// دوال الأزرار باستخدام الصيغة الصحيحة للدوال المجهولة
+func makeButton(text, plotNum)
+    btn = uiNewButton(text)
+    uiButtonOnClicked(btn, "currentPlot = " + plotNum+ "
+        uiAreaQueueRedrawAll(area)
+        "
+    )
+    return btn
+
+// معالج الرسم الرئيسي
+func handlerDraw()
+    w = uiEventAreaWidth()
+    h = uiEventAreaHeight()
+    switch currentPlot
+        case 1 drawLineChart(uiEventContext(), w, h)
+        case 2 drawBarChart(uiEventContext(), w, h)
+        case 3 drawPieChart(uiEventContext(), w, h)
+        case 4 drawHistogram(uiEventContext(), w, h)
+        case 5 drawScatter(uiEventContext(), w, h)
+        case 6 drawBoxPlot(uiEventContext(), w, h)
+        case 7 drawViolinPlot(uiEventContext(), w, h)
+        case 8 drawHeatmap(uiEventContext(), w, h)
+        case 9 drawAreaChart(uiEventContext(), w, h)
+        case 10 drawRadarChart(uiEventContext(), w, h)
+        case 11 drawHorizontalBar(uiEventContext(), w, h)
+        case 12 drawColoredBar(uiEventContext(), w, h)
+        case 13 drawStackedBar(uiEventContext(), w, h)
+        case 14 drawGroupedBar(uiEventContext(), w, h)
+    other clearArea(uiEventContext(), w, h)
+    end
+
+func main()
+    win = uiNewWindow("Ring Plot - جميع أنواع الرسوم البيانية (نسخة مصححة)", 900, 700, 1)
+    uiWindowOnClosing(win, "uiQuit()")
+    vbox = uiNewVerticalBox()
+    uiWindowSetChild(win, uiControl(vbox))
+    see "here"
+    hbox1 = uiNewHorizontalBox()
+    uiBoxAppend(vbox, uiControl(hbox1), 0)
+    uiBoxAppend(hbox1, uiControl(makeButton("Line",1)), 0)
+    uiBoxAppend(hbox1, uiControl(makeButton("Bar",2)), 0)
+    uiBoxAppend(hbox1, uiControl(makeButton("Pie",3)), 0)
+    uiBoxAppend(hbox1, uiControl(makeButton("Histogram",4)), 0)
+    uiBoxAppend(hbox1, uiControl(makeButton("Scatter",5)), 0)
+    
+    hbox2 = uiNewHorizontalBox()
+    uiBoxAppend(vbox, uiControl(hbox2), 0)
+    uiBoxAppend(hbox2, uiControl(makeButton("Box",6)), 0)
+    uiBoxAppend(hbox2, uiControl(makeButton("Violin",7)), 0)
+    uiBoxAppend(hbox2, uiControl(makeButton("Heatmap",8)), 0)
+    uiBoxAppend(hbox2, uiControl(makeButton("Area",9)), 0)
+    uiBoxAppend(hbox2, uiControl(makeButton("Radar",10)), 0)
+    
+    hbox3 = uiNewHorizontalBox()
+    uiBoxAppend(vbox, uiControl(hbox3), 0)
+    uiBoxAppend(hbox3, uiControl(makeButton("Horizontal Bar",11)), 0)
+    uiBoxAppend(hbox3, uiControl(makeButton("Colored Bar",12)), 0)
+    uiBoxAppend(hbox3, uiControl(makeButton("Stacked Bar",13)), 0)
+    uiBoxAppend(hbox3, uiControl(makeButton("Grouped Bar",14)), 0)
+    
+    handler = uiNewAreaHandler("handlerDraw()", "", "", "", "")
+    area = uiNewArea(handler)
+    uiBoxAppend(vbox, uiControl(area), 1)
+    
+    uiControlShow(uiControl(win))
+    uiMain()
+
+

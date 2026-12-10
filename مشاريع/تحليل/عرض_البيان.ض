@@ -1,0 +1,59 @@
+
+دالة دائرة_ويب(البيانات,الشاشة)
+load "weblib.ring"
+
+الموظفين = [
+    ["البشرية", 20],
+    ["الرقمية", 35],
+    ["البيع", 25],
+    ["المالية", 20]
+]
+
+ويب = "
+<canvas id='chart' width='400' height='400'></canvas>
+
+<script>
+var canvas = document.getElementById('chart');
+var ctx = canvas.getContext('2d');
+
+var data = [20,35,25,20];
+var colors = ['red','blue','green','orange'];
+
+var total = data.reduce((a,b)=>a+b,0);
+var start = 0;
+
+for(var i=0;i<data.length;i++) {
+    var slice = data[i]/total * 2*Math.PI;
+
+    ctx.beginPath();
+    ctx.moveTo(200,200);
+    ctx.arc(200,200,150,start,start+slice);
+    ctx.closePath();
+    ctx.fillStyle = colors[i];
+    ctx.fill();
+
+    start += slice;
+}
+</script>
+"
+
+مرر ويب
+تمام
+
+دالة دائرة_مظهر(البيانات,الشاشة )
+
+ p = أعمل qpainter(الشاشة)
+
+        p.setbrush(color(255,0,0))
+        p.drawpie(100,100,300,300,0,20*16*3.6)
+
+        p.setbrush(color(0,0,255))
+        p.drawpie(100,100,300,300,20*16*3.6,35*16*3.6)
+
+        p.end()
+
+تمام
+
+دالة دائرة(البيانات)
+
+تمام

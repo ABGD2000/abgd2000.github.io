@@ -1,0 +1,52 @@
+revenue,units,flavor,date,sale_id
+24.5,7,Vanilla Bee,7/6/2026,1
+33.75,9,Chocolate,7/6/2026,2
+21,6,Strawberry,7/6/2026,3
+64,16,Mint Chip,7/6/2026,4
+21.25,5,Mango So,7/6/2026,5
+49.5,11,Salted Car,7/6/2026,6
+33.75,9,Cookies &,7/6/2026,7
+24.5,7,Vanilla Bee,7/7/2026,8
+33.75,9,Chocolate,7/7/2026,9
+24.5,7,Strawberry,7/7/2026,10
+56,14,Mint Chip,7/7/2026,11
+38.25,9,Mango So,7/7/2026,12
+76.5,17,Salted Car,7/7/2026,13
+33.75,9,Cookies &,7/7/2026,14
+17.5,5,Vanilla Bee,7/8/2026,15
+22.5,6,Chocolate,7/8/2026,16
+24.5,7,Strawberry,7/8/2026,17
+68,17,Mint Chip,7/8/2026,18
+25.5,6,Mango So,7/8/2026,19
+67.5,15,Salted Car,7/8/2026,20
+37.5,10,Cookies &,7/8/2026,21
+10.5,3,Vanilla Bee,7/9/2026,22
+33.75,9,Chocolate,7/9/2026,23
+28,8,Strawberry,7/9/2026,24
+64,16,Mint Chip,7/9/2026,25
+24.5,1,Strawberry,11/7/2026,10
+56,14,Mint Chip,7/7/2026,11
+38.25,9,Mango Sor,7/7/2026,12
+76.5,17,Salted Car,7/7/2026,13
+33.75,9,Cookies &,7/7/2026,14
+17.5,5,Vanilla Bee,7/8/2026,15
+22.5,6,Chocolate,7/8/2026,16
+24.5,7,Strawberry,7/8/2026,17
+68,17,Mint Chip,7/8/2026,18
+25.5,6,Mango Sor,7/8/2026,19
+67.5,15,Salted Car,7/8/2026,20
+37.5,10,Cookies &,7/8/2026,21
+10.5,3,Vanilla Bee,7/9/2026,22
+33.75,9,Chocolate,7/9/2026,23
+28,8,Strawberry,7/9/2026,24
+64,16,Mint Chip,7/9/2026,25
+21.25,5,Mango Sor,7/9/2026,26
+76.5,17,Salted Car,7/9/2026,27
+33.75,9,Cookies &,7/9/2026,28
+35,10,Vanilla Bee,########,29
+22.5,6,Chocolate,########,30
+28,8,Strawberry,########,31
+36,9,Mint Chip,########,32
+4.25,1,Mango Sor,########,33
+63,14,Salted Car,########,34
+22.5,6,Cookies &,########,35
