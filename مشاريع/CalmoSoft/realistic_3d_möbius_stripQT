@@ -1,0 +1,155 @@
+# Author: Gal Zsolt (CalmoSoft)
+# Fixed with stable qPainterPath for flawless 3D rendering
+load "guilib.ring"
+load "stdlibcore.ring" 
+
+new qApp {
+    win1 = new qWidget() {
+        setWindowTitle("Realistic 3D Möbius Strip - CalmoSoft")
+        resize(800, 800)
+
+        label1 = new qLabel(win1) {
+            setFixedSize(800, 800)
+            setStyleSheet("background-color: #1a1a1a;") # Premium dark background
+        }
+
+        show()
+        drawMobius()
+    }
+    exec()
+}
+
+func drawMobius
+    canvas = new qPixmap2(800, 800)
+    canvas.fill(new qColor() { setRGB(26, 26, 26, 255) }) 
+    
+    painter = new qPainter() 
+    painter.begin(canvas)
+    painter.setRenderHint(1, true) # Antialiasing for smooth edges
+
+    radius = 190 
+    half_width = 65  
+    step_size = 2      # Optimized step size for smooth yet fast rendering
+    
+    polygons = []
+    
+    # STEP 1: Calculate and project 3D mathematical points
+    for u = 0 to 360 - step_size step step_size
+        rad_u1 = u * 3.14159265 / 180
+        rad_u2 = (u + step_size) * 3.14159265 / 180
+        
+        v1 = -half_width
+        v2 = half_width
+        
+        # Coordinates of the first pair of points (u1)
+        x1 = (radius + v1 * cos(rad_u1 / 2)) * cos(rad_u1)
+        y1 = (radius + v1 * cos(rad_u1 / 2)) * sin(rad_u1)
+        z1 = v1 * sin(rad_u1 / 2)
+        
+        x2 = (radius + v2 * cos(rad_u1 / 2)) * cos(rad_u1)
+        y2 = (radius + v2 * cos(rad_u1 / 2)) * sin(rad_u1)
+        z2 = v2 * sin(rad_u1 / 2)
+
+        # Coordinates of the second pair of points (u2)
+        x3 = (radius + v2 * cos(rad_u2 / 2)) * cos(rad_u2)
+        y3 = (radius + v2 * cos(rad_u2 / 2)) * sin(rad_u2)
+        z3 = v2 * sin(rad_u2 / 2)
+        
+        x4 = (radius + v1 * cos(rad_u2 / 2)) * cos(rad_u2)
+        y4 = (radius + v1 * cos(rad_u2 / 2)) * sin(rad_u2)
+        z4 = v1 * sin(rad_u2 / 2)
+
+        # 3D tilt transformation (Rotation around X and Y axes)
+        rotX = 55 * 3.14159265 / 180
+        rotY = 35 * 3.14159265 / 180
+
+        ty1 = y1 * cos(rotX) - z1 * sin(rotX)   tz1 = y1 * sin(rotX) + z1 * cos(rotX)
+        tx1 = x1 * cos(rotY) + tz1 * sin(rotY)  final_z1 = -x1 * sin(rotY) + tz1 * cos(rotY)
+
+        ty2 = y2 * cos(rotX) - z2 * sin(rotX)   tz2 = y2 * sin(rotX) + z2 * cos(rotX)
+        tx2 = x2 * cos(rotY) + tz2 * sin(rotY)  final_z2 = -x2 * sin(rotY) + tz2 * cos(rotY)
+
+        ty3 = y3 * cos(rotX) - z3 * sin(rotX)   tz3 = y3 * sin(rotX) + z3 * cos(rotX)
+        tx3 = x3 * cos(rotY) + tz3 * sin(rotY)  final_z3 = -x3 * sin(rotY) + tz3 * cos(rotY)
+
+        ty4 = y4 * cos(rotX) - z4 * sin(rotX)   tz4 = y4 * sin(rotX) + z4 * cos(rotX)
+        tx4 = x4 * cos(rotY) + tz4 * sin(rotY)  final_z4 = -x4 * sin(rotY) + tz4 * cos(rotY)
+
+        # Average Z depth for correct occlusion sorting
+        avg_z = (final_z1 + final_z2 + final_z3 + final_z4) / 4.0
+
+        # 2D Screen coordinates (Centered on window)
+        px1 = 400 + tx1   py1 = 400 + ty1
+        px2 = 400 + tx2   py2 = 400 + ty2
+        px3 = 400 + tx3   py3 = 400 + ty3
+        px4 = 400 + tx4   py4 = 400 + ty4
+
+        # Calculate surface normal vectors for realistic shading
+        nx = cos(rad_u1) * cos(rad_u1 / 2)
+        ny = sin(rad_u1) * cos(rad_u1 / 2)
+        nz = sin(rad_u1 / 2)
+        
+        # Light source coming from top and front
+        dot = (nx * 0.3) + (ny * 0.5) + (nz * 0.8)
+        if dot < 0 dot = -dot end
+        intensity = 0.25 + (0.75 * dot)
+
+        # Save data to depth-sorting list
+        add(polygons, [avg_z, px1, py1, px2, py2, px3, py3, px4, py4, intensity, u])
+    next
+
+    # STEP 2: Custom multi-dimensional array sorting (Bubble Sort) for flawless 3D occlusion
+    n = len(polygons)
+    for i = 1 to n
+        for j = 1 to n - i
+            if polygons[j][1] > polygons[j+1][1]
+                temp = polygons[j]
+                polygons[j] = polygons[j+1]
+                polygons[j+1] = temp
+            ok
+        next
+    next
+
+    # STEP 3: Render from back to front using stable qPainterPath
+    for i = 1 to len(polygons)
+        poly = polygons[i]
+        p_in = poly[10] # Intensity (Corrected from poly to poly[10])
+        p_u  = poly[11] # Current angle (Corrected from poly to poly[11])
+
+        # Metallic gradient (Blending from Elegant Gold to Royal Blue)
+        factor = (p_u / 360.0)
+        r_base = 240 * (1 - factor) + 30 * factor
+        g_base = 150 * (1 - factor) + 95 * factor
+        b_base = 50 * (1 - factor) + 230 * factor
+
+        r_color = castToInt(r_base * p_in)
+        g_color = castToInt(g_base * p_in)
+        b_color = castToInt(b_base * p_in)
+
+        # Qt Color, Brush, and Pen configurations
+        colorObj = new qColor() { setRGB(r_color, g_color, b_color, 255) }
+        brush = new qBrush() { setStyle(1) setColor(colorObj) }
+        
+        # Subtle, slightly darker border for realistic wireframe/depth definition
+        penColor = new qColor() { setRGB(castToInt(r_color*0.85), castToInt(g_color*0.85), castToInt(b_color*0.85), 255) }
+        pen = new qPen() { setWidth(1) setColor(penColor) }
+
+        painter.setPen(pen)
+        painter.setBrush(brush)
+
+        # Construct closed geometry with qPainterPath
+        path = new qPainterPath()
+        path.moveTo(poly[2], poly[3])   # Point 1 (Corrected from poly to poly[2], poly[3])
+        path.lineTo(poly[4], poly[5])   # Point 2 (Corrected from poly to poly[4], poly[5])
+        path.lineTo(poly[6], poly[7])   # Point 3 (Corrected from poly to poly[6], poly[7])
+        path.lineTo(poly[8], poly[9])   # Point 4 (Corrected from poly to poly[8], poly[9])
+        path.closeSubpath()             # Close shape
+
+        painter.drawPath(path)
+    next
+    
+    painter.endpaint()
+    label1.setPixmap(canvas)
+
+func castToInt val
+    return floor(val)

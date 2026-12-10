@@ -1,0 +1,138 @@
+load "raylib.ring"
+
+func main
+    # GUI window initialization
+    screen_width  = 800
+    screen_height = 600
+    InitWindow(screen_width, screen_height, "RingRayLib - Custom 3D Torus")
+    SetTargetFPS(60)
+
+    # Torus mathematical parameters (Major and minor radii)
+    R_major = 3.0  # Total radius of the torus (from center to tube center)
+    r_minor = 1.0  # Radius of the tube thickness
+
+    # Resolution (Number of lines forming the torus for detail)
+    # Note: 24x24 resolution is ideal and smooth for RingRayLib performance
+    segments_u = 24  # Around the major ring
+    segments_v = 24  # Around the tube cross-section
+
+    # Animation variable for the rotation
+    angle_offset = 0.0
+
+    # Setting up colors with the RAYLibColor function
+    background_color = RAYLibColor(18, 18, 28, 255)   # Dark blue GUI background
+    line_color       = RAYLibColor(245, 150, 50, 255) # Bright gold/orange 3D wireframe
+
+    # Static 3D Camera settings
+    camera = Camera3D( 
+        0.0, 7.0, 9.0,     # Camera position (looking down from above)
+        0.0, 0.0, 0.0,     # Focus point (The center of the torus)
+        0.0, 1.0, 0.0,     # Up vector (Y axis)
+        45.0,              # Field of View (FOV)
+        CAMERA_PERSPECTIVE  # Perspective projection mode
+    )
+
+    # Main rendering loop
+    while !WindowShouldClose()
+        # Increment rotation angle over time
+        angle_offset = angle_offset + 0.02
+
+        BeginDrawing()
+            ClearBackground(background_color)
+
+            # Start 3D graphics mode
+            BeginMode3D(camera)
+                
+                # Safety grid under the torus for a sense of spatial depth
+                DrawGrid(10, 1.0)
+
+                # --- 3D TORUS MATHEMATICAL GENERATION AND RENDERING ---
+                # Two nested loops based on the parametric equation
+                for u = 0 to segments_u - 1
+                    # First angle (u) in radians
+                    phi1 = (u * 2 * 3.14159) / segments_u
+                    phi2 = ((u + 1) * 2 * 3.14159) / segments_u
+
+                    for v = 0 to segments_v - 1
+                        # Second angle (v) in radians
+                        theta1 = (v * 2 * 3.14159) / segments_v
+                        theta2 = ((v + 1) * 2 * 3.14159) / segments_v
+
+                        # Calculate points in 3D space using the Torus equation
+                        # p11, p12, p21 points are adjacent corners of the mesh grid
+                        
+                        # Point 1 (u, v)
+                        x11 = (R_major + r_minor * cos(theta1)) * cos(phi1)
+                        y11 = r_minor * sin(theta1)
+                        z11 = (R_major + r_minor * cos(theta1)) * sin(phi1)
+
+                        # Point 2 (u+1, v) - neighbor along the main ring
+                        x21 = (R_major + r_minor * cos(theta1)) * cos(phi2)
+                        y21 = r_minor * sin(theta1)
+                        z21 = (R_major + r_minor * cos(theta1)) * sin(phi2)
+
+                        # Point 3 (u, v+1) - neighbor along the tube cross-section
+                        x12 = (R_major + r_minor * cos(theta2)) * cos(phi1)
+                        y12 = r_minor * sin(theta2)
+                        z12 = (R_major + r_minor * cos(theta2)) * sin(phi1)
+
+                        # --- 3D ROTATION VIA MATHEMATICAL TRANSFORMATION ---
+                        # Since rlRotatef is bypassed, coordinates are rotated manually here around X and Y axes
+                        
+                        # Rotation around X axis (angle = angle_offset)
+                        cosX = cos(angle_offset)
+                        sinX = sin(angle_offset)
+
+                        # Rotate p11 around X
+                        y11_r = y11*cosX - z11*sinX
+                        z11_r = y11*sinX + z11*cosX
+                        # Rotate p21 around X
+                        y21_r = y21*cosX - z21*sinX
+                        z21_r = y21*sinX + z21*cosX
+                        # Rotate p12 around X
+                        y12_r = y12*cosX - z12*sinX
+                        z12_r = y12*sinX + z12*cosX
+
+                        # Rotation around Y axis (angle = angle_offset * 0.5 for a complex tumbling effect)
+                        cosY = cos(angle_offset * 0.5)
+                        sinY = sin(angle_offset * 0.5)
+
+                        # Calculating final 3D positions after X and Y rotations
+                        # Point 1
+                        fx11 = x11*cosY + z11_r*sinY
+                        fy11 = y11_r
+                        fz11 = -x11*sinY + z11_r*cosY
+
+                        # Point 2
+                        fx21 = x21*cosY + z21_r*sinY
+                        fy21 = y21_r
+                        fz21 = -x21*sinY + z21_r*cosY
+
+                        # Point 3
+                        fx12 = x12*cosY + z12_r*sinY
+                        fy12 = y12_r
+                        fz12 = -x12*sinY + z12_r*cosY
+
+                        # Create vectors for rendering
+                        v11 = Vector3(fx11, fy11, fz11)
+                        v21 = Vector3(fx21, fy21, fz21)
+                        v12 = Vector3(fx12, fy12, fz12)
+
+                        # Draw the 3D grid lines (realistic wireframe 3D structure)
+                        DrawLine3D(v11, v21, line_color)
+                        DrawLine3D(v11, v12, line_color)
+                    next
+                next
+
+            EndMode3D()
+
+            # 2D GUI information overlay
+            DrawText("3D Torus Mathematical Rendering", 20, 20, 20, WHITE)
+            DrawText("Solution: Custom Parametric 3D Wireframe", 20, 50, 15, LIGHTGRAY)
+            DrawFPS(screen_width - 100, 20)
+
+        EndDrawing()
+    end
+
+    # Close window and clean up resources
+    CloseWindow()

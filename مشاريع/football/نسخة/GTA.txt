@@ -1,0 +1,912 @@
+# ============================================================
+# GTA-Style Prototype - Ring + OpenGL
+# 3D open world with vehicles, police, and missions
+# Controls: WASD move, E enter/exit vehicle, Space shoot
+#           2/3 switch 2D/3D, F1/F3 save, F2/F4 load
+# ============================================================
+
+load "opengl.ring"
+
+# ================== الثوابت ==================
+WIN_W = 1024
+WIN_H = 768
+GROUND_SIZE = 40
+MAX_NPCS = 20
+
+# ================== كلاس السيارة ==================
+class Vehicle
+    x = 0.0
+    z = 0.0          # y ثابتة (الأرض)
+    y = 0.2
+    angle = 0.0      # اتجاه السيارة (بالراديان)
+    speed = 0.0
+    maxSpeed = 0.15
+    acceleration = 0.005
+    braking = 0.01
+    turnSpeed = 0.03
+    colorR = 1.0
+    colorG = 0.0
+    colorB = 0.0
+
+    func init x, z, angle
+        this.x = x
+        this.z = z
+        this.angle = angle
+    ok
+
+    func update forward, turn
+        if forward = 1
+            this.speed += this.acceleration
+            if this.speed > this.maxSpeed
+                this.speed = this.maxSpeed
+            ok
+        elif forward = -1
+            this.speed -= this.braking
+            if this.speed < -this.maxSpeed/2
+                this.speed = -this.maxSpeed/2
+            ok
+        else
+            # احتكاك
+            if this.speed > 0.001
+                this.speed -= 0.002
+            elif this.speed < -0.001
+                this.speed += 0.002
+            else
+                this.speed = 0
+            ok
+        ok
+        this.angle += turn * this.turnSpeed * (1 + abs(this.speed)*2)
+        this.x += sin(this.angle) * this.speed
+        this.z += cos(this.angle) * this.speed
+        # حدود الأرض
+        if this.x > GROUND_SIZE/2 - 1 this.x = GROUND_SIZE/2 - 1 ok
+        if this.x < -GROUND_SIZE/2 + 1 this.x = -GROUND_SIZE/2 + 1 ok
+        if this.z > GROUND_SIZE/2 - 1 this.z = GROUND_SIZE/2 - 1 ok
+        if this.z < -GROUND_SIZE/2 + 1 this.z = -GROUND_SIZE/2 + 1 ok
+    ok
+end
+
+# ================== كلاس الشخصية ==================
+class Player
+    x = 0.0
+    z = 0.0
+    y = 0.1
+    angle = 0.0      # اتجاه النظر
+    speed = 0.0
+    maxSpeed = 0.08
+    inVehicle = false
+    vehicleRef = nil
+    health = 100
+    wanted = 0       # مستوى المطلوب (0-5)
+
+    func init x, z
+        this.x = x
+        this.z = z
+    ok
+
+    func walk forward, turn
+        if this.inVehicle
+            # القيادة
+            this.vehicleRef.update(forward, turn)
+            # تحديث موقع اللاعب ليتوافق مع السيارة
+            this.x = this.vehicleRef.x
+            this.z = this.vehicleRef.z
+            this.angle = this.vehicleRef.angle
+        else
+            # مشي
+            if forward = 1
+                this.speed += 0.002
+                if this.speed > this.maxSpeed this.speed = this.maxSpeed ok
+            elif forward = -1
+                this.speed -= 0.002
+                if this.speed < -this.maxSpeed/2 this.speed = -this.maxSpeed/2 ok
+            else
+                if this.speed > 0.001
+                    this.speed -= 0.003
+                elif this.speed < -0.001
+                    this.speed += 0.003
+                else
+                    this.speed = 0
+                ok
+            ok
+            this.angle += turn * 0.04
+            this.x += sin(this.angle) * this.speed
+            this.z += cos(this.angle) * this.speed
+            # حدود
+            if this.x > GROUND_SIZE/2 - 0.5 this.x = GROUND_SIZE/2 - 0.5 ok
+            if this.x < -GROUND_SIZE/2 + 0.5 this.x = -GROUND_SIZE/2 + 0.5 ok
+            if this.z > GROUND_SIZE/2 - 0.5 this.z = GROUND_SIZE/2 - 0.5 ok
+        ok
+    ok
+
+    func enterVehicle vehicle
+        if not this.inVehicle and vehicle != nil
+            this.inVehicle = true
+            this.vehicleRef = vehicle
+            this.x = vehicle.x
+            this.z = vehicle.z
+            this.angle = vehicle.angle
+        ok
+    ok
+
+    func exitVehicle
+        if this.inVehicle
+            this.inVehicle = false
+            this.vehicleRef = nil
+            this.speed = 0
+        ok
+    ok
+end
+
+# ================== كلاس الشرطي (NPC) ==================
+class NPC
+    x = 0.0
+    z = 0.0
+    y = 0.1
+    type = "police"   # أو "civilian"
+    speed = 0.03
+    targetX = 0.0
+    targetZ = 0.0
+    active = false    # هل يطارد؟
+
+    func init x, z, type
+        this.x = x
+        this.z = z
+        this.type = type
+        this.active = false
+    ok
+
+    func chase targetX, targetZ
+        this.targetX = targetX
+        this.targetZ = targetZ
+        this.active = true
+    ok
+
+    func update
+        if this.active
+            dx = this.targetX - this.x
+            dz = this.targetZ - this.z
+            dist = sqrt(dx*dx + dz*dz)
+            if dist > 0.5
+                this.x += (dx / dist) * this.speed
+                this.z += (dz / dist) * this.speed
+            ok
+        ok
+    ok
+end
+
+# ================== كلاس المهمة ==================
+class Mission
+    name
+    description
+    targetX
+    targetZ
+    reward
+    completed = false
+    active = false
+
+    func init name, desc, x, z, reward
+        this.name = name
+        this.description = desc
+        this.targetX = x
+        this.targetZ = z
+        this.reward = reward
+    ok
+end
+
+# ================== كلاس اللعبة الرئيسي ==================
+class Game
+    # نافذة
+    winW = WIN_W
+    winH = WIN_H
+    mode = "3d"          # 2d أو 3d
+
+    # اللاعب
+    player = Player(0,0)
+
+    # السيارات
+    vehicles = []
+    currentVehicle = nil
+
+    # الشخصيات غير القابلة للعب (الشرطة)
+    npcs = []
+
+    # المهام
+    missions = []
+    currentMission = 0
+
+    # القوائم العامة
+    buildings = []       # [x, z, w, d, h]
+    bullets = []         # [x, z, angle, speed]
+    explosions = []
+    smokes = []
+    stars = []
+
+    # مؤقتات
+    policeSpawnTimer = 0
+    policeSpawnDelay = 200
+
+    # الاقتصاد
+    score = 0
+    credits = 200
+
+    # الكاميرا
+    cameraDist = 5.0
+    cameraHeight = 3.0
+
+    # نظام الحفظ
+    activeSlot = 1
+    slotMessage = ""
+    slotMessageTimer = 0
+
+    # متغيرات الإدخال
+    moveForward = 0
+    turn = 0
+
+    func init
+        random()
+        this.initWorld()
+        this.initVehicles()
+        this.initNPCs()
+        this.initMissions()
+        this.initStars()
+    ok
+
+    func initWorld
+        # بناء بسيط: أرض ومباني
+        for i = 1 to 15
+            x = randomRange(-GROUND_SIZE/2+2, GROUND_SIZE/2-2)
+            z = randomRange(-GROUND_SIZE/2+2, GROUND_SIZE/2-2)
+            w = randomRange(1,3)
+            d = randomRange(1,3)
+            h = randomRange(1,4)
+            # تجنب تداخل المباني مع نقطة البداية
+            if abs(x) < 3 and abs(z) < 3
+                loop
+            ok
+            add(this.buildings, [x, z, w, d, h])
+        next
+    ok
+
+    func initVehicles
+        # سيارة واحدة بالقرب من اللاعب
+        v = Vehicle(2, 3, 0.5)
+        add(this.vehicles, v)
+        this.currentVehicle = v
+    ok
+
+    func initNPCs
+        # شرطيان في أماكن عشوائية
+        for i = 1 to 3
+            x = randomRange(-GROUND_SIZE/2+2, GROUND_SIZE/2-2)
+            z = randomRange(-GROUND_SIZE/2+2, GROUND_SIZE/2-2)
+            npc = NPC(x, z, "police")
+            add(this.npcs, npc)
+        next
+    ok
+
+    func initMissions
+        m1 = Mission("First Task", "Go to the market", -5, -5, 50)
+        m2 = Mission("Second Task", "Visit the tower", 6, 4, 80)
+        add(this.missions, m1)
+        add(this.missions, m2)
+        # تفعيل المهمة الأولى
+        this.missions[1].active = true
+        this.currentMission = 1
+    ok
+
+    func initStars
+        for i = 1 to 300
+            star = []
+            star[1] = randomRange(-50, 50)
+            star[2] = randomRange(-50, 50)
+            star[3] = randomRange(-100, -20)
+            star[4] = randomRange(0.5, 2.0)
+            add(this.stars, star)
+        next
+    ok
+
+    # ================== دوال الرسم ==================
+    func drawGround
+        glColor3f(0.2, 0.4, 0.2)
+        glBegin(GL_QUADS)
+            glVertex3f(-GROUND_SIZE/2, 0, -GROUND_SIZE/2)
+            glVertex3f( GROUND_SIZE/2, 0, -GROUND_SIZE/2)
+            glVertex3f( GROUND_SIZE/2, 0,  GROUND_SIZE/2)
+            glVertex3f(-GROUND_SIZE/2, 0,  GROUND_SIZE/2)
+        glEnd()
+        # شبكة طرق بسيطة
+        glColor3f(0.5,0.5,0.5)
+        for i = -GROUND_SIZE/2 to GROUND_SIZE/2 step 2
+            glBegin(GL_LINES)
+                glVertex3f(i, 0.01, -GROUND_SIZE/2)
+                glVertex3f(i, 0.01,  GROUND_SIZE/2)
+            glEnd()
+            glBegin(GL_LINES)
+                glVertex3f(-GROUND_SIZE/2, 0.01, i)
+                glVertex3f( GROUND_SIZE/2, 0.01, i)
+            glEnd()
+        next
+    ok
+
+    func drawBuildings
+        for b in this.buildings
+            x = b[1]; z = b[2]; w = b[3]; d = b[4]; h = b[5]
+            glColor3f(0.6,0.6,0.6)
+            glBegin(GL_QUADS)
+                # واجهات المبنى (مكعب)
+                # أمام
+                glVertex3f(x-w/2, 0, z+d/2)
+                glVertex3f(x+w/2, 0, z+d/2)
+                glVertex3f(x+w/2, h, z+d/2)
+                glVertex3f(x-w/2, h, z+d/2)
+                # خلف
+                glVertex3f(x-w/2, 0, z-d/2)
+                glVertex3f(x+w/2, 0, z-d/2)
+                glVertex3f(x+w/2, h, z-d/2)
+                glVertex3f(x-w/2, h, z-d/2)
+                # يمين
+                glVertex3f(x+w/2, 0, z-d/2)
+                glVertex3f(x+w/2, 0, z+d/2)
+                glVertex3f(x+w/2, h, z+d/2)
+                glVertex3f(x+w/2, h, z-d/2)
+                # يسار
+                glVertex3f(x-w/2, 0, z-d/2)
+                glVertex3f(x-w/2, 0, z+d/2)
+                glVertex3f(x-w/2, h, z+d/2)
+                glVertex3f(x-w/2, h, z-d/2)
+                # سقف
+                glVertex3f(x-w/2, h, z-d/2)
+                glVertex3f(x+w/2, h, z-d/2)
+                glVertex3f(x+w/2, h, z+d/2)
+                glVertex3f(x-w/2, h, z+d/2)
+            glEnd()
+        next
+    ok
+
+    func drawVehicle v
+        glColor3f(v.colorR, v.colorG, v.colorB)
+        glPushMatrix()
+            glTranslatef(v.x, v.y, v.z)
+            glRotatef(180 - v.angle * 180 / 3.14159, 0, 1, 0)
+            # جسم السيارة (مكعب)
+            glScalef(1.2, 0.3, 0.6)
+            glutSolidCube(1)
+        glPopMatrix()
+        # عجلات (دوائر صغيرة)
+        glColor3f(0,0,0)
+        glPushMatrix()
+            glTranslatef(v.x-0.5, v.y-0.1, v.z-0.4)
+            glutSolidSphere(0.15, 8,8)
+            glTranslatef(0,0,0.8)
+            glutSolidSphere(0.15, 8,8)
+            glTranslatef(1.0,0,0)
+            glutSolidSphere(0.15, 8,8)
+            glTranslatef(0,0,-0.8)
+            glutSolidSphere(0.15, 8,8)
+        glPopMatrix()
+    ok
+
+    func drawPlayer
+        if this.player.inVehicle
+            # اللاعب داخل السيارة (نرسمه شفافاً أو صغيراً)
+            glColor3f(1,1,0)
+            glPushMatrix()
+                glTranslatef(this.player.x, this.player.y+0.3, this.player.z)
+                glutSolidSphere(0.2, 8,8)
+            glPopMatrix()
+        else
+            glColor3f(0,1,0)
+            glPushMatrix()
+                glTranslatef(this.player.x, this.player.y, this.player.z)
+                glRotatef(180 - this.player.angle * 180 / 3.14159, 0, 1, 0)
+                glutSolidCone(0.25, 0.5, 8,8)
+            glPopMatrix()
+        ok
+    ok
+
+    func drawNPC npc
+        if npc.type = "police"
+            glColor3f(0,0,1)
+        else
+            glColor3f(0.8,0.8,0.8)
+        ok
+        glPushMatrix()
+            glTranslatef(npc.x, npc.y, npc.z)
+            glutSolidSphere(0.2, 8,8)
+        glPopMatrix()
+    ok
+
+    func drawMissionMarker
+        if this.currentMission <= len(this.missions)
+            m = this.missions[this.currentMission]
+            if m.active and not m.completed
+                glColor3f(1,1,0)
+                glPushMatrix()
+                    glTranslatef(m.targetX, 0.5, m.targetZ)
+                    glutSolidCone(0.3, 0.8, 8,8)
+                glPopMatrix()
+                # نص المسافة (سيتم عرضه في HUD)
+            ok
+        ok
+    ok
+
+    func drawBullets
+        glColor3f(1,0.5,0)
+        for bullet in this.bullets
+            glPushMatrix()
+                glTranslatef(bullet[1], 0.1, bullet[2])
+                glutSolidSphere(0.08, 6,6)
+            glPopMatrix()
+        next
+    ok
+
+    func drawExplosions
+        for exp in this.explosions
+            life = exp[4]
+            glColor3f(1,0.5,0)
+            glPushMatrix()
+                glTranslatef(exp[1], 0.1, exp[2])
+                glutSolidSphere(life * 0.3, 6,6)
+            glPopMatrix()
+        next
+    ok
+
+    func drawSmokes
+        for smoke in this.smokes
+            life = smoke[4]
+            glColor3f(0.3,0.3,0.3)
+            glPushMatrix()
+                glTranslatef(smoke[1], 0.1, smoke[2])
+                glutSolidSphere(life * 0.1, 4,4)
+            glPopMatrix()
+        next
+    ok
+
+    func drawStars
+        glColor3f(1,1,1)
+        for star in this.stars
+            glPointSize(star[4])
+            glBegin(GL_POINTS)
+                glVertex3f(star[1], star[2], star[3])
+            glEnd()
+        next
+    ok
+
+    # ================== HUD ==================
+    func drawText x, y, text
+        glRasterPos2f(x, y)
+        for i = 1 to len(text)
+            glutBitmapCharacter(GLUT_BITMAP_HELVETICA_18, char(text[i]))
+        next
+    ok
+
+    func drawHUD
+        glMatrixMode(GL_PROJECTION)
+        glPushMatrix()
+        glLoadIdentity()
+        gluOrtho2D(0, this.winW, 0, this.winH)
+        glMatrixMode(GL_MODELVIEW)
+        glPushMatrix()
+        glLoadIdentity()
+
+        glColor3f(1,1,1)
+        this.drawText(10, this.winH-30, "Score: " + this.score)
+        this.drawText(10, this.winH-60, "Credits: " + this.credits)
+        this.drawText(10, this.winH-90, "Health: " + this.player.health)
+        this.drawText(10, this.winH-120, "Wanted: " + this.player.wanted)
+
+        # معلومات المهمة
+        if this.currentMission <= len(this.missions)
+            m = this.missions[this.currentMission]
+            if m.active and not m.completed
+                this.drawText(10, this.winH-180, "Mission: " + m.name)
+                # المسافة إلى الهدف
+                dx = m.targetX - this.player.x
+                dz = m.targetZ - this.player.z
+                dist = sqrt(dx*dx + dz*dz)
+                this.drawText(10, this.winH-210, "Distance: " + floor(dist))
+            elif m.completed
+                this.drawText(10, this.winH-180, "Mission Complete!")
+            ok
+        ok
+
+        # رسالة النظام
+        if this.slotMessageTimer > 0
+            glColor3f(1,1,0)
+            this.drawText(this.winW/2-100, this.winH/2, this.slotMessage)
+            this.slotMessageTimer -= 1
+        ok
+
+        glMatrixMode(GL_PROJECTION)
+        glPopMatrix()
+        glMatrixMode(GL_MODELVIEW)
+        glPopMatrix()
+    ok
+
+    # ================== العرض ==================
+    func display
+        glClearColor(0.1,0.1,0.15,1)
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+
+        if this.mode = "2d"
+            this.render2D()
+        else
+            this.render3D()
+        ok
+
+        this.drawHUD()
+        glutSwapBuffers()
+    ok
+
+    func render3D
+        glMatrixMode(GL_PROJECTION)
+        glLoadIdentity()
+        gluPerspective(60, this.winW/this.winH, 0.1, 200)
+
+        glMatrixMode(GL_MODELVIEW)
+        glLoadIdentity()
+
+        # كاميرا تتبع اللاعب (أو السيارة)
+        targetX = this.player.x
+        targetZ = this.player.z
+        if this.player.inVehicle and this.player.vehicleRef != nil
+            # الكاميرا خلف السيارة
+            v = this.player.vehicleRef
+            eyeX = v.x - sin(v.angle) * this.cameraDist
+            eyeZ = v.z - cos(v.angle) * this.cameraDist
+            eyeY = 2.0
+            gluLookAt(eyeX, eyeY, eyeZ, v.x, 0.5, v.z, 0,1,0)
+        else
+            # كاميرا خلف اللاعب
+            eyeX = this.player.x - sin(this.player.angle) * this.cameraDist
+            eyeZ = this.player.z - cos(this.player.angle) * this.cameraDist
+            eyeY = 2.0
+            gluLookAt(eyeX, eyeY, eyeZ, this.player.x, 0.2, this.player.z, 0,1,0)
+        ok
+
+        # رسم العناصر
+        this.drawStars()
+        this.drawGround()
+        this.drawBuildings()
+        this.drawMissionMarker()
+        # السيارات
+        for v in this.vehicles
+            this.drawVehicle(v)
+        next
+        # الشخصيات
+        for npc in this.npcs
+            this.drawNPC(npc)
+        next
+        this.drawPlayer()
+        this.drawBullets()
+        this.drawExplosions()
+        this.drawSmokes()
+    ok
+
+    func render2D
+        # عرض من الأعلى (نظرة علوية)
+        glMatrixMode(GL_PROJECTION)
+        glLoadIdentity()
+        gluOrtho2D(-GROUND_SIZE/2, GROUND_SIZE/2, -GROUND_SIZE/2, GROUND_SIZE/2)
+
+        glMatrixMode(GL_MODELVIEW)
+        glLoadIdentity()
+
+        # رسم مبسط (نقاط ومستطيلات)
+        this.drawGround()
+        this.drawBuildings()
+        # ... يمكن إضافة رسم 2D للعناصر لكننا نكتفي بـ 3D للتبسيط
+    ok
+
+    # ================== التحديث ==================
+    func update
+        # تحريك اللاعب
+        this.player.walk(this.moveForward, this.turn)
+
+        # تحديث السيارات (إذا لم يكن اللاعب يقود)
+        if not this.player.inVehicle
+            for v in this.vehicles
+                # سلوك بسيط للسيارات (ثابتة حالياً)
+            next
+        ok
+
+        # تحديث الرصاص
+        this.updateBullets()
+
+        # تحديث الشخصيات (الشرطة)
+        this.updateNPCs()
+
+        # تحديث المؤثرات
+        this.updateParticles()
+
+        # تحديث المهام
+        this.updateMissions()
+
+        # تحديث الشرطة (ظهور جديد)
+        this.updatePoliceSpawning()
+
+        # تحديث النجوم
+        for star in this.stars
+            star[3] += 0.02
+            if star[3] > 10
+                star[3] = -80
+            ok
+        next
+
+        glutPostRedisplay()
+    ok
+
+    func updateBullets
+        newBullets = []
+        for bullet in this.bullets
+            bullet[1] += sin(bullet[3]) * 0.08
+            bullet[2] += cos(bullet[3]) * 0.08
+            # التحقق من الخروج عن الحدود
+            if abs(bullet[1]) < GROUND_SIZE/2 and abs(bullet[2]) < GROUND_SIZE/2
+                add(newBullets, bullet)
+            ok
+        next
+        this.bullets = newBullets
+    ok
+
+    func updateNPCs
+        for npc in this.npcs
+            if npc.type = "police"
+                # إذا كان مستوى المطلوب > 0 ، تطارد الشرطة اللاعب
+                if this.player.wanted > 0
+                    npc.chase(this.player.x, this.player.z)
+                ok
+                npc.update()
+            ok
+        next
+    ok
+
+    func updateParticles
+        # انفجارات
+        newExps = []
+        for exp in this.explosions
+            exp[4] -= 0.02
+            if exp[4] > 0
+                add(newExps, exp)
+            ok
+        next
+        this.explosions = newExps
+
+        # دخان
+        newSmoke = []
+        for smoke in this.smokes
+            smoke[4] -= 0.01
+            if smoke[4] > 0
+                add(newSmoke, smoke)
+            ok
+        next
+        this.smokes = newSmoke
+    ok
+
+    func updateMissions
+        if this.currentMission <= len(this.missions)
+            m = this.missions[this.currentMission]
+            if m.active and not m.completed
+                # التحقق من وصول اللاعب إلى الهدف
+                dx = m.targetX - this.player.x
+                dz = m.targetZ - this.player.z
+                if sqrt(dx*dx + dz*dz) < 1.0
+                    m.completed = true
+                    this.credits += m.reward
+                    this.score += m.reward
+                    this.slotMessage = "Mission Complete! +" + m.reward + " credits"
+                    this.slotMessageTimer = 60
+                    # تفعيل المهمة التالية
+                    if this.currentMission < len(this.missions)
+                        this.currentMission += 1
+                        this.missions[this.currentMission].active = true
+                    ok
+                ok
+            ok
+        ok
+    ok
+
+    func updatePoliceSpawning
+        # كلما زاد مستوى المطلوب، تظهر شرطة جديدة
+        this.policeSpawnTimer -= 1
+        if this.policeSpawnTimer <= 0 and this.player.wanted > 0
+            # توليد شرطي قريب من اللاعب
+            angle = random() * 2 * 3.14159
+            dist = randomRange(3, 6)
+            x = this.player.x + sin(angle)*dist
+            z = this.player.z + cos(angle)*dist
+            if x > -GROUND_SIZE/2+1 and x < GROUND_SIZE/2-1 and z > -GROUND_SIZE/2+1 and z < GROUND_SIZE/2-1
+                npc = NPC(x, z, "police")
+                npc.chase(this.player.x, this.player.z)
+                add(this.npcs, npc)
+            ok
+            this.policeSpawnTimer = max(50, this.policeSpawnDelay - this.player.wanted*10)
+        ok
+    ok
+
+    # ================== الإدخال ==================
+    func keyboard key, x, y
+        if key = "w"
+            this.moveForward = 1
+        ok
+        if key = "s"
+            this.moveForward = -1
+        ok
+        if key = "a"
+            this.turn = -1
+        ok
+        if key = "d"
+            this.turn = 1
+        ok
+        if key = "e"
+            # ركوب/نزول السيارة
+            if this.player.inVehicle
+                this.player.exitVehicle()
+            else
+                # البحث عن أقرب سيارة
+                closest = nil
+                minDist = 3.0
+                for v in this.vehicles
+                    dx = v.x - this.player.x
+                    dz = v.z - this.player.z
+                    if sqrt(dx*dx + dz*dz) < minDist
+                        closest = v
+                        minDist = sqrt(dx*dx + dz*dz)
+                    ok
+                next
+                if closest != nil
+                    this.player.enterVehicle(closest)
+                ok
+            ok
+        ok
+        if key = " "
+            # إطلاق رصاصة
+            angle = this.player.angle
+            if this.player.inVehicle
+                # إطلاق من السيارة
+                angle = this.player.vehicleRef.angle
+            ok
+            bullet = [this.player.x + sin(angle)*0.5, this.player.z + cos(angle)*0.5, angle, 0.05]
+            add(this.bullets, bullet)
+            # زيادة مستوى المطلوب قليلاً
+            if this.player.wanted < 5
+                this.player.wanted += 1
+            ok
+            # تأثير انفجار صغير
+            exp = [this.player.x, this.player.z, 0.5]
+            add(this.explosions, exp)
+        ok
+        if key = "2"
+            this.mode = "2d"
+        ok
+        if key = "3"
+            this.mode = "3d"
+        ok
+    ok
+
+    func keyboardUp key, x, y
+        if key = "w" or key = "s"
+            this.moveForward = 0
+        ok
+        if key = "a" or key = "d"
+            this.turn = 0
+        ok
+    ok
+
+    func specialKey key, x, y
+        if key = GLUT_KEY_F1
+            this.saveGame(1)
+        ok
+        if key = GLUT_KEY_F2
+            this.loadGame(1)
+        ok
+        if key = GLUT_KEY_F3
+            this.saveGame(2)
+        ok
+        if key = GLUT_KEY_F4
+            this.loadGame(2)
+        ok
+    ok
+
+    # ================== الحفظ والتحميل ==================
+    func saveGame slot
+        filename = "gta_save" + slot + ".dat"
+        fp = fopen(filename, "w")
+        if fp = NULL
+            this.slotMessage = "Save failed"
+            this.slotMessageTimer = 30
+            return
+        ok
+        fwrite(fp, "score=" + this.score + "\n")
+        fwrite(fp, "credits=" + this.credits + "\n")
+        fwrite(fp, "player_x=" + this.player.x + "\n")
+        fwrite(fp, "player_z=" + this.player.z + "\n")
+        fwrite(fp, "wanted=" + this.player.wanted + "\n")
+        # المهام
+        fwrite(fp, "missions=")
+        for m in this.missions
+            fwrite(fp, iif(m.completed, "1", "0"))
+        next
+        fwrite(fp, "\n")
+        fclose(fp)
+        this.slotMessage = "Saved to slot " + slot
+        this.slotMessageTimer = 50
+    ok
+
+    func loadGame slot
+        filename = "gta_save" + slot + ".dat"
+        fp = fopen(filename, "r")
+        if fp = NULL
+            this.slotMessage = "No save found"
+            this.slotMessageTimer = 30
+            return
+        ok
+        line = freadline(fp)
+        while line != NULL
+            if substr(line,1,6) = "score="
+                this.score = number(substr(line,7))
+            elif substr(line,1,8) = "credits="
+                this.credits = number(substr(line,9))
+            elif substr(line,1,9) = "player_x="
+                this.player.x = number(substr(line,10))
+            elif substr(line,1,9) = "player_z="
+                this.player.z = number(substr(line,10))
+            elif substr(line,1,7) = "wanted="
+                this.player.wanted = number(substr(line,8))
+            elif substr(line,1,9) = "missions="
+                flags = substr(line,10)
+                for i = 1 to len(this.missions)
+                    this.missions[i].completed = (substr(flags,i,1) = "1")
+                next
+            ok
+            line = freadline(fp)
+        ok
+        fclose(fp)
+        this.slotMessage = "Loaded slot " + slot
+        this.slotMessageTimer = 50
+    ok
+end
+
+# ================== الكائن العام ==================
+game = Game()
+
+# ================== دوال GLUT ==================
+func display
+    game.display()
+ok
+
+func keyboard key, x, y
+    game.keyboard(key, x, y)
+ok
+
+func keyboardUp key, x, y
+    game.keyboardUp(key, x, y)
+ok
+
+func specialKey key, x, y
+    game.specialKey(key, x, y)
+ok
+
+func update
+    game.update()
+ok
+
+func main
+    glutInit()
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+    glutInitWindowSize(WIN_W, WIN_H)
+    glutCreateWindow("GTA-Style Prototype - Ring + OpenGL")
+
+    glEnable(GL_DEPTH_TEST)
+    glEnable(GL_LIGHTING)   # إضاءة بسيطة (اختياري)
+    glEnable(GL_LIGHT0)
+
+    glutDisplayFunc("display")
+    glutKeyboardFunc("keyboard")
+    glutKeyboardUpFunc("keyboardUp")
+    glutSpecialFunc("specialKey")
+    glutIdleFunc("update")
+
+    glutMainLoop()
+ok
