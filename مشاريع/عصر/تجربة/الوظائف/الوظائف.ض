@@ -1,0 +1,25 @@
+دالة ضبط_الدوال obj
+	aAttributes = attributes(obj)
+	aMethods = methods(obj)
+	من cAttr في aAttributes
+		cGetterMethod = "@"+cAttr
+		لو isMethod(obj,cGetterMethod)
+			cCode = `
+				fFunc = func {
+					return `+cGetterMethod+`()
+				}
+			`
+			eval(cCode)
+			addMethod(obj,"get"+cAttr, fFunc)
+		تم
+		cSetterMethod = "اسناد_قيمة_"+cAttr
+		لو isMethod(obj,cSetterMethod)
+			cCode = `
+				fFunc = func value {
+					return `+cSetterMethod+`(value)
+				}
+			`
+			eval(cCode)
+			addMethod(obj,"set"+cAttr, fFunc)
+		تم
+	دور
