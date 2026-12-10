@@ -1,0 +1,126 @@
+تحميل "stdlibcore.ring"
+تحميل "النص.ض"
+
+abjad= [
+
+    :ا= :1,
+    :ب= :2,
+    :ج= :3,
+    :د= :4,
+    :ه= :5,
+    :و= :6,
+    :ز= :7,
+    :ح= :8,
+    :ط= :9,
+    :ي= :10,
+    :ك= :20,
+    :ل= :30,
+    :م= :40,
+    :ن= :50,
+    :س= :60,
+    :ع= :70,
+    :ف= :80,
+    :ص= :90,
+    :ق= :100,
+    :ر= :200,
+    :ش= :300,
+    :ت= :400,
+    :ث= :500,
+    :خ= :600,
+    :ذ= :700,
+    :ض= :800,
+    :ظ= :900,
+    :غ= :1000
+]
+
+abtath_letters=حروف( "ابتثجحخدذرزسشصضطظعغفقكلمنهوي")
+
+abtath= []
+i=1
+من ح في (abtath_letters)
+شوف i
+    abtath[ح]= i
+    i++
+    
+دور
+
+
+شوف abjad[:س] + nl
+شوف abtath["س"] + nl
+
+شوف encode("السلام","-") + nl
+شوف decode("1-30-60-30-1-40") + nl
+
+شوف encode("السلام",".") + nl
+شوف decode("1.23.12.23.1.24") + nl
+
+دالة normalize(ch)
+    بدل ch
+    عند "أ" ch= :ا
+    عند "إ" ch= :ا
+    عند "آ" ch= :ا
+    عند "ة" ch= :ه
+    عند "ى" ch= :ي
+    عند "ؤ" ch= :و
+    عند "ئ" ch= :ي
+    قف
+
+    مرر ch
+
+
+دالة encode(txt, system)
+    لو system= "-"
+        table= abjad
+        sep= "-"
+    لا
+        table= abtath
+        sep= "."
+    تم
+
+    result= ""
+
+      txt= حروف(txt)
+     
+    من  ch في (txt)
+       
+
+        لو (table[ch])
+            لو result != ""
+                result += sep
+            تم
+
+            result += (table[ch])
+        تم
+    دور
+
+    مرر result
+
+
+دالة decode(code)
+    لو substr(code,"-")
+        sep= "-"
+        table= abjad
+    لا
+        sep= "."
+        table= abtath
+    تم
+
+    reverse= []
+    
+
+    من ch في table
+        reverse[string(ch[2])]= ch[1]
+    دور
+
+    result= ""
+    nums= split(code,sep)
+
+    من n في nums
+        لو (reverse[string(n)])
+            result += reverse[string(n)]
+        تم
+    دور
+
+    مرر result
+
+
