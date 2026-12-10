@@ -1,0 +1,484 @@
+# قائمة الترجمة الشاملة - Ring Notepad
+# Comprehensive Translation List - Ring Notepad
+# ================================================
+
+## 1. أسماء الوحدات (Module Names)
+================================
+RNoteActiveFile → وحدة_الملف_النشط
+RNoteActiveFolder → وحدة_المجلد_النشط
+RNoteAutoComplete → وحدة_الإكمال_التلقائي
+RNoteControllerBase → وحدة_المتحكم_الأساسية
+RNoteController → وحدة_المتحكم
+RNoteDistribute → وحدة_التوزيع
+RNoteEditMenu → وحدة_قائمة_التحرير
+RNoteEditorEvents → وحدة_أحداث_المحرر
+RNoteFileMenu → وحدة_قائمة_الملف
+RNoteFilesTabs → وحدة_علامات_الملفات
+RNoteFind → وحدة_البحث
+RNoteFindInFiles → وحدة_البحث_في_الملفات
+RNoteFormDesigner → وحدة_مصمم_النماذج
+RNoteGoto → وحدة_الانتقال_إلى
+RNoteHelp → وحدة_المساعدة
+RNoteInsertText → وحدة_إدراج_النص
+RNoteLists → وحدة_القوائم
+RNoteMainFileToolbar → وحدة_شريط_أدوات_الملف_الرئيسي
+RNoteMainWindow → وحدة_النافذة_الرئيسية
+RNoteMode → وحدة_الوضع
+RNoteOutputWindow → وحدة_نافذة_الإخراج
+RNoteProgramMenu → وحدة_قائمة_البرنامج
+RNoteRun → وحدة_التشغيل
+RNoteSelectFile → وحدة_اختيار_الملف
+RNoteSettings → وحدة_الإعدادات
+RNoteStyle → وحدة_الأسلوب
+RNoteTabWidth → وحدة_عرض_التبويب
+RNoteTools → وحدة_الأدوات
+RNoteTreeViewEvents → وحدة_أحداث_عرض_الشجرة
+RNoteViewMenu → وحدة_قائمة_العرض
+RNoteWebBrowser → وحدة_متصفح_الويب
+RNoteDesktop → وحدة_سطح_المكتب
+WindowsControllerParent → المتحكم_الأب_ويندوز
+
+
+## 2. أسماء الدوال الرئيسية (Main Functions)
+==============================================
+
+### دوال إدارة الملفات والمجلدات (File & Folder Management)
+NewFile → ملف_جديد
+Open → افتح
+OpenFile → افتح_الملف
+Save → احفظ
+SaveAs → احفظ_باسم
+SaveCurrentFolder → احفظ_المجلد_الحالي
+GetActiveFolder → احصل_على_المجلد_النشط
+Print → طباعة
+Quit → خروج
+WriteFile → اكتب_الملف
+FileNameEncoding → ترميز_اسم_الملف
+OneExtension → امتداد_واحد
+SetFileTab → اضبط_علامة_الملف
+ChangeFileTab → غيّر_علامة_الملف
+CloseFileTab → أغلق_علامة_الملف
+CloseFileTabByIndex → أغلق_علامة_الملف_حسب_الفهرس
+SetMainFile → اضبط_الملف_الرئيسي
+GetMainFile → احصل_على_الملف_الرئيسي
+refereshFileInfo → حدّث_معلومات_الملف
+ChangeFile → غيّر_الملف
+
+### دوال التحرير والنص (Editing & Text Functions)
+Undo → تراجع
+Cut → قص
+CopyText → نسخ_النص
+Paste → لصق
+Font → الخط
+FontAction → إجراء_الخط
+SetFont → اضبط_الخط
+SelectColor → اختر_اللون
+SelectColor2 → اختر_اللون_الثاني
+SetColors → اضبط_الألوان
+LowerCase → حالة_سفلى
+UpperCase → حالة_عليا
+Capitalize → رسملة
+CommentLines → ضع_تعليقات_على_الأسطر
+CommentBlocklines → ضع_تعليقات_على_كتلة_من_الأسطر
+UpdateSelectedText → حدّث_النص_المحدد
+TextChanged → تغير_النص
+CursorPositionChanged → تغير_موضع_المؤشر
+SetActiveLineColor → اضبط_لون_السطر_النشط
+
+### دوال البحث والاستبدال (Search & Replace Functions)
+OpenFindWindow → افتح_نافذة_البحث
+FindValue → ابحث_عن_القيمة
+FindPrevValue → ابحث_عن_القيمة_السابقة
+IsNotCaseSensitive → ليس_حساس_لحالة_الأحرف
+SelectSearchResult → اختر_نتيجة_البحث
+Replace → استبدل
+ReplaceAll → استبدل_الكل
+setTextAllowUndo → اضبط_النص_السماح_بالتراجع
+SearchMessage → رسالة_البحث
+Count → عد
+SearchKeyPress → الضغط_على_مفتاح_البحث
+SearchClose → أغلق_البحث
+ToQString → تحويل_إلى_سلسلة_Q
+UTF8Size → حجم_UTF8
+SelectFromTo → اختر_من_إلى
+CursorPosition → موضع_المؤشر
+SetCursorPosition → اضبط_موضع_المؤشر
+NoOutput → بلا_إخراج
+
+### دوال القائمة الرئيسية (Main Window Functions)
+CreateMainWindow → أنشئ_النافذة_الرئيسية
+CreateToolBars → أنشئ_أشرطة_الأدوات
+CreateMenubar → أنشئ_شريط_القوائم
+CreateStatusbar → أنشئ_شريط_الحالة
+CreateProjectFiles → أنشئ_ملفات_المشروع
+CreateSourceCode → أنشئ_الكود_المصدري
+CreateWebBrowser → أنشئ_متصفح_الويب
+CreateFunctionsList → أنشئ_قائمة_الدوال
+CreateModulesList → أنشئ_قائمة_الوحدات
+CreateOutputWindow → أنشئ_نافذة_الإخراج
+CreateFormDesigner → أنشئ_مصمم_النماذج
+PrepareDockableWindows → جهز_نوافذ_قابلة_للرسو
+
+### دوال الإكمال التلقائي (AutoComplete Functions)
+PrepareAutoComplete → جهز_الإكمال_التلقائي
+AutoCompleteTimer → مؤقت_الإكمال_التلقائي
+CallAutoComplete → استدعاء_الإكمال_التلقائي
+AutoComplete → الإكمال_التلقائي
+
+### دوال البحث في الملفات (Find in Files Functions)
+OpenFindInFiles → افتح_البحث_في_الملفات
+FindInFilesSelect → اختر_البحث_في_الملفات
+
+### دوال قائمة الوحدات والدوال (Functions & Modules List)
+DisplayFunctions → عرض_الدوال
+SelectFunction → اختر_دالة
+DisplayModules → عرض_الوحدات
+SelectModule → اختر_وحدة
+DisplayFunctionsAndModules → عرض_الدوال_والوحدات
+
+### دوال مصمم النماذج (Form Designer Functions)
+FormDesignerDock → رسو_مصمم_النماذج
+ClearActiveFormFile → امسح_ملف_النموذج_النشط
+NewEventName → اسم_حدث_جديد
+
+### دوال الانتقال والتنقل (Navigation Functions)
+Goto → انتقل_إلى
+GotoLine → انتقل_إلى_سطر
+TabsContextMenu → قائمة_سياق_العلامات
+TabsCMCloseActiveFile → أغلق_الملف_النشط
+TabsCMCloseOtherFiles → أغلق_الملفات_الأخرى
+TabsCMCloseAll → أغلق_الكل
+
+### دوال التشغيل والتصحيح (Run & Debug Functions)
+Debug → تصحيح
+Run → شغّل
+RunNoConsole → شغّل_بدون_وحدة_تحكم
+RunInBrowser → شغّل_في_المتصفح
+DebugMainFile → تصحيح_الملف_الرئيسي
+RunMainFile → شغّل_الملف_الرئيسي
+RunGUIMainFile → شغّل_الملف_الرئيسي_واجهة_رسومية
+RunInBrowserMainFile → شغّل_الملف_الرئيسي_في_المتصفح
+DebugOperation → عملية_التصحيح
+RunOperation → عملية_التشغيل
+RunGUIOperation → عملية_واجهة_الرسومية
+RunWebApplication → شغّل_تطبيق_الويب
+RunProcess → عملية_التشغيل
+GetProcessData → احصل_على_بيانات_العملية
+SendProcessData → أرسل_بيانات_العملية
+ClearProcess → امسح_العملية
+isBatchFile → ملف_دفعي
+RunBatchFile → شغّل_ملف_الدفعة
+checkWebApplication → تحقق_من_تطبيق_الويب
+Distribute → توزيع
+
+### دوال المساعدة والأدوات (Help & Tools Functions)
+OpenCHM → افتح_CHM
+OpenPDF → افتح_PDF
+MsgBox → صندوق_رسالة
+Lang → اللغة
+GUI → واجهة_الرسوميات
+pAbout → حول
+RunTool → شغّل_الأداة
+RunToolConsole → شغّل_أداة_في_وحدة_التحكم
+OpenFormDesigner → افتح_مصمم_النماذج
+REPLConsole → وحدة_تحكم_REPL
+REPLGUI → واجهة_رسومية_REPL
+OSTerminal → محطة_النظام
+OSFilesManager → مدير_ملفات_النظام
+
+### دوال إدراج النص والاختيار (Insert Text & Selection)
+OpenInsertWindow → افتح_نافذة_الإدراج
+insertText → أدرج_النص
+pCancel → إلغاء
+OpenSelectFileWindow → افتح_نافذة_اختيار_الملف
+SelectFileActionDone → إجراء_اختيار_الملف_مكتمل
+SelectFileCancelAction → إجراء_إلغاء_اختيار_الملف
+SelectFileKeyPress → الضغط_على_مفتاح_اختيار_الملف
+
+### دوال الإعدادات والنمط (Settings & Style Functions)
+SaveSettingsToFile → احفظ_الإعدادات_في_الملف
+SaveSettings → احفظ_الإعدادات
+LoadSettings → حمّل_الإعدادات
+RestoreSettings → استعادة_الإعدادات
+SetWindows → اضبط_النوافذ
+CheckCustomColors → تحقق_من_الألوان_المخصصة
+SetStyleColor → اضبط_لون_الأسلوب
+SelectStyleColor → اختر_لون_الأسلوب
+SelectStyleColor2 → اختر_لون_الأسلوب_2
+SetEditorColors → اضبط_ألوان_المحرر
+StyleBlue → أسلوب_أزرق
+StyleBlack → أسلوب_أسود
+StyleWhite → أسلوب_أبيض
+StyleWhiteColors → ألوان_أسلوب_أبيض
+StyleWindows → أسلوب_نوافذ
+StyleModern → أسلوب_حديث
+StyleModernBlack → أسلوب_حديث_أسود
+StyleModernBlack2 → أسلوب_حديث_أسود_2
+StyleNotepadWhite → أسلوب_دفتر_ملاحظات_أبيض
+StyleNotepadPurple → أسلوب_دفتر_ملاحظات_أرجواني
+StyleNotepadDarkBlue → أسلوب_دفتر_ملاحظات_أزرق_غامق
+StyleNotepadBlack → أسلوب_دفتر_ملاحظات_أسود
+StyleArt → أسلوب_فني
+StyleArt2 → أسلوب_فني_2
+StyleArt3 → أسلوب_فني_3
+StyleImage → أسلوب_صورة
+StyleImage2 → أسلوب_صورة_2
+
+### دوال الأوضاع والعرض (Mode & Display Functions)
+SetMode → اضبط_الوضع
+TabWidth → عرض_التبويب
+SetTabSpaces → اضبط_مسافات_التبويب
+
+### دوال عرض القوائم (Menu Display Functions)
+ActivateProjectWindow → تفعيل_نافذة_المشروع
+ActivateSourceCodeWindow → تفعيل_نافذة_الكود_المصدري
+ActivateWebBrowserWindow → تفعيل_نافذة_متصفح_الويب
+ActivateFunctionsListWindow → تفعيل_نافذة_قائمة_الدوال
+ActivateModulesListWindow → تفعيل_نافذة_قائمة_الوحدات
+ActivateOutputWindow → تفعيل_نافذة_الإخراج
+ActivateFormDesignerWindow → تفعيل_نافذة_مصمم_النماذج
+ProjectWindowStatus → حالة_نافذة_المشروع
+SourceCodeWindowStatus → حالة_نافذة_الكود_المصدري
+WebBrowserWindowStatus → حالة_نافذة_متصفح_الويب
+FunctionsListWindowStatus → حالة_نافذة_قائمة_الدوال
+ModulesListWindowStatus → حالة_نافذة_قائمة_الوحدات
+OutputWindowStatus → حالة_نافذة_الإخراج
+FormDesignerWindowStatus → حالة_نافذة_مصمم_النماذج
+RefreshAppearanceMenu → حدّث_قائمة_المظهر
+CloseDockable → أغلق_النافذة_القابلة_للرسو
+
+### دوال متصفح الويب (Web Browser Functions)
+WebGo → انتقل_ويب
+WebBack → عودة_ويب
+SetWebsite → اضبط_موقع_الويب
+BrowserLink → رابط_المتصفح
+
+### دوال مساعدة (Helper Functions)
+AddItems → أضف_عناصر
+GetFontFamilyName → احصل_على_اسم_عائلة_الخط
+GetHelpURL → احصل_على_رابط_المساعدة
+CheckSaveBeforeChange → تحقق_من_الحفظ_قبل_التغيير
+
+
+## 3. المتغيرات الرئيسية (Main Variables)
+==========================================
+
+### متغيرات أسماء الملفات والمسارات (File & Path Variables)
+cActiveFileName → اسم_الملف_النشط
+cCurrentDir → المسار_الحالي
+cStartUpFolder → مجلد_البداية
+cStartupFolder → مجلد_البداية
+cRingEXE → ملف_Ring_التنفيذي
+cWebsite → موقع_الويب
+cWebSite → موقع_الويب
+cFormFile → ملف_النموذج
+cWebApplicationFolder → مجلد_تطبيق_الويب
+cSettingsFile → ملف_الإعدادات
+
+### متغيرات البحث والاستبدال (Search & Replace Variables)
+cSearchText → نص_البحث
+cReplaceText → نص_الاستبدال
+oSearch → البحث
+oSearchValue → قيمة_البحث
+oSearchCase → حالة_البحث
+oSearchFilter → مرشح_البحث
+oReplaceValue → قيمة_الاستبدال
+
+### متغيرات الخط والألوان (Font & Color Variables)
+cFont → الخط
+aTextColor → لون_النص_مصفوفة
+aBackColor → لون_الخلفية_مصفوفة
+aStyleColors → مصفوفة_ألوان_الأسلوب
+oTFont → خط_Q
+
+### متغيرات الإعدادات (Settings Variables)
+cTextHash → بصمة_النص_المشفرة
+nTabSpaces → عدد_مسافات_التبويب
+nDefaultStyle → الأسلوب_الافتراضي
+nDefaultMode → الوضع_الافتراضي
+aFilesLines → مصفوفة_سطور_الملفات
+lSetProjectFilesFont → ضبط_خط_ملفات_المشروع
+lShowProject → إظهار_المشروع
+lShowSourceCode → إظهار_الكود_المصدري
+lShowBrowser → إظهار_المتصفح
+إظهار_قائمة_الدوال → إظهار_قائمة_الدوال
+إظهار_قائمة_الوحدات → إظهار_قائمة_الوحدات
+lShowOutputWindow → إظهار_نافذة_الإخراج
+lShowFormDesigner → إظهار_مصمم_النماذج
+lAskToSave → السؤال_عن_الحفظ
+lAsktoSave → السؤال_عن_الحفظ_2
+lEditboxFullScreen → ملء_الشاشة_لمربع_التحرير
+lEditorHasFocus → المحرر_له_التركيز
+
+### متغيرات النوافذ والعناصر (Window & Widget Variables)
+oApp → تطبيق_Q
+oDesktop → سطح_المكتب_Q
+win1 → النافذة_الأولى
+oFilter → المرشح
+aBtns → مصفوفة_الأزرار
+tool1 → شريط_الأدوات_الأول
+tool2 → شريط_الأدوات_الثاني
+menu1 → القائمة_الأولى
+status1 → شريط_الحالة
+Tree1 → الشجرة_الأولى
+filestabs → علامات_الملفات
+TextEdit1 → محرر_النصوص_الأول
+textedit1 → محرر_النصوص
+
+### متغيرات نوافذ الرسو (Dock Window Variables)
+oDockProjectFiles → أداة_رسو_ملفات_المشروع
+oDockSourceCode → أداة_رسو_الكود_المصدري
+oDockWebBrowser → أداة_رسو_متصفح_الويب
+oDockFunctionsList → أداة_رسو_قائمة_الدوال
+oDockModulesList → أداة_رسو_قائمة_الوحدات
+oDockOutputWindow → أداة_رسو_نافذة_الإخراج
+oDockFormDesigner → أداة_رسو_مصمم_النماذج
+
+### متغيرات متصفح الويب (Web Browser Variables)
+oWebBrowser → متصفح_الويب
+oWebView → عرض_الويب
+oWBText → نص_متصفح_الويب
+aBrowserLinks → مصفوفة_روابط_المتصفح
+
+### متغيرات قوائم الدوال والوحدات (Functions & Modules List Variables)
+oFile → ملف_Q
+FunctionsList → قائمة_الدوال
+قائمة_الدول → قائمة_الدوال
+ModulesList → قائمة_الوحدات
+قائمة_الوحدات → قائمة_الوحدات
+قائمة_الأحوض → قائمة_الوحدات
+موقع_الدوال → موقع_الدوال
+موقع_الوحدات → موقع_الوحدات
+
+### متغيرات نافذة الإخراج (Output Window Variables)
+oOutputWindow → نافذة_الإخراج
+oProcessEditbox → مربع_تحرير_العملية
+oProcessText → نص_العملية
+oProcess → العملية
+cGetProcessData → احصل_على_بيانات_العملية
+
+### متغيرات الإكمال التلقائي (AutoComplete Variables)
+oAutoCompleteList → قائمة_الإكمال_التلقائي
+nAutoCompleteListSize → حجم_قائمة_الإكمال_التلقائي
+oACTimer → مؤقت_الإكمال_التلقائي
+oCompleter → المكمل
+
+### متغيرات الإجراءات (Action Variables)
+oCheckAction1 → إجراء_فحص_1
+oCheckAction2 → إجراء_فحص_2
+oCheckAction3 → إجراء_فحص_3
+oCheckAction4 → إجراء_فحص_4
+oCheckAction5 → إجراء_فحص_5
+oCheckAction6 → إجراء_فحص_6
+oCheckAction7 → إجراء_فحص_7
+
+
+## 4. الثوابت (Constants)
+============================
+
+### أنماط العرض (View Modes)
+VIEWMODE_GENERAL → نمط_العرض_عام
+VIEWMODE_LEARNINGRING → نمط_العرض_تعلم_رينج
+VIEWMODE_CODING → نمط_العرض_البرمجة
+VIEWMODE_CODING2 → نمط_العرض_البرمجة_2
+VIEWMODE_CODING3 → نمط_العرض_البرمجة_3
+VIEWMODE_GUIDEV → نمط_العرض_تطوير_واجهة_رسومية
+VIEWMODE_WEBDEV → نمط_العرض_تطوير_ويب
+VIEWMODE_TESTING → نمط_العرض_الاختبار
+VIEWMODE_COMMON → نمط_العرض_عام
+
+### ألوان الأسلوب (Style Colors)
+STYLECOLOR_WINDOWS → لون_أسلوب_ويندوز
+STYLECOLOR_WHITE → لون_أسلوب_أبيض
+STYLECOLOR_BLUE → لون_أسلوب_أزرق
+STYLECOLOR_BLACK → لون_أسلوب_أسود
+STYLECOLOR_MODERN → لون_أسلوب_حديث
+STYLECOLOR_MODERNBLACK → لون_أسلوب_حديث_أسود
+STYLECOLOR_MODERNBLACK2 → لون_أسلوب_حديث_أسود_2
+STYLECOLOR_NOTEPADWHITE → لون_أسلوب_دفتر_ملاحظات_أبيض
+STYLECOLOR_NOTEPADPURPLE → لون_أسلوب_دفتر_ملاحظات_أرجواني
+STYLECOLOR_NOTEPADDARKBLUE → لون_أسلوب_دفتر_ملاحظات_أزرق_غامق
+STYLECOLOR_NOTEPADBLACK → لون_أسلوب_دفتر_ملاحظات_أسود
+STYLECOLOR_ART → لون_أسلوب_فني
+STYLECOLOR_ART2 → لون_أسلوب_فني_2
+STYLECOLOR_ART3 → لون_أسلوب_فني_3
+STYLECOLOR_IMAGE → لون_أسلوب_صورة
+STYLECOLOR_IMAGE2 → لون_أسلوب_صورة_2
+
+
+## 5. متغيرات محلية مهمة (Important Local Variables)
+========================================================
+
+### متغيرات النصوص (Text Variables)
+cStr → سلسلة_نصية
+cValue → قيمة_نصية
+cSelected → نص_محدد
+cFile → ملف_نصي
+cName → اسم_نصي
+cFolder → مجلد_نصي
+cCode → كود_نصي
+cText → نص_نصي
+cLine → سطر_نصي
+cMessage → رسالة_نصية
+cTitle → عنوان_نصي
+cItem → عنصر_نصي
+cMethod → طريقة_نصية
+cfuncName → اسم_دالة_نصي
+cLineFeed → سطر_علف_نصي
+cAppDir → مسار_تطبيق_نصي
+cServerExe → ملف_تنفيذي_للخادم_نصي
+cWebURL → رابط_ويب_نصي
+cOldValue → قيمة_قديمة_نصية
+cNewValue → قيمة_جديدة_نصية
+cMsg → رسالة_نصية
+cFileContent → محتوى_ملف_نصي
+cCurrentText → نص_حالي_نصي
+
+### متغيرات الأرقام (Numeric Variables)
+nLine → رقم_السطر
+nPos → موضع_الرقم
+nIndex → فهرس_الرقم
+nSize → حجم_الرقم
+nStart → بداية_رقم
+nEnd → نهاية_رقم
+nChar → حرف_رقم
+nMax → أقصى_رقم
+nOldCount → عدد_قديم
+nLineNumber → رقم_السطر
+nStyle → نمط_رقم
+nPosStart → بداية_موضع_رقم
+nSpaceWidth → عرض_مسافة_رقم
+nTextSize → حجم_نص_رقم
+cnt → عدد
+
+### متغيرات المصفوفات (Array Variables)
+aList → مصفوفة_قائمة
+aKeywords → مصفوفة_كلمات_مفتاحية
+aMethodsList → مصفوفة_الطرق
+aclassesList → مصفوفة_الفئات
+aLibsList → مصفوفة_المكتبات
+
+### متغيرات الحالة (Status Variables)
+lCap → حالة_الرسملة
+lActivateFormDesigner → تفعيل_مصمم_النماذج
+
+### متغيرات الكائنات (Object Variables)
+oCursor → مؤشر_Q
+oColor → لون_Q
+oString → سلسلة_Q
+oInput → إدخال_Q
+oLabel → علامة_Q
+oButton → زر_Q
+oWidget → عنصر_واجهة_Q
+oLayout → تخطيط_Q
+oDialog → حوار_Q
+oStringList → قائمة_السلاسل_Q
+
+
+## ملاحظات مهمة
+================
+1. جميع الترجمات تستخدم underscores (_) بدلاً من المسافات
+2. الترجمات تحافظ على السياق والمعنى الأصلي
+3. أسماء الوحدات والدوال الرئيسية يجب أن تترجم بشكل متسق في جميع الملفات
+4. المتغيرات التي تبدأ بحرف صغير يمكن تعديلها حسب الحاجة
+5. الثوابت عادة ما تكون بأحرف كبيرة وتحتفظ بالنمط في الترجمة

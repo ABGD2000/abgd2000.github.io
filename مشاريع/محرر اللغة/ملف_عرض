@@ -1,0 +1,12 @@
+	دالة Print
+		StatusMessage(T_RINGNOTEPAD_FILEMENUPRINTING)
+		printer1 = أعمل qPrinter(0) {
+			setoutputformat(1)	# 1 = pdf
+			setoutputfilename(هذا.مسار_البرنامج+T_RINGNOTEPAD_FILEMENUOUTFILE)
+			هذا.محرر_النصوص.print(printer1)
+		}
+		StatusMessage(T_RINGNOTEPAD_FILEMENUDONE)
+		أعمل خدمات_سطح_المكتب {
+			فتح_الرابط(أعمل رابط(عنوان_ملف+substr(هذا.مسار_البرنامج,"\","/")+T_RINGNOTEPAD_FILEMENUOUTFILE)) 
+		}
+
